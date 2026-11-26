@@ -1,0 +1,49 @@
+# Flash Scrape Blog: a GitHub Pages site (Jekyll 3 with the minima 2.5 theme).
+# Built by GitHub Pages from the main branch, root folder. No Gemfile is needed.
+
+title: Flash Scrape Blog
+tagline: Guides to our Apify actors
+description: >-
+  Guides to the Flash Scrape actors on the Apify Store: job board data, local
+  business leads and creator contacts, with sourced facts and example inputs.
+url: "https://zakriaz.github.io"
+baseurl: "/flash-scrape-blog"
+author: Flash Scrape
+lang: en
+timezone: UTC
+
+theme: minima
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+# Short, date-free post URLs: /flash-scrape-blog/<post-slug>/
+permalink: /:title/
+
+# Only "About" in the top navigation; the site title links home.
+header_pages:
+  - about.md
+
+# jekyll-seo-tag: links the site to the publisher profile (JSON-LD sameAs).
+social:
+  name: Flash Scrape
+  links:
+    - https://apify.com/flash_scraper
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: Flash Scrape
+
+# Drafting material is never published. Claim-to-source maps live outside this repo.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - README.md
+  - _drafts_sources

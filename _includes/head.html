@@ -1,0 +1,13 @@
+{%- comment -%}
+  Override of minima 2.5's head.html (the minima version GitHub Pages builds with):
+  the same tags as the theme, plus FAQPage JSON-LD for posts with `faq` front matter.
+{%- endcomment -%}
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- seo -%}
+  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  {%- feed_meta -%}
+  {%- include faq-jsonld.html -%}
+</head>

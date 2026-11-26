@@ -1,0 +1,16 @@
+# Jekyll build output and caches
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+Gemfile.lock
+
+# macOS
+.DS_Store
+
+# Drafting material is never committed: claim-to-source maps live outside this repo
+_drafts_sources/
+*.claims.json
+*.sources.json
