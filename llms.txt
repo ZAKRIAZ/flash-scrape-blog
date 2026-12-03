@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+# {{ site.title }}
+
+> {{ site.description | strip }}
+
+Flash Scrape is a publisher on the Apify Store: https://apify.com/flash_scraper. This blog has two kinds of posts. How-to guides cover one of our actors and include an example input. Comparisons cover actors from several publishers and say on which date every user count, rating and price was read from the public Apify API. Each post says near the top which actors in it we built. The Pricing tab on each actor's Store page is the authoritative price.
+
+## Guides and comparisons
+
+{% for post in site.posts -%}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description }} Published {{ post.date | date: "%Y-%m-%d" }}{% if post.last_modified_at %}, updated {{ post.last_modified_at | date: "%Y-%m-%d" }}{% endif %}.
+{% endfor %}
+## About
+
+- [How we write]({{ "/about/" | absolute_url }}): who writes this blog and the editorial rules every post follows.
+- [Flash Scrape on the Apify Store](https://apify.com/flash_scraper): every actor we publish, with its README, input form and Pricing tab.

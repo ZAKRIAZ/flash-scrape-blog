@@ -2,10 +2,10 @@
 # Built by GitHub Pages from the main branch, root folder. No Gemfile is needed.
 
 title: Flash Scrape Blog
-tagline: Guides to our Apify actors
+tagline: Apify actor guides and comparisons
 description: >-
-  Guides to the Flash Scrape actors on the Apify Store: job board data, local
-  business leads and creator contacts, with sourced facts and example inputs.
+  How-to guides for Flash Scrape's Apify actors, and dated comparisons of Apify
+  Store actors for job data, leads, emails, Google Maps and Shopify.
 url: "https://zakriaz.github.io"
 baseurl: "/flash-scrape-blog"
 author: Flash Scrape
@@ -31,6 +31,8 @@ social:
   links:
     - https://apify.com/flash_scraper
 
+# Second default: the Search Console verification file stays published (never delete
+# it), but it is not a page for readers, so it is kept out of sitemap.xml.
 defaults:
   - scope:
       path: ""
@@ -38,6 +40,14 @@ defaults:
     values:
       layout: post
       author: Flash Scrape
+  - scope:
+      path: "google81e2b8cbe42bd379.html"
+    values:
+      sitemap: false
+
+# jekyll-feed keeps only the 10 newest posts by default; the 11th post had dropped out.
+feed:
+  posts_limit: 100
 
 # Drafting material is never published. Claim-to-source maps live outside this repo.
 exclude:

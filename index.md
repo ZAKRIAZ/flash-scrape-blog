@@ -4,9 +4,9 @@ layout: default
 
 # Flash Scrape Blog
 
-Guides to the actors we build and maintain [on the Apify Store](https://apify.com/flash_scraper). Each post covers one job, such as collecting job postings, finding contact details for local businesses or building creator outreach lists, and includes an example input you can run.
+Flash Scrape builds and maintains actors [on the Apify Store](https://apify.com/flash_scraper). This blog has two kinds of posts. How-to guides cover one of our actors for one job, such as collecting job postings, finding contact details for local businesses or building creator outreach lists, and include an example input you can run. Comparisons pick the most-used actors for a job from several publishers, by the total users the public Apify Store API listed on the date each post gives, and mark our own actors as ours.
 
-We built every actor we write about. Facts come from each actor's README or from our own measurements, and the pricing tab on the actor's Store page is the authoritative price. Read [how we write]({{ "/about/" | relative_url }}).
+The pricing tab on each actor's Store page is the authoritative price. Read [how we write]({{ "/about/" | relative_url }}).
 
 ## Latest guides
 

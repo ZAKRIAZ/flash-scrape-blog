@@ -7,13 +7,14 @@ permalink: /about/
 
 Flash Scrape is a publisher on the Apify Store. We build and maintain Apify Actors: cloud programs that collect web data and return it as rows you can export or read through the Apify API. All of our actors are listed on our publisher page, [apify.com/flash_scraper](https://apify.com/flash_scraper).
 
-This blog explains how to use those actors for specific jobs, such as collecting job postings, finding contact details for local businesses or building creator outreach lists. Every post is about an actor we built, so read it as a guide from the vendor and compare other options before you choose.
+This blog has two kinds of posts. How-to guides explain how to use one of our actors for a specific job, such as collecting job postings, finding contact details for local businesses or building creator outreach lists. Comparisons put the most-used actors for a job from several publishers side by side with ours. Every post covers at least one actor we built, so read it as a vendor's view and compare other options before you choose.
 
 ## How we write
 
-- **We say when we built the tool.** Each post states near the top that Flash Scrape built and maintains the actor it covers.
-- **Every number has a source.** Counts, prices, speeds and limits come from the actor's README or from measurements we recorded. If we cannot point to a source, the claim does not go in the post.
-- **Prices come with a date.** The pricing tab on each actor's Store page is the authoritative price. We quote a price only when the README states it, together with the date it applied.
+- **We say when we built the tool.** Each post states near the top which of the actors it covers Flash Scrape built and maintains.
+- **Every number has a source.** Counts, prices, speeds and limits come from an actor's README, its Store listing, the public Apify API or measurements we recorded. If we cannot point to a source, the claim does not go in the post.
+- **Prices come with a date.** The pricing tab on each actor's Store page is the authoritative price. Each post says when the prices it quotes were read.
+- **Comparisons follow a stated rule.** Each comparison names the Store searches it ran, the date it ran them and the rule that picked the actors, and marks our own actors as ours.
 - **No invented proof.** We do not invent testimonials, reviews, user counts or customer results.
 - **Fair comparisons.** We name other tools only with facts you can check, and we do not run them down.
 - **Legal limits.** We do not explain how to scrape behind logins, get around bot checks or misuse personal data. If you use contact data for outreach, you are responsible for following the consent and opt-out rules that apply to you, such as the GDPR in the EU and CAN-SPAM in the US.
@@ -24,4 +25,4 @@ Each actor page on the Apify Store has the README, the input form and the pricin
 
 ## Corrections
 
-If a post is wrong or out of date, open an issue from the Issues tab on the actor's Apify Store page and we will check it and update the post.
+If a post is wrong or out of date, open an issue from the Issues tab on one of our actors' Apify Store pages and we will check it and update the post.

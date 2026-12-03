@@ -1,0 +1,22 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@import "minima";
+
+// Comparison tables have up to 9 columns. minima gives tables width: 100% and no
+// overflow rule, so on a phone the table widened the whole page. As a block that
+// is as wide as its content but never wider than the post, a wide table scrolls
+// sideways inside the post and a narrow one keeps its natural width.
+.post-content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.related-guides {
+  margin-top: $spacing-unit;
+  padding-top: $spacing-unit / 2;
+  border-top: 1px solid $grey-color-light;
+}

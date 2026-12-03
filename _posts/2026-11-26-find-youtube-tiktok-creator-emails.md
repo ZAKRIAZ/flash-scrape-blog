@@ -39,10 +39,10 @@ Of those 144 YouTube emails, 58 came from the About text, 31 from recent video d
 
 | What | YouTube | TikTok | Instagram |
 |---|---|---|---|
-| Finds new creators by keyword | Yes, about 30 channels per keyword | No, you supply handles | No; related accounts only, from a handle you supply |
+| Finds new creators by keyword | Yes, about 30 channels per keyword | No, you supply handles | No, you supply handles |
 | Where an email can come from | About text, latest 15 video descriptions, linked website | Bio or linked website | Bio or linked website |
 | Follower count | Rounded by YouTube, flagged in `followers_estimated` | Exact | Exact |
-| Engagement rate | No; lifetime average views per video instead | No | Yes, from about 12 recent posts |
+| Engagement rate | No; lifetime average views per video instead | No | No |
 | Email fill, 2026-08-09 runs | 6 of 9 and 4 of 8 channels on two keywords, before descriptions were read | 3 of 9 creators | 1 of 5 creators |
 
 ## How do you get all three platforms in one run?
@@ -83,7 +83,7 @@ One keyword finds about 30 YouTube channels, and only some carry an email, so ad
 
 ## How can you tell whether a creator email will work?
 
-Read the `email_status` column. Every row's best email is graded `deliverable`, `risky`, `undeliverable` or `unknown`, or `missing` when there is none, using four DNS checks: syntax, a mail-server (MX) lookup, a role-address check and a list of about 8,000 disposable domains. Grading has been included in the price since 2026-08-29.
+Read the `email_status` column. Every row's best email is graded `deliverable`, `risky`, `undeliverable` or `unknown`, or `missing` when there is none, using four DNS checks: syntax, a mail-server (MX) lookup, a role-address check and a list of disposable domains. Grading has been included in the price since 2026-08-29.
 
 No mailbox is probed over SMTP, so an address on a catch-all domain, or a deleted mailbox on a domain that still runs mail servers, can still grade `deliverable`; warm a new list with a soft first send. Role addresses such as `info@` grade `risky`, and `extra_emails` are delivered unverified.
 
@@ -93,7 +93,7 @@ Set `onlyVerifiedEmail: true` to drop creators with no email or an `undeliverabl
 
 No. This actor cannot search TikTok or Instagram by keyword or hashtag; YouTube keyword search is its only keyword discovery path. You supply TikTok and Instagram handles, or turn on `crossPlatformDiscovery` to add the profiles that discovered YouTube channels link to. On 2026-08-09, 3 of 9 YouTube channels found by keyword linked a TikTok profile.
 
-When we probed on 2026-08-09, TikTok's logged-out hashtag and search pages returned zero usernames, and Instagram's search endpoints answered 302/401. On Instagram, `discoverRelated` can follow the related-accounts list from a handle you supply. Other limits to plan around:
+When we probed on 2026-08-09, TikTok's logged-out hashtag and search pages returned zero usernames, and Instagram's search endpoints answered 302/401. Other limits to plan around:
 
 - No phone numbers on any platform, because none of the three publishes one.
 - Instagram rate-limits shared proxy pools, so at volume some handles are refused. A refused handle is reported by name and never billed, so ask for a handful of Instagram handles per run.
@@ -109,7 +109,7 @@ At those rates the 10-creator default run above costs at most $0.032, and a free
 
 Yes. The same JSON input works in the Apify Console, the REST API, the Python apify-client and Apify's MCP server, where AI agents such as Claude, ChatGPT or Cursor can call it. For a recurring list, schedule the actor with `onlyNewCreators: true` so each run delivers and bills only creators it has not delivered before.
 
-In Claude or ChatGPT (Developer mode), add `https://mcp.apify.com` as a custom connector; the URL `https://mcp.apify.com?tools=flash_scraper/creator-leads-scraper` loads this actor as its own tool, named `flash_scraper--creator-leads-scraper`. `call-actor` waits at most 45 seconds and returns the run status, not rows, so poll `get-actor-run`, then read rows with `get-dataset-items`; a 20-creator YouTube run took 52 seconds on 2026-10-01. See [the agent section of the actor's README](https://apify.com/flash_scraper/creator-leads-scraper#use-it-from-an-ai-agent-mcp) and [Apify's MCP documentation](https://docs.apify.com/platform/integrations/mcp).
+In Claude or ChatGPT (Developer mode), add `https://mcp.apify.com` as a custom connector; the URL `https://mcp.apify.com?tools=flash_scraper/creator-leads-scraper` loads this actor as its own tool, named `flash_scraper--creator-leads-scraper`. `call-actor` waits at most 45 seconds and returns the run status, not rows, so poll `get-actor-run`, then read rows with `get-dataset-items`; a 20-creator YouTube run took 52 seconds on 2026-10-01. See [the agent section of the actor's README](https://apify.com/flash_scraper/creator-leads-scraper#use-it-from-an-ai-agent-mcp) and [Apify's MCP documentation](https://docs.apify.com/mcp).
 
 From Python, with `apify-client` version 3 or later:
 

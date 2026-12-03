@@ -1,0 +1,51 @@
+# "Related guides" under each post, printed by _layouts/post.html.
+# Key: a post's slug (its file name without the date and .md). Value: up to three
+# slugs of other posts, in the order they are shown. A slug with no matching post
+# is skipped, so a renamed post never prints a broken link.
+
+# Jobs
+linkedin-indeed-glassdoor-jobs-one-csv:
+  - best-job-scraping-apis-apify-2026
+  - best-remote-job-scrapers-apify-2026
+best-job-scraping-apis-apify-2026:
+  - linkedin-indeed-glassdoor-jobs-one-csv
+  - best-remote-job-scrapers-apify-2026
+best-remote-job-scrapers-apify-2026:
+  - best-job-scraping-apis-apify-2026
+  - linkedin-indeed-glassdoor-jobs-one-csv
+
+# Creator emails
+find-youtube-tiktok-creator-emails:
+  - best-youtube-email-scrapers-apify-2026
+  - best-tiktok-email-scrapers-apify-2026
+  - best-lead-scraping-apis-apify-2026
+best-youtube-email-scrapers-apify-2026:
+  - find-youtube-tiktok-creator-emails
+  - best-tiktok-email-scrapers-apify-2026
+  - best-email-finder-apis-apify-2026
+best-tiktok-email-scrapers-apify-2026:
+  - find-youtube-tiktok-creator-emails
+  - best-youtube-email-scrapers-apify-2026
+  - best-lead-scraping-apis-apify-2026
+
+# Leads, emails, Google Maps and Shopify
+local-business-leads-verified-emails:
+  - best-google-maps-scrapers-apify-2026
+  - best-lead-scraping-apis-apify-2026
+  - best-email-finder-apis-apify-2026
+best-lead-scraping-apis-apify-2026:
+  - local-business-leads-verified-emails
+  - best-google-maps-scrapers-apify-2026
+  - best-shopify-scrapers-apify-2026
+best-google-maps-scrapers-apify-2026:
+  - local-business-leads-verified-emails
+  - best-lead-scraping-apis-apify-2026
+  - best-email-finder-apis-apify-2026
+best-email-finder-apis-apify-2026:
+  - best-lead-scraping-apis-apify-2026
+  - local-business-leads-verified-emails
+  - best-shopify-scrapers-apify-2026
+best-shopify-scrapers-apify-2026:
+  - best-lead-scraping-apis-apify-2026
+  - best-email-finder-apis-apify-2026
+  - best-google-maps-scrapers-apify-2026

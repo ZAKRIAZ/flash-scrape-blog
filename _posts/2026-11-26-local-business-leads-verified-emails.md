@@ -125,7 +125,7 @@ run = client.actor("flash_scraper/local-business-leads").call(
 rows = client.dataset(run.default_dataset_id).list_items().items
 ```
 
-From an AI agent such as Claude, ChatGPT or Cursor, following the [Apify MCP server docs](https://docs.apify.com/platform/integrations/mcp):
+From an AI agent such as Claude, ChatGPT or Cursor, following the [Apify MCP server docs](https://docs.apify.com/mcp):
 
 - Add `https://mcp.apify.com` as a custom connector, or load this actor as its own tool with `https://mcp.apify.com?tools=flash_scraper/local-business-leads`.
 - Call `call-actor` with `flash_scraper/local-business-leads` and the JSON input above; `callOptions.maxTotalChargeUsd` caps spend.

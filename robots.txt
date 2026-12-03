@@ -2,7 +2,7 @@
 # All crawlers are welcome: search engines and AI answer engines alike.
 # Crawlers read robots.txt only at the host root (https://zakriaz.github.io/robots.txt),
 # so this copy records the policy for this project site; the sitemap is also
-# submitted directly in Google Search Console and Bing Webmaster Tools.
+# submitted directly in Google Search Console.
 
 User-agent: *
 Allow: /
