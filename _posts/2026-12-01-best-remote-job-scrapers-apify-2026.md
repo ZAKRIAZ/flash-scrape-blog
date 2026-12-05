@@ -87,6 +87,8 @@ Each entry uses only the actor's own Store listing as the public Apify API retur
 
 [Remote Jobs Scraper](https://apify.com/flash_scraper/remote-job-aggregator) is ours. Its listing names the boards in the table, merged into one feed deduplicated by URL and by title and company, with annualized salaries where published and visa and relocation flags. Its README says `onlyNewJobs` on a schedule delivers only postings not in its 90-day memory, and `webhookUrl` posts a digest to any webhook.
 
+An open-source (MIT) Python client and command-line tool for Remote Jobs Scraper, with examples, is on GitHub: [ZAKRIAZ/remote-jobs-api](https://github.com/ZAKRIAZ/remote-jobs-api).
+
 ## Which one fits a daily remote jobs feed?
 
 Start from the boards you need, then compare the start fee, the price per job and any extra events on each Pricing tab, and test a small run first. The pointers below match common needs to what each listing says; they are not a ranking.

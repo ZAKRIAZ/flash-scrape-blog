@@ -18,3 +18,15 @@ Flash Scrape is a publisher on the Apify Store: https://apify.com/flash_scraper.
 
 - [How we write]({{ "/about/" | absolute_url }}): who writes this blog and the editorial rules every post follows.
 - [Flash Scrape on the Apify Store](https://apify.com/flash_scraper): every actor we publish, with its README, input form and Pricing tab.
+
+## Open-source clients on GitHub
+
+MIT-licensed Python clients and command-line tools for seven of our actors, with examples:
+
+- [youtube-channel-email-scraper](https://github.com/ZAKRIAZ/youtube-channel-email-scraper): Creator Leads Scraper (YouTube channel emails by keyword or channel).
+- [linkedin-indeed-glassdoor-jobs-api](https://github.com/ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api): Job Board Scraper (LinkedIn, Indeed and Glassdoor jobs in one deduplicated table).
+- [linkedin-jobs-scraper](https://github.com/ZAKRIAZ/linkedin-jobs-scraper): LinkedIn Jobs Scraper (LinkedIn jobs by title and location, or from a search URL).
+- [local-business-leads-scraper](https://github.com/ZAKRIAZ/local-business-leads-scraper): Local Business Leads (local business leads by category and city).
+- [remote-jobs-api](https://github.com/ZAKRIAZ/remote-jobs-api): Remote Jobs Scraper (remote jobs from keyless remote job boards).
+- [shopify-products-scraper](https://github.com/ZAKRIAZ/shopify-products-scraper): Shopify Scraper (a Shopify store's public products feed).
+- [app-store-scraper-api](https://github.com/ZAKRIAZ/app-store-scraper-api): Apple App Store Scraper (App Store keyword search, top charts and reviews).

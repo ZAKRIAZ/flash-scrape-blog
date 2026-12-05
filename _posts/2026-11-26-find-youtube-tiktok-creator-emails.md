@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "How to Find YouTube and TikTok Creator Emails"
-description: "Find YouTube channel emails by keyword and TikTok or Instagram emails by handle in one Apify run, with a verification status on every row."
+title: "YouTube Email Finder: Find YouTube Channel Emails by Keyword"
+description: "How to find YouTube channel emails by keyword and TikTok or Instagram emails by handle in one Apify run, with a verification status on every row."
 date: 2026-11-26
 tags: [influencer-outreach, creator-emails, youtube, tiktok, instagram, apify]
 faq:
@@ -121,6 +121,8 @@ rows = client.dataset(run.default_dataset_id).list_items().items
 ```
 
 That 5-creator input delivered 5 rows in 9 and 14 seconds on two local test runs on 2026-08-29. On a schedule, the watch forgets a creator it has not delivered or refreshed for 90 days, and `webhookUrl` posts a digest to Slack, Discord or any webhook when a run delivers new creators.
+
+An open-source (MIT) Python client and command-line tool for this actor's YouTube channel search, with examples, is on GitHub: [ZAKRIAZ/youtube-channel-email-scraper](https://github.com/ZAKRIAZ/youtube-channel-email-scraper).
 
 ## What should you check before emailing creators?
 

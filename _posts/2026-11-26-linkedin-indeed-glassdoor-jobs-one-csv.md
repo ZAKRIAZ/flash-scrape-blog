@@ -100,6 +100,8 @@ curl -X POST "https://api.apify.com/v2/acts/flash_scraper~multi-jobboard-scraper
 
 For a CSV file, read a finished run's dataset with `format=csv`, optionally with one of the saved views: `https://api.apify.com/v2/datasets/DATASET_ID/items?view=salary&format=csv`. In n8n use the Apify node, and in Make or Zapier the Apify app's Run an Actor module.
 
+An open-source (MIT) Python client and command-line tool for this actor, with examples, is on GitHub: [ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api](https://github.com/ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api).
+
 ## How do AI agents run it through MCP?
 
 Add `https://mcp.apify.com` as a custom connector in Claude or ChatGPT (Developer mode), or install the Apify plugin in Cursor, and sign in with OAuth or an Apify token. The agent then calls `call-actor` with `flash_scraper/multi-jobboard-scraper`, or loads the actor as its own tool, and reads the rows with `get-dataset-items`.

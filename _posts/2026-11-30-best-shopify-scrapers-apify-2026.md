@@ -67,6 +67,8 @@ Each entry uses only the actor's own Store listing as the public Apify API retur
 
 [Shopify Scraper](https://apify.com/flash_scraper/shopify-store-scraper) is ours. Its README says it exports a store's products, prices, SKUs and in-stock flags from the public `/products.json` feed, up to the 25,000 products that feed serves per store, plus a store profile row with theme, currency, country and catalogue size, and that with **Only changed products** on, runs after a baseline return only what changed. It also finds popular Shopify stores whose web address contains a keyword, from the Chrome UX Report list of the 1 million most-visited websites, with public emails; it returns no stock counts, reviews or App Store data. On 2026-11-30 it listed 18 total users, and rows, one per product or one per variant, were listed at $3 per 1,000 on every plan.
 
+An open-source (MIT) Python client and command-line tool for Shopify Scraper, with examples, is on GitHub: [ZAKRIAZ/shopify-products-scraper](https://github.com/ZAKRIAZ/shopify-products-scraper).
+
 ## Which one should you use?
 
 Start from the data you need: a store's catalog, changes over time, a list of stores, App Store data or product reviews. Then compare prices on each Pricing tab and test a small run first. The pointers below match common needs to what each listing says; they are not a ranking.

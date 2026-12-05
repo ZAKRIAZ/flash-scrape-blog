@@ -80,6 +80,8 @@ Each entry uses only the actor's own Store listing as the public Store API retur
 
 [Job Board Scraper](https://apify.com/flash_scraper/multi-jobboard-scraper) is ours. Its README says one search across LinkedIn, Indeed, Glassdoor and eight keyless job boards returns one deduplicated row per role, and that it can also read the careers boards of up to 200 named companies per run. The same README says the eight boards are opt-in, seven of them remote-only, and that Glassdoor is intermittently blocked. On 2026-11-27 it listed 214 total users, 54 in the last 30 days and a 5.0 rating from 7 reviews. Jobs cost $5 per 1,000 on the free plan and $4 to $5 on paid plans, plus $0.00005 per run start.
 
+An open-source (MIT) Python client and command-line tool for Job Board Scraper, with examples, is on GitHub: [ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api](https://github.com/ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api).
+
 ## Which one should you use?
 
 Start from where the jobs you need are posted, then compare the listed prices on each Pricing tab and test a small search before a large run. The pointers below match common needs to what each listing says the actor covers; they are not a ranking.

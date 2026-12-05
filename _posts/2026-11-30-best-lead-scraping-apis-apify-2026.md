@@ -86,9 +86,13 @@ Each entry uses only the actor's own Store listing as the public Apify API retur
 
 [Creator Leads Scraper](https://apify.com/flash_scraper/creator-leads-scraper) is ours. Its README says it finds YouTube channels by keyword and reads TikTok and Instagram handles you paste, returning one row per creator with followers, social links, a 0-100 lead score and any email the creator published, MX-checked. On 2026-11-30 it listed 190 total users. YouTube leads cost $3 per 1,000 on the free plan and TikTok or Instagram leads $4, with $2.40 to $3.60 on paid plans, and optional AI-written openers cost extra.
 
+An open-source (MIT) Python client and command-line tool for Creator Leads Scraper's YouTube channel search, with examples, is on GitHub: [ZAKRIAZ/youtube-channel-email-scraper](https://github.com/ZAKRIAZ/youtube-channel-email-scraper).
+
 ### 10. Local Business Leads (ours)
 
 [Local Business Leads](https://apify.com/flash_scraper/local-business-leads) is ours. Its README says it finds businesses by category and city on OpenStreetMap, reads each business's website for emails, phones and social profiles, checks email domains for mail servers (MX) and scores every row 0-100; it does not scrape Google Maps. On 2026-11-30 it listed 89 total users. Leads cost $5 per 1,000 on the free plan and $3.50 to $4.50 on paid plans.
+
+An open-source (MIT) Python client and command-line tool for Local Business Leads, with examples, is on GitHub: [ZAKRIAZ/local-business-leads-scraper](https://github.com/ZAKRIAZ/local-business-leads-scraper).
 
 ## Which one should you use?
 

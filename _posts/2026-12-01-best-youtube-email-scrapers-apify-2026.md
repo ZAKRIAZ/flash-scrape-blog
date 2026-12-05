@@ -91,6 +91,8 @@ Each entry uses only the actor's own Store listing as the public Apify API retur
 
 [Creator Leads Scraper](https://apify.com/flash_scraper/creator-leads-scraper) is ours. Its listing names YouTube influencer search, plus TikTok and Instagram emails by handle. Its README says YouTube channels can also be pasted as @handles, IDs or URLs, and that every email comes from public text such as a bio, About page, video description or linked website. [How to Find YouTube and TikTok Creator Emails]({{ "/find-youtube-tiktok-creator-emails/" | relative_url }}) walks through its inputs.
 
+An open-source (MIT) Python client and command-line tool for Creator Leads Scraper, with examples, is on GitHub: [ZAKRIAZ/youtube-channel-email-scraper](https://github.com/ZAKRIAZ/youtube-channel-email-scraper).
+
 ### 7. YouTube Channel Leads Scraper (ours)
 
 [YouTube Channel Leads Scraper](https://apify.com/flash_scraper/youtube-leads-scraper) is ours. Its listing says it finds YouTube channels by keyword or channel URL and gets each channel email from the About page and linked site, plus subscriber filters and a 0-100 lead score. Its README adds recent video descriptions as a source and says many channels publish no email anywhere.

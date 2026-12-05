@@ -131,6 +131,8 @@ From an AI agent such as Claude, ChatGPT or Cursor, following the [Apify MCP ser
 - Call `call-actor` with `flash_scraper/local-business-leads` and the JSON input above; `callOptions.maxTotalChargeUsd` caps spend.
 - Poll `get-actor-run`, then read the rows with `get-dataset-items`.
 
+An open-source (MIT) Python client and command-line tool for this actor, with examples, is on GitHub: [ZAKRIAZ/local-business-leads-scraper](https://github.com/ZAKRIAZ/local-business-leads-scraper).
+
 ## Frequently asked questions
 
 ### How much does Local Business Leads cost?
