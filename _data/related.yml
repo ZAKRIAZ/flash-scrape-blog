@@ -7,12 +7,19 @@
 linkedin-indeed-glassdoor-jobs-one-csv:
   - best-job-scraping-apis-apify-2026
   - best-remote-job-scrapers-apify-2026
+  - linkedin-jobs-scrapers-apify-2026
 best-job-scraping-apis-apify-2026:
   - linkedin-indeed-glassdoor-jobs-one-csv
   - best-remote-job-scrapers-apify-2026
+  - linkedin-jobs-scrapers-apify-2026
 best-remote-job-scrapers-apify-2026:
   - best-job-scraping-apis-apify-2026
   - linkedin-indeed-glassdoor-jobs-one-csv
+  - linkedin-jobs-scrapers-apify-2026
+linkedin-jobs-scrapers-apify-2026:
+  - best-job-scraping-apis-apify-2026
+  - linkedin-indeed-glassdoor-jobs-one-csv
+  - best-remote-job-scrapers-apify-2026
 
 # Creator emails
 find-youtube-tiktok-creator-emails:
