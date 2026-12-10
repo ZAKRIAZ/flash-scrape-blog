@@ -3,12 +3,13 @@ layout: post
 title: "Best Job Scraping APIs on Apify in 2026, Compared"
 description: "Eight job scraping APIs on the Apify Store, ordered by total users on 2026-11-27: what each covers, listed prices and users. One of them is ours."
 date: 2026-11-27
+last_modified_at: 2026-12-08
 tags: [job scraping, job scraping api, linkedin jobs, indeed jobs, glassdoor jobs, apify, comparison]
 faq:
   - q: "What is the most-used job scraping API on Apify?"
     a: "Among the job actors our ten Store searches returned, it is Linkedin Jobs Scraper, with 184,649 total users and 13,008 in the last 30 days on 2026-11-27."
   - q: "How much do job scraping APIs on Apify cost?"
-    a: "On 2026-11-27 the seven actors here that charge per row listed free-plan prices from $0.10 per 1,000 results (Indeed Jobs Scraper) to $12 per 1,000 jobs (Career Site Job Listing API), and Google Jobs Scraper listed $0.09 per results page of up to 10 jobs. All eight list lower prices on their higher paid plans. The Pricing tab on each actor's Store page is authoritative."
+    a: "On 2026-11-27 the seven actors here that charge per row listed free-plan prices from $0.10 per 1,000 results (Indeed Jobs Scraper) to $12 per 1,000 jobs (Career Site Job Listing API), and Google Jobs Scraper listed $0.09 per results page of up to 10 jobs. All eight listed lower prices on their higher paid plans that day. The Pricing tab on each actor's Store page is authoritative."
   - q: "Which actors search LinkedIn, Indeed and Glassdoor in one run?"
     a: "In this list, two do, and both listings mention deduplication across boards. Jobs API, Job Scraper: LinkedIn Jobs, Indeed, Glassdoor Scraper covers LinkedIn, Indeed, Glassdoor, ZipRecruiter and more job boards in one run. Our Job Board Scraper searches LinkedIn, Indeed and Glassdoor by default, plus eight opt-in boards, seven of them remote-only."
   - q: "Can I get jobs straight from company career sites?"
@@ -70,7 +71,7 @@ Each entry uses only the actor's own Store listing as the public Store API retur
 
 ### 6. Jobs API, Job Scraper: LinkedIn Jobs, Indeed, Glassdoor Scraper
 
-[Jobs API, Job Scraper: LinkedIn Jobs, Indeed, Glassdoor Scraper](https://apify.com/openclawai/job-board-scraper): its listing says it covers LinkedIn, Indeed, Glassdoor, ZipRecruiter and more job boards in one run, returning title, company, salary, location and full description as JSON or CSV, with no login, and its README summary mentions auto-deduplication across boards. On 2026-11-27 it listed 7,301 total users, 1,443 in the last 30 days and a 5.0 rating from 7 reviews. Jobs cost $5 per 1,000 on the free plan and $3 to $4 on paid plans, plus $0.00001 per stored row and $0.00005 per run start on the free plan, and its pricing record marks platform usage as paid by the user.
+[Jobs API, Job Scraper: LinkedIn Jobs, Indeed, Glassdoor Scraper](https://apify.com/openclawai/job-board-scraper): its listing says it covers LinkedIn, Indeed, Glassdoor, ZipRecruiter and more job boards in one run, returning title, company, salary, location and full description as JSON or CSV, with no login, and its README summary mentions auto-deduplication across boards. On 2026-11-27 it listed 7,301 total users, 1,443 in the last 30 days and a 5.0 rating from 7 reviews. That day, jobs cost $5 per 1,000 on the free plan and $3 to $4 on paid plans, plus $0.00001 per stored row and $0.00005 per run start on the free plan, and its pricing record marked platform usage as paid by the user.
 
 ### 7. Google Jobs Scraper
 
@@ -102,7 +103,7 @@ Among the job actors our ten Store searches returned, it is Linkedin Jobs Scrape
 
 ### How much do job scraping APIs on Apify cost?
 
-On 2026-11-27 the seven actors here that charge per row listed free-plan prices from $0.10 per 1,000 results (Indeed Jobs Scraper) to $12 per 1,000 jobs (Career Site Job Listing API), and Google Jobs Scraper listed $0.09 per results page of up to 10 jobs. All eight list lower prices on their higher paid plans. The Pricing tab on each actor's Store page is authoritative.
+On 2026-11-27 the seven actors here that charge per row listed free-plan prices from $0.10 per 1,000 results (Indeed Jobs Scraper) to $12 per 1,000 jobs (Career Site Job Listing API), and Google Jobs Scraper listed $0.09 per results page of up to 10 jobs. All eight listed lower prices on their higher paid plans that day. The Pricing tab on each actor's Store page is authoritative.
 
 ### Which actors search LinkedIn, Indeed and Glassdoor in one run?
 

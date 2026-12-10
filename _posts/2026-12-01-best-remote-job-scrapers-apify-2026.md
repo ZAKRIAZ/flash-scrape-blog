@@ -3,6 +3,7 @@ layout: post
 title: "Best Remote Job Scrapers on Apify in 2026, Compared"
 description: "Five remote job scrapers, the most-used in our Apify Store searches on 2026-12-01, with boards, prices, start fees and monthly costs. One more is ours."
 date: 2026-12-01
+last_modified_at: 2026-12-08
 tags: [remote jobs scraper, remote job board scraper, remote jobs api, remote job aggregator, remoteok, we work remotely, himalayas, apify, comparison]
 faq:
   - q: "What is the most-used remote job scraper on Apify?"
@@ -42,7 +43,7 @@ The table shows each actor's sources, pricing model, run-start fee, any pricing 
 | 5 | [Remote Jobs Scraper (hirebase)](https://apify.com/hirebase/remote-jobs) | Company career pages on 20+ ATS platforms | Pay per event: $0.005 per result; same | $0.001 per GB; default 4,096 MB | None listed | 613 / 193 | 1,419 | No reviews |
 | 6 | [Remote Jobs Scraper](https://apify.com/flash_scraper/remote-job-aggregator) (ours) | RemoteOK, We Work Remotely, Working Nomads, DevITjobs US and UK, Remotive, Jobicy, Himalayas, Hacker News; opt-in Arbeitnow | Pay per event: $0.003 per job; $0.0021-$0.0027 | $0.00005 per GB; default 512 MB | None listed | 151 / 25 | 128 | No reviews |
 
-All six list an "Actor Start" event charged per GB of run memory, at least once per run. Both inlifeprojects actors pass platform usage costs on to users, who pay usage on top ("+ usage"). Listed extras: benthepythondev $0.003 per job result with a salary field, an event its record calls optional enrichment, and memo23 $0.001 per employer email found, opt-in.
+All six list an "Actor Start" event charged per GB of run memory, at least once per run. Both inlifeprojects actors pass platform usage costs on to users, who pay usage on top ("+ usage"). Listed extras: benthepythondev $0.003 per job result with a salary field, an event its record called optional enrichment, and memo23 $0.001 per employer email found, opt-in.
 
 ## What does a remote jobs feed cost per run and per month?
 
@@ -69,7 +70,7 @@ Each entry uses only the actor's own Store listing as the public Apify API retur
 
 ### 2. Remote Jobs Scraper (benthepythondev)
 
-[Remote Jobs Scraper (benthepythondev)](https://apify.com/benthepythondev/remote-jobs-aggregator): its listing says it collects remote jobs from seven boards, each tagged worldwide, region-restricted or hybrid with the employer's sentence as proof, with duplicates removed, an only-new mode and an eligibleFrom country filter, in English only. Its README summary adds visa-sponsorship statements and salaries converted to annual USD where usable. Its current pricing record started on 2026-11-30.
+[Remote Jobs Scraper (benthepythondev)](https://apify.com/benthepythondev/remote-jobs-aggregator): its listing says it collects remote jobs from seven boards, each tagged worldwide, region-restricted or hybrid with the employer's sentence as proof, with duplicates removed, an only-new mode and an eligibleFrom country filter, in English only. Its README summary adds visa-sponsorship statements and salaries converted to annual USD where usable. Its pricing record current on 2026-12-01 started on 2026-11-30.
 
 ### 3. Remote Jobs Aggregator (memo23)
 

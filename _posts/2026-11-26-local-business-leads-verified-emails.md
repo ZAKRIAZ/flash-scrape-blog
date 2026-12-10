@@ -3,6 +3,7 @@ layout: post
 title: "Local Business Leads with Verified Emails, No Google Maps"
 description: "How to get local business leads with verified emails without Google Maps: OpenStreetMap discovery, website crawling, DNS email checks and honest limits."
 date: 2026-11-26
+last_modified_at: 2026-12-09
 tags: [local business leads, lead generation, email verification, openstreetmap, apify]
 faq:
   - q: "How much does Local Business Leads cost?"
@@ -57,7 +58,7 @@ Email coverage varies too, because many US small businesses publish only a phone
 For agency work:
 
 - **Plumbers and electricians** are sparse, so run a small test before you promise a client a list size.
-- **When an area runs out**, the status message says so, with the counts. Turn on `expandNearby` to widen the search in rings around the city; widened rows are labelled in `query_location`.
+- **When an area runs out**, turn on `expandNearby` to widen the search in rings around the city; widened rows are labelled in `query_location`.
 - **Some websites refuse datacenter requests**: 8 of the 55 website-bearing rows on the 2026-08-08 reference run. Such a row shows `site_blocked` in `website_platform_status`: the site answered and refused, so the business is live.
 
 ## What is a contact-only row, and why does it matter for billing?
@@ -107,7 +108,7 @@ They answer different questions. Local Business Leads finds businesses on OpenSt
 | Proxy | Not needed | Apify Proxy, on by default |
 | Rows per search | Every matching business in the city's bounding box, up to `maxItems` | About 20-30 places per search |
 
-Use Local Business Leads when the email is the point, and a Google Maps scraper when you need ratings and review counts. Each row's `google_maps_url` opens a Google Maps search for that business; nothing is scraped from Google to build it.
+Use Local Business Leads when the email is the point, and a Google Maps scraper when you need ratings and review counts. On rows found on OpenStreetMap, `google_maps_url` links to a Google Maps search for the business's name and address, or to a map pin when the row has no address; nothing is scraped from Google to build it.
 
 ## Can I run it from the API or an AI agent?
 

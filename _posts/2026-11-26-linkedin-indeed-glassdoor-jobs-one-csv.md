@@ -3,6 +3,7 @@ layout: post
 title: "LinkedIn, Indeed and Glassdoor Jobs in One CSV or API"
 description: "Get LinkedIn, Indeed and Glassdoor job postings as one deduplicated table, then export a CSV or call it by API or MCP. Sourced numbers, working input."
 date: 2026-11-26
+last_modified_at: 2026-12-09
 tags: [job scraping, linkedin jobs, indeed jobs, glassdoor jobs, job alerts, apify, mcp]
 faq:
   - q: "Does it need a LinkedIn, Indeed or Glassdoor account or API key?"
@@ -25,7 +26,7 @@ faq:
 
 Yes. One run searches LinkedIn, Indeed and Glassdoor together and returns one deduplicated row per role, with the same 65 columns on every row, ready to export as CSV, JSON or Excel. On a private test run on 2026-11-17, a default search returned 60 rows, 20 from each board, in 38 seconds.
 
-That run used the form's defaults, `software engineer` in `New York, NY`. Title, date posted, description and company were filled on 60 of 60 rows, and 53 of 60 carried a salary. The other runs that hour each lost one board to a block or a timeout, and the run status named the board.
+That run used the form's defaults, `software engineer` in `New York, NY`. Title, date posted, description and company were filled on 60 of 60 rows, and 53 of 60 carried a salary. Three of the four other default-form runs that hour each lost one board to a block or a timeout, and the run status named the board.
 
 You can also tick eight keyless boards, and read up to 200 employers' own careers boards through `atsCompanies`; all of it lands in the same table.
 
@@ -45,7 +46,7 @@ Each board fills different columns, which is the practical reason to merge them.
 | Indeed | Company size band, revenue, addresses, the employer's own website | Company fields on about 55-70% of Indeed rows; salary on 20 of 20 |
 | Glassdoor | Salary and employer rating; since 2026-10-16 also industry, size, revenue, headquarters and website | Rating on 88.5% of Glassdoor rows; salary on 20 of 20 |
 
-Industry and company-field rates come from two live runs on 2026-08-07, the rating from every Glassdoor row delivered by 2026-08-23, and the salary counts from the 2026-11-17 run. Unpublished fields stay null, so the CSV lines up. Glassdoor is marked intermittently blocked: some runs get HTTP 403, an upstream block that clears within hours; the run status then names it and the missing board bills nothing.
+Industry and company-field rates come from two live runs on 2026-08-07, the rating from every Glassdoor row delivered by 2026-08-23, and the salary counts from the 2026-11-17 run. Unpublished fields stay null, so the CSV lines up. Glassdoor is marked intermittently blocked: some runs get HTTP 403, an upstream block that clears within hours; the missing board bills nothing.
 
 ## How do you get only new jobs on a schedule?
 
@@ -118,7 +119,7 @@ To load the actor as its own tool, connect to `https://mcp.apify.com?tools=flash
 
 The actor charges per delivered row: $0.005 per job on Apify's free plan, or $5 per 1,000, read off the live Store pricing record on 2026-11-07, plus $0.00005 per run start. Paid plans pay the same or less. The [Pricing tab](https://apify.com/flash_scraper/multi-jobboard-scraper/pricing) on the actor's Store page is authoritative, so check it before a large run.
 
-A job found on three boards in one search bills once, rows removed by a filter bill nothing, and a failed or empty run bills only the start. At the free-plan rate, each plus the run start, the default form delivers at most 60 deduplicated jobs for at most $0.30, and a 500-job sweep costs $2.50.
+A job found on three boards in one search bills once, rows removed by a filter bill nothing, and an empty run bills only the start. At the free-plan rate, each plus the run start, the default form delivers at most 60 deduplicated jobs for at most $0.30, and a 500-job sweep costs $2.50.
 
 ## FAQ
 
