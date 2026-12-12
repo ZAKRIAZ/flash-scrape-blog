@@ -40,7 +40,7 @@ The table shows each actor's use case, what its listing says it returns, its lis
 | 3 | [Google Maps Reviews Scraper](https://apify.com/compass/google-maps-reviews-scraper) | (b) Reviews | Review text, published date, owner response, review URL and reviewer details, from place URLs | $0.60 per 1,000 reviews; $0.15-$0.45 | 73,645 / 9,897 | 4.9 (198) |
 | 4 | [Google Places Scraper](https://apify.com/flash_scraper/google-maps-places) (ours) | (a) Places and business listings | Name, star rating, review count, category, address and hours summary; optional phone and website | $5 per 1,000 places; $2.50-$4.50 | 10 / 2 | 5.0 (1) |
 
-All four charge per event. The three picks each list a run-start fee of $0.00005 per GB of run memory, and ours lists none. Google Maps Scraper lists nine add-on events and Google Maps Email Extractor six, such as filters, extra place details, company contacts, business leads and email verification, each billed on top of the place price; Google Maps Reviews Scraper and ours list no add-ons. Our rating rests on one review.
+All four charge per event. The three picks each list a run-start fee of $0.00005 per GB of run memory, and ours lists none. Google Maps Scraper lists nine add-on events and Google Maps Email Extractor six, such as filters, extra place details, company contacts, business leads and email verification, each billed on top of the place price; Google Maps Reviews Scraper lists no add-ons. Ours lists one: phone and website are included in the place price until 2026-12-25, then add $0.002 per place on the free plan. Our rating rests on one review.
 
 ## What does each actor do, according to its listing?
 
