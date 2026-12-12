@@ -60,7 +60,7 @@ Each entry uses only the actor's own Store listing as the public Apify API retur
 
 ### 4. Google Places Scraper (ours)
 
-[Google Places Scraper](https://apify.com/flash_scraper/google-maps-places) is ours. Its listing says it reads the public Google Maps website in a real browser, with no Google API key: search terms and cities go in, and name, star rating, review count, category, address, hours summary and optional phone and website come out. Its README adds that one search returns roughly 20-30 places, so volume comes from more terms and cities, up to 25 searches per run, that the address is the street line without city or ZIP, and that it reads no emails or review text. On 2026-11-30 it listed 10 total users, and places cost $5 per 1,000 on the free plan and $2.50 to $4.50 on paid plans, with phone and website included in the place price.
+[Google Places Scraper](https://apify.com/flash_scraper/google-maps-places) is ours. Its listing says it reads the public Google Maps website in a real browser, with no Google API key: search terms and cities go in, and name, star rating, review count, category, address, hours summary and optional phone and website come out. Its README adds that one search returns roughly 20-30 places, so volume comes from more terms and cities, up to 25 searches per run, that the address is the street line without city or ZIP, and that it reads no emails or review text. On 2026-11-30 it listed 10 total users, and places cost $5 per 1,000 on the free plan and $2.50 to $4.50 on paid plans, with phone and website included in the place price until 2026-12-25 and $0.002 per place on the free plan after that.
 
 ## Which one should you use?
 
