@@ -21,6 +21,8 @@ This guide shows agencies and brands how to collect creator emails, social profi
 
 **Disclosure:** we are Flash Scrape, and we built and maintain Creator Leads Scraper, so read this as a vendor guide and compare other tools before you choose. Every figure below comes from our READMEs or our own recorded test runs, dated where the source gives a date.
 
+![A real Creator Leads Scraper run: YouTube creators with business emails and email checks, emails masked]({{ "/assets/demo/creator.gif" | relative_url }})
+
 ## How do you find YouTube and TikTok creator emails?
 
 Look where creators publish them, because neither platform has a contact-email field: a YouTube About page or video description, a TikTok bio, or the website the creator links to. Creator Leads Scraper reads all of those in one run; its default test run on 2026-10-01 found an email for 4 of 10 creators across YouTube, TikTok and Instagram.
