@@ -76,7 +76,7 @@
     var code = box.querySelector('code'); if (!code) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
     b.addEventListener('click', function () {
-      navigator.clipboard.writeText(code.innerText.replace(/\n$/, '')).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); });
+      navigator.clipboard.writeText(code.innerText.replace(/\n$/, '')).then(function () { b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1400); });
     });
     box.style.position = 'relative'; box.appendChild(b);
   });
@@ -156,4 +156,35 @@
     };
     sel.addEventListener('change', rend); seg(ab, 'l', function (l) { lang = l; rend(); }); rend();
   }
+})();
+
+// Motion: scroll reveal, stat count-up, filter fade, code swap
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-motion');
+  var groups = ['.section-head', '.demo', '.guide-grid > li', '.ledger > li', '.dev-card', '.mcp-builder', '.api-builder', '.api-calls > div', '.closing', '.post-cta'];
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  groups.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el, i) {
+      var r = el.getBoundingClientRect(); if (r.top < innerHeight * .9) return;   // already on screen: no flash
+      el.classList.add('rv'); el.style.setProperty('--d', (Math.min(i % 3, 2) * 0.07) + 's'); io.observe(el);
+    });
+  });
+  // Count the hero stats up once
+  document.querySelectorAll('.hero-stats dt').forEach(function (dt) {
+    var m = dt.textContent.match(/^([\d,.]+)(.*)$/); if (!m) return;
+    var raw = m[1], end = parseFloat(raw.replace(/,/g, '')), dec = (raw.split('.')[1] || '').length, comma = raw.indexOf(',') >= 0, t0 = null;
+    var fmt = function (v) { var s = v.toFixed(dec); return comma ? Number(s).toLocaleString('en-US') : s; };
+    dt.setAttribute('aria-label', dt.textContent);
+    var step = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); dt.textContent = fmt(end * e) + m[2]; if (k < 1) requestAnimationFrame(step); };
+    setTimeout(function () { requestAnimationFrame(step); }, 350);
+  });
+  // Re-run the fade when the topic filter changes
+  var bar = document.querySelector('.topics');
+  if (bar) bar.addEventListener('click', function (ev) { if (!ev.target.closest('button')) return; var m = document.querySelector('main') || document.body; m.classList.remove('topics-in'); void m.offsetWidth; m.classList.add('topics-in'); });
+  // Soft swap when a builder's code changes
+  ['mcp-out', 'api-out'].forEach(function (id) {
+    var el = document.getElementById(id); if (!el) return;
+    new MutationObserver(function () { el.classList.add('swap'); requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove('swap'); }); }); }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
 })();

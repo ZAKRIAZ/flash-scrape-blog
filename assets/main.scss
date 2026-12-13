@@ -442,3 +442,23 @@ div.highlighter-rouge > div.highlight { padding-right: 84px !important; }
   .dev-tabs { display: flex; } .dev-tabs a { flex: 1; justify-content: center; padding: 0 8px; }
   .api-sel, .api-sel select { width: 100%; min-width: 0; }
 }
+
+// Motion
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: $ease; }
+.hero-text > * { animation: rise .7s $ease both; }
+.hero-text > :nth-child(2) { animation-delay: .08s; } .hero-text > :nth-child(3) { animation-delay: .16s; }
+.hero-text > :nth-child(4) { animation-delay: .24s; } .hero-text > :nth-child(5) { animation-delay: .32s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.js-motion .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s $ease, transform .6s $ease; transition-delay: var(--d, 0s); }
+.js-motion .rv.in { opacity: 1; transform: none; }
+.guide { transition: border-color .2s $ease, background-color .2s $ease, transform .25s $ease, box-shadow .25s $ease; }
+.guide:hover { transform: translateY(-3px); box-shadow: 0 14px 34px -18px rgba(91, 143, 232, .45); }
+.guide .read { transition: color .15s $ease; } .guide .read::after { content: "\2192"; display: inline-block; margin-left: 6px; transition: transform .2s $ease; }
+.guide:hover .read::after { transform: translateX(4px); }
+.demo { transition: border-color .2s $ease, transform .25s $ease; } .demo:hover { border-color: $line-2; transform: translateY(-2px); }
+.btn:active, .topics button:active, .seg button:active, .copy:active { transform: scale(.97); }
+.topics-in [data-topic]:not([hidden]) { animation: rise .35s $ease both; }
+.hero-stats dt { font-variant-numeric: tabular-nums; }
+.copy.ok { color: #7fd6a8; border-color: rgba(127, 214, 168, .4); }
+#mcp-out, #api-out { transition: opacity .18s $ease; } .swap { opacity: .25; }
