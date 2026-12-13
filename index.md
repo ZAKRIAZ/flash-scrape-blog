@@ -61,11 +61,11 @@ layout: default
 <section class="demos" aria-labelledby="demos-h">
   <div class="section-head">
     <h2 id="demos-h">Watch a run</h2>
-    <p>Real actor output, emails masked</p>
+    <p>Each one opens on the actor's public Apify Store page, then plays a real run. Emails masked</p>
   </div>
   <div class="demo-grid">
     <a class="demo demo-wide" href="https://apify.com/flash_scraper/creator-leads-scraper" rel="noopener">
-      <video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Creator Leads Scraper run: YouTube creators with business emails"></video>
+      <video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="The Creator Leads Scraper Store page, then a real run: YouTube creators with business emails"></video>
       <div class="demo-body">
         <h3>YouTube creators with business emails</h3>
         <p>Search by niche and get channels that publish a business email, each with an email check</p>
@@ -73,7 +73,7 @@ layout: default
       </div>
     </a>
     <a class="demo" href="https://apify.com/flash_scraper/remote-job-aggregator" rel="noopener">
-      <video src="{{ "/assets/demo/remote.mp4" | relative_url }}" poster="{{ "/assets/demo/remote.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Remote Jobs Scraper run: jobs from 9 remote job boards"></video>
+      <video src="{{ "/assets/demo/remote.mp4" | relative_url }}" poster="{{ "/assets/demo/remote.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="The Remote Jobs Scraper Store page, then a real run: jobs from 9 remote job boards"></video>
       <div class="demo-body">
         <h3>Remote jobs from 9 boards</h3>
         <p>One run, one deduplicated feed, only new jobs on repeat runs</p>
@@ -81,7 +81,7 @@ layout: default
       </div>
     </a>
     <a class="demo" href="https://apify.com/flash_scraper/shopify-store-scraper" rel="noopener">
-      <video src="{{ "/assets/demo/shopify.mp4" | relative_url }}" poster="{{ "/assets/demo/shopify.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Shopify Store Scraper run: a store's products with prices and variants"></video>
+      <video src="{{ "/assets/demo/shopify.mp4" | relative_url }}" poster="{{ "/assets/demo/shopify.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="The Shopify Store Scraper Store page, then a real run: a store's products with prices and variants"></video>
       <div class="demo-body">
         <h3>A Shopify store's full catalog</h3>
         <p>Products, prices, variants and stock from the store's public feed</p>
