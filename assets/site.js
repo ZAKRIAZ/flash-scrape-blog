@@ -1,3 +1,25 @@
+// Header: solid once the page scrolls (home starts transparent over the hero); phone menu.
+(function () {
+  var nav = document.querySelector('.nav'); if (!nav) return;
+  var onScroll = function () { nav.classList.toggle('stuck', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var pills = nav.querySelectorAll('.nav-pill a');
+  var secs = ['guides', 'comparisons'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (nav.classList.contains('nav-over') && secs.length && 'IntersectionObserver' in window) {
+    var cur = function (id) { pills.forEach(function (a) { var h = a.getAttribute('href'); var on = id ? h.slice(-id.length - 1) === '#' + id : !/#/.test(h); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); };
+    var vis = {};
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { vis[e.target.id] = e.isIntersecting; });
+      cur(vis.comparisons ? 'comparisons' : vis.guides ? 'guides' : null);
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function (s) { so.observe(s); });
+  }
+  var btn = nav.querySelector('.nav-menu'), sheet = document.getElementById('nav-sheet');
+  if (btn && sheet) {
+    btn.addEventListener('click', function () { var open = btn.getAttribute('aria-expanded') !== 'true'; btn.setAttribute('aria-expanded', open); sheet.hidden = !open; nav.classList.toggle('stuck', open || window.scrollY > 8); });
+    sheet.addEventListener('click', function (e) { if (e.target.tagName === 'A') { btn.setAttribute('aria-expanded', 'false'); sheet.hidden = true; } });
+  }
+})();
 // Flash Scrape Blog hero: three recorded runs in tabs. Opening a tab replays its rows
 // landing once and counts its totals up. Nothing loops. Reduced motion shows the end state.
 (function () {
