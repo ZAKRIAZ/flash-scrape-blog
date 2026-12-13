@@ -1,14 +1,12 @@
 <!DOCTYPE html>
 {%- comment -%}
-  Site shell (replaces minima's default.html). Luxury black/navy design, 2026-12-13.
+  Site shell (replaces minima's default.html). Ink design, 2026-12-13.
   SEO tags, feed link and FAQ JSON-LD still come from _includes/head.html.
 {%- endcomment -%}
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
   {%- include head.html -%}
   <body>
-    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="grain" aria-hidden="true"></div>
-
+    <a class="skip" href="#main">Skip to content</a>
     <header class="nav">
       <div class="nav-inner">
         <a class="brand" href="{{ "/" | relative_url }}" aria-label="Flash Scrape Blog home">
@@ -20,12 +18,12 @@
           <a href="{{ "/" | relative_url }}#guides">Guides</a>
           <a href="{{ "/" | relative_url }}#comparisons">Comparisons</a>
           <a href="{{ "/about/" | relative_url }}">About</a>
-          <a class="btn btn-shimmer btn-sm" href="https://apify.com/flash_scraper" rel="noopener">Apify Store <span aria-hidden="true">→</span></a>
+          <a class="btn btn-sm" href="https://apify.com/flash_scraper" rel="noopener">Apify Store</a>
         </nav>
       </div>
     </header>
 
-    <main class="page-content" aria-label="Content">
+    <main class="page-content" id="main">
       <div class="wrapper">
         {{ content }}
       </div>
@@ -37,7 +35,7 @@
           <img src="{{ "/assets/brand/logo_mark.png" | relative_url }}" alt="" width="34" height="24">
           <div>
             <p class="footer-title">Flash Scrape</p>
-            <p class="footer-sub">Web data tools on Apify: jobs, leads, creator emails, Shopify.</p>
+            <p class="footer-sub">Actors on the Apify Store for jobs, leads, creator emails and Shopify</p>
           </div>
         </div>
         <ul class="footer-links">

@@ -13,14 +13,14 @@ layout: default
 <article class="post h-entry">
 
   <header class="post-header">
-    <span class="eyebrow"><span class="dot"></span>{% if page.slug contains 'apify-2026' %}Comparison{% else %}Guide{% endif %}</span>
+    <p class="meta-line"><a href="{{ "/" | relative_url }}{% if page.slug contains 'apify-2026' %}#comparisons">Comparison{% else %}#guides">Guide{% endif %}</a></p>
     <h1 class="post-title p-name">{{ page.title | escape }}</h1>
     {%- if page.description %}<p class="post-desc">{{ page.description | escape }}</p>{% endif %}
     <p class="post-meta">
       {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: date_format }}</time>
       {%- if page.last_modified_at %} · Updated <time class="dt-updated" datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: date_format }}</time>{% endif -%}
-      {%- if page.author %} • <span class="p-author h-card">{{ page.author }}</span>{% endif -%}
+      {%- if page.author %} · <span class="p-author h-card">{{ page.author }}</span>{% endif -%}
     </p>
   </header>
 
@@ -28,21 +28,21 @@ layout: default
     {{ content }}
   </div>
 
-  <aside class="card card-glow cta-box">
+  <aside class="closing closing-post">
     <h2>Run it on your own data</h2>
-    <p>Every Flash Scrape actor runs on Apify with your own account. Check the Store page for the live price and an input you can try.</p>
-    <a class="btn btn-shimmer" href="https://apify.com/flash_scraper" rel="noopener">Browse Flash Scrape actors <span aria-hidden="true">→</span></a>
+    <p>Every Flash Scrape actor runs on Apify with your own account. The Store page has the live price and an input you can try.</p>
+    <a class="btn btn-primary" href="https://apify.com/flash_scraper" rel="noopener">Browse Flash Scrape actors</a>
   </aside>
 
   {%- assign related = site.data.related[page.slug] -%}
   {%- if related and related.size > 0 %}
   <section class="related-guides" aria-labelledby="related-guides">
     <h2 id="related-guides">Related guides</h2>
-    <ul class="related-grid">
+    <ul class="guide-grid">
       {%- for slug in related -%}
         {%- assign rp = site.posts | where: "slug", slug | first -%}
         {%- if rp and rp.url != page.url %}
-      <li><a class="card post-card" href="{{ rp.url | relative_url }}"><h3>{{ rp.title | escape }}</h3><p>{{ rp.description | escape }}</p></a></li>
+      <li><a class="guide" href="{{ rp.url | relative_url }}"><h3>{{ rp.title | escape }}</h3><p>{{ rp.description | escape }}</p><span class="read">Read</span></a></li>
         {%- endif -%}
       {%- endfor %}
     </ul>
