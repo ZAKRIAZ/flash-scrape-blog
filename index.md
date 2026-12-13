@@ -16,24 +16,31 @@ layout: default
     </div>
   </div>
 
-  <figure class="run" aria-label="Rows from a recorded Remote Jobs Scraper run">
+  <figure class="run" aria-label="Rows from recorded Flash Scrape runs">
     <div class="run-bar">
       <span class="run-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="run-name">remote-job-aggregator</span>
+      <div class="run-tabs" role="tablist" aria-label="Recorded runs">
+        {%- for run in site.data.hero_runs %}
+        <button type="button" role="tab" id="tab-{{ run.id }}" aria-controls="panel-{{ run.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ run.tab }}</button>
+        {%- endfor %}
+      </div>
       <span class="run-state"><span class="live" aria-hidden="true"></span><span class="run-status">Run succeeded</span></span>
     </div>
-    <div class="run-head" aria-hidden="true"><span>Title</span><span>Company</span><span>Salary</span><span>Board</span></div>
-    <ol class="run-rows">
-      {%- for r in site.data.hero_rows %}
-      <li style="--i:{{ forloop.index0 }}"><span class="t">{{ r[0] }}</span><span class="c">{{ r[1] }}</span><span class="s">{{ r[2] }}</span><span class="b b-{{ r[3] | downcase }}">{{ r[3] }}</span></li>
-      {%- endfor %}
-    </ol>
-    <figcaption class="run-foot">
-      <span><b data-count="100">100</b> jobs</span>
-      <span><b data-count="9">9</b> boards</span>
-      <span><b>5.4</b> s</span>
-      <span class="run-note">8 of 100 rows from a recorded run</span>
-    </figcaption>
+    {%- for run in site.data.hero_runs %}
+    <div class="run-panel" role="tabpanel" id="panel-{{ run.id }}" aria-labelledby="tab-{{ run.id }}"{% unless forloop.first %} hidden{% endunless %}>
+      <div class="run-actor">flash_scraper / <b>{{ run.actor }}</b></div>
+      <div class="run-head" aria-hidden="true">{% for h in run.head %}<span>{{ h }}</span>{% endfor %}</div>
+      <ol class="run-rows">
+        {%- for r in run.rows %}
+        <li style="--i:{{ forloop.index0 }}"><span class="t">{{ r[0] }}</span><span class="c">{{ r[1] }}</span><span class="s">{{ r[2] }}</span>{% if run.tagcls %}<span class="b b-{{ r[3] | downcase }}">{{ r[3] }}</span>{% else %}<span class="c">{{ r[3] }}</span>{% endif %}</li>
+        {%- endfor %}
+      </ol>
+      <div class="run-foot">
+        {%- for f in run.foot %}<span><b data-count="{{ f[0] }}">{{ f[0] }}</b> {{ f[1] }}</span>{% endfor %}
+        <span class="run-note">{{ run.note }}</span>
+      </div>
+    </div>
+    {%- endfor %}
   </figure>
 </section>
 
@@ -44,7 +51,7 @@ layout: default
   </div>
   <div class="demo-grid">
     <a class="demo demo-wide" href="https://apify.com/flash_scraper/creator-leads-scraper" rel="noopener">
-      <img src="{{ "/assets/demo/creator.gif" | relative_url }}" alt="A real Creator Leads Scraper run: YouTube creators with business emails" loading="lazy" width="800" height="450">
+      <video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Creator Leads Scraper run: YouTube creators with business emails"></video>
       <div class="demo-body">
         <h3>YouTube creators with business emails</h3>
         <p>Search by niche and get channels that publish a business email, each with an email check</p>
@@ -52,7 +59,7 @@ layout: default
       </div>
     </a>
     <a class="demo" href="https://apify.com/flash_scraper/remote-job-aggregator" rel="noopener">
-      <img src="{{ "/assets/demo/remote.gif" | relative_url }}" alt="A real Remote Jobs Scraper run: jobs from 9 remote job boards" loading="lazy" width="800" height="450">
+      <video src="{{ "/assets/demo/remote.mp4" | relative_url }}" poster="{{ "/assets/demo/remote.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Remote Jobs Scraper run: jobs from 9 remote job boards"></video>
       <div class="demo-body">
         <h3>Remote jobs from 9 boards</h3>
         <p>One run, one deduplicated feed, only new jobs on repeat runs</p>
@@ -60,7 +67,7 @@ layout: default
       </div>
     </a>
     <a class="demo" href="https://apify.com/flash_scraper/shopify-store-scraper" rel="noopener">
-      <img src="{{ "/assets/demo/shopify.gif" | relative_url }}" alt="A real Shopify Store Scraper run: a store's products with prices and variants" loading="lazy" width="800" height="450">
+      <video src="{{ "/assets/demo/shopify.mp4" | relative_url }}" poster="{{ "/assets/demo/shopify.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Shopify Store Scraper run: a store's products with prices and variants"></video>
       <div class="demo-body">
         <h3>A Shopify store's full catalog</h3>
         <p>Products, prices, variants and stock from the store's public feed</p>

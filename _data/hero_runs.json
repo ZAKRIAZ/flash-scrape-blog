@@ -1,0 +1,233 @@
+[
+ {
+  "id": "remote",
+  "tab": "Remote jobs",
+  "actor": "remote-job-aggregator",
+  "head": [
+   "Title",
+   "Company",
+   "Salary",
+   "Board"
+  ],
+  "rows": [
+   [
+    "Senior Brand Manager",
+    "Ergomed",
+    "—",
+    "RemoteOK"
+   ],
+   [
+    "Customer Service Representative",
+    "ShyftOff",
+    "$14–$20/hour",
+    "Remotive"
+   ],
+   [
+    "Senior Implementation Consultant, EMEA",
+    "Fieldguide",
+    "—",
+    "Jobicy"
+   ],
+   [
+    "Content Marketer",
+    "Pave Bank",
+    "—",
+    "RemoteOK"
+   ],
+   [
+    "Inside Sales Contractor",
+    "Credit Wellness, LLC",
+    "OTE $25k–$35k",
+    "Remotive"
+   ],
+   [
+    "Product Support Representative - DBX Agent Cloud",
+    "Dropbox",
+    "—",
+    "Jobicy"
+   ],
+   [
+    "Account Executive, Gig Economy",
+    "SentiLink",
+    "—",
+    "RemoteOK"
+   ],
+   [
+    "US Remote Patient Care Advocate (Customer Service)",
+    "VXI Global Solutions",
+    "$25k–$35k",
+    "Remotive"
+   ]
+  ],
+  "tagcls": true,
+  "foot": [
+   [
+    "100",
+    "jobs"
+   ],
+   [
+    "9",
+    "boards"
+   ],
+   [
+    "5.4",
+    "s"
+   ]
+  ],
+  "note": "8 of 100 rows from a recorded run"
+ },
+ {
+  "id": "creator",
+  "tab": "Creators",
+  "actor": "creator-leads-scraper",
+  "head": [
+   "Channel",
+   "Subscribers",
+   "Email",
+   "Email check"
+  ],
+  "rows": [
+   [
+    "@WIRED",
+    "13.0M",
+    "g•••@gmail.com",
+    "deliverable"
+   ],
+   [
+    "@JeffNippard",
+    "8.8M",
+    "i•••@jeffnippard.com",
+    "risky"
+   ],
+   [
+    "@melrobbins",
+    "6.6M",
+    "d•••@powellspeakers.com",
+    "deliverable"
+   ],
+   [
+    "@bodybuildingcom",
+    "6.0M",
+    "s•••@bodybuilding.com",
+    "risky"
+   ],
+   [
+    "@CalebHammer",
+    "4.2M",
+    "b•••@calebhammer.com",
+    "deliverable"
+   ],
+   [
+    "@mattdavella",
+    "4.1M",
+    "s•••@mattdavella.com",
+    "risky"
+   ],
+   [
+    "@jameshoffmann",
+    "2.6M",
+    "h•••@tenshundredsthousands.com",
+    "risky"
+   ],
+   [
+    "@nischa",
+    "2.3M",
+    "s•••@nischa.me",
+    "risky"
+   ]
+  ],
+  "tagcls": true,
+  "foot": [
+   [
+    "49",
+    "creators"
+   ],
+   [
+    "49",
+    "with an email"
+   ],
+   [
+    "32",
+    "deliverable"
+   ]
+  ],
+  "note": "8 of 49 rows, emails masked"
+ },
+ {
+  "id": "shopify",
+  "tab": "Shopify",
+  "actor": "shopify-store-scraper",
+  "head": [
+   "Product",
+   "Price",
+   "Variants",
+   "Type"
+  ],
+  "rows": [
+   [
+    "Men's Varsity Jersey - Light Grey/Verdant Green",
+    "$130",
+    "13",
+    "Shoes"
+   ],
+   [
+    "Women's Recycled Tee - Logo - Heathered Grey",
+    "$25",
+    "5",
+    "Apparel"
+   ],
+   [
+    "Women's Recycled Tee - Logo - Natural White",
+    "$25",
+    "5",
+    "Apparel"
+   ],
+   [
+    "Women's Wool Runner Mizzles - Natural Black",
+    "$111.50",
+    "7",
+    "Shoes"
+   ],
+   [
+    "Women's Tree Breezer - Warm Camel",
+    "$84",
+    "13",
+    "Shoes"
+   ],
+   [
+    "Women's Tree Glider - Warm White/Multi",
+    "$112",
+    "13",
+    "Shoes"
+   ],
+   [
+    "Anytime Ankle Sock - Natural Grey Heather",
+    "$16",
+    "4",
+    "Socks"
+   ],
+   [
+    "Anytime Crew Sock - Ochre",
+    "$18",
+    "4",
+    "Socks"
+   ]
+  ],
+  "tagcls": false,
+  "foot": [
+   [
+    "2,312",
+    "products"
+   ],
+   [
+    "3",
+    "of 5 stores"
+   ],
+   [
+    "41.6",
+    "s"
+   ]
+  ],
+  "note": "8 rows, sample store: allbirds"
+ }
+]
