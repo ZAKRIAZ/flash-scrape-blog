@@ -27,6 +27,7 @@
             <a href="{{ "/mcp/" | relative_url }}"{% if page.url contains "/mcp" %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 8.5 7.8 3.2a2 2 0 0 1 2.8 2.8L5.6 11M7 7.2l3.6-3.6a2 2 0 0 1 2.8 2.8l-5 5a2 2 0 0 0 0 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>MCP</a>
             <a href="{{ "/api/" | relative_url }}"{% if page.url == "/api/" %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>API</a>
           </div>
+          <button type="button" class="nav-search" aria-label="Search posts and pages" aria-keyshortcuts="Meta+K Control+K /"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><kbd>⌘K</kbd></button>
           <a class="btn btn-primary btn-sm" href="https://apify.com/flash_scraper" rel="noopener">Apify Store <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Menu"><span></span><span></span></button>
         </div>
@@ -68,6 +69,13 @@
       </div>
     </footer>
 
+    <script type="application/json" id="search-index">[
+      {%- for post in site.posts -%}{"t":{{ post.title | jsonify }},"d":{{ post.description | jsonify }},"u":{{ post.url | relative_url | jsonify }},"k":{% if post.categories contains "comparisons" or post.slug contains "best-" or post.slug contains "compared" or post.title contains "Compared" %}"Comparison"{% else %}"Guide"{% endif %},"w":{{ post.date | date: "%b %-d, %Y" | jsonify }}},{%- endfor -%}
+      {"t":"For agents","d":"Which Flash Scrape actor fits which task, with an example prompt for each.","u":{{ "/agents/" | relative_url | jsonify }},"k":"Developers","w":""},
+      {"t":"MCP setup","d":"Build an MCP config for Claude Code, Cursor or any MCP client.","u":{{ "/mcp/" | relative_url | jsonify }},"k":"Developers","w":""},
+      {"t":"API examples","d":"cURL, Python and JavaScript requests with real inputs.","u":{{ "/api/" | relative_url | jsonify }},"k":"Developers","w":""},
+      {"t":"How we write","d":"How every number on this blog is sourced and dated.","u":{{ "/about/" | relative_url | jsonify }},"k":"About","w":""}
+    ]</script>
     <script src="{{ "/assets/site.js" | relative_url }}" defer></script>
   </body>
 </html>
