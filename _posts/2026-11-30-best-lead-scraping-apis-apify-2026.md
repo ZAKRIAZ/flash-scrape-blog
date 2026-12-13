@@ -2,6 +2,7 @@
 layout: post
 title: "Best Lead Scraping APIs on Apify in 2026, Compared"
 description: "Ten lead scraping APIs on the Apify Store, ordered by total users on 2026-11-30: lead source, listed prices and users. Two of them are ours."
+image: /assets/og/best-lead-scraping-apis-apify-2026.jpg
 date: 2026-11-30
 tags: [lead scraping, lead generation api, google maps leads, linkedin leads, email finder, creator emails, apify, comparison]
 faq:

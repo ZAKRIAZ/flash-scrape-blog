@@ -2,6 +2,7 @@
 layout: post
 title: "Best Remote Job Scrapers on Apify in 2026, Compared"
 description: "Five remote job scrapers, the most-used in our Apify Store searches on 2026-12-01, with boards, prices, start fees and monthly costs. One more is ours."
+image: /assets/og/best-remote-job-scrapers-apify-2026.jpg
 date: 2026-12-01
 last_modified_at: 2026-12-08
 tags: [remote jobs scraper, remote job board scraper, remote jobs api, remote job aggregator, remoteok, we work remotely, himalayas, apify, comparison]

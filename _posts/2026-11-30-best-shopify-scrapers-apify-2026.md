@@ -2,6 +2,7 @@
 layout: post
 title: "Best Shopify Scrapers on Apify in 2026, Compared"
 description: "Four Shopify scrapers, the most-used per use case in our Apify Store searches on 2026-11-30: data returned, prices, users and ratings. The fifth is ours."
+image: /assets/og/best-shopify-scrapers-apify-2026.jpg
 date: 2026-11-30
 tags: [shopify scraper, shopify products, shopify price monitor, shopify store leads, shopify app store, shopify reviews, apify, comparison]
 faq:

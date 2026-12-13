@@ -2,6 +2,7 @@
 layout: post
 title: "Best TikTok Email Scrapers on Apify in 2026, Compared"
 description: "Five TikTok email scrapers, the most-used in our Apify Store searches on 2026-11-30, with inputs, prices, start fees and run costs. Two more are ours."
+image: /assets/og/best-tiktok-email-scrapers-apify-2026.jpg
 date: 2026-11-30
 tags: [tiktok email scraper, tiktok email finder, tiktok creator emails, tiktok influencer emails, creator email finder, apify, comparison]
 faq:

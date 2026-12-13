@@ -2,6 +2,7 @@
 layout: post
 title: "Best YouTube Email Scrapers on Apify in 2026, Compared"
 description: "Five YouTube email scrapers, the most-used in our Apify Store searches on 2026-12-01, with inputs, prices, start fees and run costs. Two more are ours."
+image: /assets/og/best-youtube-email-scrapers-apify-2026.jpg
 date: 2026-12-01
 tags: [youtube email scraper, youtube email finder, youtube channel email, youtuber email, youtube influencer email, creator email finder, apify, comparison]
 faq:

@@ -2,6 +2,7 @@
 layout: post
 title: "Best Job Scraping APIs on Apify in 2026, Compared"
 description: "Eight job scraping APIs on the Apify Store, ordered by total users on 2026-11-27: what each covers, listed prices and users. One of them is ours."
+image: /assets/og/best-job-scraping-apis-apify-2026.jpg
 date: 2026-11-27
 last_modified_at: 2026-12-08
 tags: [job scraping, job scraping api, linkedin jobs, indeed jobs, glassdoor jobs, apify, comparison]

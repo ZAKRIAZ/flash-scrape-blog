@@ -2,6 +2,7 @@
 layout: post
 title: "YouTube Email Finder: Find YouTube Channel Emails by Keyword"
 description: "How to find YouTube channel emails by keyword and TikTok or Instagram emails by handle in one Apify run, with a verification status on every row."
+image: /assets/og/find-youtube-tiktok-creator-emails.jpg
 date: 2026-11-26
 tags: [influencer-outreach, creator-emails, youtube, tiktok, instagram, apify]
 faq:

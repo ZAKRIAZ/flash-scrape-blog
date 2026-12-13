@@ -2,6 +2,7 @@
 layout: post
 title: "LinkedIn, Indeed and Glassdoor Jobs in One CSV or API"
 description: "Get LinkedIn, Indeed and Glassdoor job postings as one deduplicated table, then export a CSV or call it by API or MCP. Sourced numbers, working input."
+image: /assets/og/linkedin-indeed-glassdoor-jobs-one-csv.jpg
 date: 2026-11-26
 last_modified_at: 2026-12-09
 tags: [job scraping, linkedin jobs, indeed jobs, glassdoor jobs, job alerts, apify, mcp]

@@ -2,6 +2,7 @@
 layout: post
 title: "LinkedIn Jobs Scrapers on Apify in 2026, Compared"
 description: "Five LinkedIn jobs scrapers, the most-used in our Apify Store searches on 2026-12-08, with inputs, prices, start fees and monthly costs. One more is ours."
+image: /assets/og/linkedin-jobs-scrapers-apify-2026.jpg
 date: 2026-12-08
 tags: [linkedin jobs scraper, linkedin job scraper, linkedin jobs api, linkedin job postings, linkedin job alerts, apify, comparison]
 faq:

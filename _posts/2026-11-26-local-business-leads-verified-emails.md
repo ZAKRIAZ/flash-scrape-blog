@@ -2,6 +2,7 @@
 layout: post
 title: "Local Business Leads with Verified Emails, No Google Maps"
 description: "How to get local business leads with verified emails without Google Maps: OpenStreetMap discovery, website crawling, DNS email checks and honest limits."
+image: /assets/og/local-business-leads-verified-emails.jpg
 date: 2026-11-26
 last_modified_at: 2026-12-09
 tags: [local business leads, lead generation, email verification, openstreetmap, apify]

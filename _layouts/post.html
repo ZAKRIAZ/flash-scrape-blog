@@ -10,10 +10,13 @@ layout: default
     the sitemap's lastmod and the JSON-LD dateModified);
   - a "Related guides" list fed by _data/related.yml.
 {%- endcomment -%}
+<div class="progress" aria-hidden="true"><i></i></div>
 <article class="post h-entry">
 
   <header class="post-header">
-    <p class="meta-line"><a href="{{ "/" | relative_url }}{% if page.slug contains 'apify-2026' %}#comparisons">Comparison{% else %}#guides">Guide{% endif %}</a></p>
+    {%- if page.slug contains 'apify-2026' %}{% assign kind = "Comparisons" %}{% assign anchor = "#comparisons" %}{% else %}{% assign kind = "Guides" %}{% assign anchor = "#guides" %}{% endif %}
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "/" | relative_url }}">Blog</a><span aria-hidden="true">/</span><a href="{{ "/" | relative_url }}{{ anchor }}">{{ kind }}</a></nav>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flash Scrape Blog","item":"{{ "/" | absolute_url }}"},{"@type":"ListItem","position":2,"name":"{{ kind }}","item":"{{ "/" | absolute_url }}{{ anchor }}"},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":"{{ page.url | absolute_url }}"}]}</script>
     <h1 class="post-title p-name">{{ page.title | escape }}</h1>
     {%- if page.description %}<p class="post-desc">{{ page.description | escape }}</p>{% endif %}
     <p class="post-meta">
@@ -21,8 +24,11 @@ layout: default
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: date_format }}</time>
       {%- if page.last_modified_at %} · Updated <time class="dt-updated" datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: date_format }}</time>{% endif -%}
       {%- if page.author %} · <span class="p-author h-card">{{ page.author }}</span>{% endif -%}
+      {%- assign words = content | strip_html | number_of_words %} · {{ words | divided_by: 230 | plus: 1 }} min read
     </p>
   </header>
+
+  <nav class="toc" aria-label="On this page" hidden><p>On this page</p><ol></ol></nav>
 
   <div class="post-content e-content">
     {{ content }}
@@ -51,3 +57,4 @@ layout: default
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
+<script src="{{ "/assets/post.js" | relative_url }}" defer></script>

@@ -9,6 +9,7 @@ description: >-
 url: "https://zakriaz.github.io"
 baseurl: "/flash-scrape-blog"
 author: Flash Scrape
+logo: /assets/brand/logo_mark.png
 lang: en
 timezone: UTC
 
@@ -40,6 +41,11 @@ defaults:
     values:
       layout: post
       author: Flash Scrape
+  - scope:
+      path: ""
+      type: pages
+    values:
+      image: /assets/og/site.jpg
   - scope:
       path: "google81e2b8cbe42bd379.html"
     values:
