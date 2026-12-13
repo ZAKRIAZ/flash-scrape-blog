@@ -64,7 +64,7 @@ layout: default
   </div>
   <div class="demo-grid">
     <div class="demo demo-wide">
-      <video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Creator Leads Scraper run in the Apify Console: YouTube creators with business emails"></video>
+      <video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.jpg" | relative_url }}" muted loop playsinline preload="none" width="1280" height="720" aria-label="A real Creator Leads Scraper run in the Apify Console: YouTube creators with business emails"></video>
       <button type="button" class="demo-sound" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="x" d="m11 6 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Sound</span></button>
       <div class="demo-body">
         <h3>YouTube creators with business emails</h3>
@@ -73,7 +73,7 @@ layout: default
       </div>
     </div>
     <div class="demo">
-      <video src="{{ "/assets/demo/remote.mp4" | relative_url }}" poster="{{ "/assets/demo/remote.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Remote Jobs Scraper run in the Apify Console: jobs from 9 remote job boards"></video>
+      <video src="{{ "/assets/demo/remote.mp4" | relative_url }}" poster="{{ "/assets/demo/remote.jpg" | relative_url }}" muted loop playsinline preload="none" width="1280" height="720" aria-label="A real Remote Jobs Scraper run in the Apify Console: jobs from 9 remote job boards"></video>
       <button type="button" class="demo-sound" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="x" d="m11 6 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Sound</span></button>
       <div class="demo-body">
         <h3>Remote jobs from 9 boards</h3>
@@ -82,7 +82,7 @@ layout: default
       </div>
     </div>
     <div class="demo">
-      <video src="{{ "/assets/demo/shopify.mp4" | relative_url }}" poster="{{ "/assets/demo/shopify.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Shopify Store Scraper run in the Apify Console: a store's products with prices and variants"></video>
+      <video src="{{ "/assets/demo/shopify.mp4" | relative_url }}" poster="{{ "/assets/demo/shopify.jpg" | relative_url }}" muted loop playsinline preload="none" width="1280" height="720" aria-label="A real Shopify Store Scraper run in the Apify Console: a store's products with prices and variants"></video>
       <button type="button" class="demo-sound" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="x" d="m11 6 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Sound</span></button>
 
 
@@ -95,6 +95,15 @@ layout: default
   </div>
 </section>
 
+<nav class="topics" aria-label="Filter guides and comparisons by topic">
+  <span class="topics-label">Topic</span>
+  <button type="button" aria-pressed="true" data-t="all">All</button>
+  <button type="button" aria-pressed="false" data-t="jobs">Jobs</button>
+  <button type="button" aria-pressed="false" data-t="leads">Leads and emails</button>
+  <button type="button" aria-pressed="false" data-t="creators">Creators</button>
+  <button type="button" aria-pressed="false" data-t="stores">Stores</button>
+</nav>
+
 <section id="guides" aria-labelledby="guides-h">
   <div class="section-head">
     <h2 id="guides-h">Guides</h2>
@@ -102,7 +111,8 @@ layout: default
   </div>
   <ul class="guide-grid">
   {%- for post in guides %}
-    <li><a class="guide" href="{{ post.url | relative_url }}">
+    {%- assign sl = post.slug -%}{%- if sl contains 'job' or sl contains 'linkedin' or sl contains 'indeed' or sl contains 'glassdoor' or sl contains 'remote' or sl contains 'workday' -%}{%- assign tp = 'jobs' -%}{%- elsif sl contains 'youtube' or sl contains 'creator' or sl contains 'influencer' or sl contains 'tiktok' or sl contains 'instagram' -%}{%- assign tp = 'creators' -%}{%- elsif sl contains 'shopify' or sl contains 'amazon' or sl contains 'store' -%}{%- assign tp = 'stores' -%}{%- else -%}{%- assign tp = 'leads' -%}{%- endif -%}
+    <li data-topic="{{ tp }}"><a class="guide" href="{{ post.url | relative_url }}">
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
       <h3>{{ post.title | escape }}</h3>
       <p>{{ post.description | escape }}</p>
@@ -119,7 +129,8 @@ layout: default
   </div>
   <ol class="ledger">
   {%- for post in comparisons %}
-    <li><a href="{{ post.url | relative_url }}">
+    {%- assign sl = post.slug -%}{%- if sl contains 'job' or sl contains 'linkedin' or sl contains 'indeed' or sl contains 'glassdoor' or sl contains 'remote' or sl contains 'workday' -%}{%- assign tp = 'jobs' -%}{%- elsif sl contains 'youtube' or sl contains 'creator' or sl contains 'influencer' or sl contains 'tiktok' or sl contains 'instagram' -%}{%- assign tp = 'creators' -%}{%- elsif sl contains 'shopify' or sl contains 'amazon' or sl contains 'store' -%}{%- assign tp = 'stores' -%}{%- else -%}{%- assign tp = 'leads' -%}{%- endif -%}
+    <li data-topic="{{ tp }}"><a href="{{ post.url | relative_url }}">
       <time class="l-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
       <span class="l-main"><span class="l-title">{{ post.title | escape }}</span><span class="l-desc">{{ post.description | escape }}</span></span>
       <svg class="l-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

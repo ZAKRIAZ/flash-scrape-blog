@@ -4,12 +4,16 @@ title: Page not found
 permalink: /404.html
 sitemap: false
 ---
+<div class="nf">
 <h1>Page not found</h1>
-
-<p>There is no page at this address. Every guide and comparison is listed below and on the <a href="{{ "/" | relative_url }}">home page</a>.</p>
-
-<ul>
+<p>There is no page at this address. Every guide and comparison is listed below, newest first.</p>
+<ol class="ledger">
 {%- for post in site.posts %}
-  <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+  <li><a href="{{ post.url | relative_url }}">
+    <time class="l-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    <span class="l-main"><span class="l-title">{{ post.title | escape }}</span><span class="l-desc">{{ post.description | escape }}</span></span>
+    <svg class="l-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a></li>
 {%- endfor %}
-</ul>
+</ol>
+</div>
