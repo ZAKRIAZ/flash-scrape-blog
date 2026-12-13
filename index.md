@@ -9,7 +9,6 @@ layout: default
   <canvas class="glyphs" aria-hidden="true" data-logo="{{ "/assets/brand/logo_mark.png" | relative_url }}"></canvas>
   <div class="scene-inner">
     <div class="hero-text">
-      <p class="pill-line"><span>Blog</span>{{ site.posts.size }} guides and dated comparisons</p>
       <h1 id="hero-h">Job boards, creators and stores, <span class="dim">read into</span> clean rows</h1>
       <p class="lead">Flash Scrape builds and maintains actors <a href="https://apify.com/flash_scraper">on the Apify Store</a>. Guides show one actor doing one job, with an input you can run. Comparisons rank the most-used actors for a job by the users the public Apify Store API listed on a stated date, and mark ours as ours.</p>
       <div class="hero-cta">
@@ -116,9 +115,9 @@ layout: default
   <ol class="ledger">
   {%- for post in comparisons %}
     <li><a href="{{ post.url | relative_url }}">
-      <span class="l-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-      <span class="l-main"><span class="l-title">{{ post.title | escape }}</span><span class="l-desc">{{ post.description | escape }}</span></span>
       <time class="l-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <span class="l-main"><span class="l-title">{{ post.title | escape }}</span><span class="l-desc">{{ post.description | escape }}</span></span>
+      <svg class="l-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a></li>
   {%- endfor %}
   </ol>
