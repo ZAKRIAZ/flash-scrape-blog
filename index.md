@@ -5,17 +5,31 @@ layout: default
 {%- assign guides = "" | split: "" -%}
 {%- for p in site.posts -%}{%- unless p.slug contains 'apify-2026' -%}{%- assign guides = guides | push: p -%}{%- endunless -%}{%- endfor -%}
 
-<section class="hero">
-  <div class="hero-text">
-    <p class="meta-line">Flash Scrape Blog</p>
-    <h1>Job boards, creator channels and Shopify stores, read into clean rows</h1>
-    <p class="lead">Flash Scrape builds and maintains actors <a href="https://apify.com/flash_scraper">on the Apify Store</a>. Guides show one actor doing one job, with an input you can run. Comparisons rank the most-used actors for a job by the users the public Apify Store API listed on a stated date, and mark ours as ours.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#guides">Read the guides</a>
-      <a class="btn" href="https://apify.com/flash_scraper" rel="noopener">Browse the actors</a>
+<section class="scene" aria-labelledby="hero-h">
+  <canvas class="glyphs" aria-hidden="true" data-logo="{{ "/assets/brand/logo_mark.png" | relative_url }}"></canvas>
+  <div class="scene-inner">
+    <div class="hero-text">
+      <p class="pill-line"><span>Blog</span>{{ site.posts.size }} guides and dated comparisons</p>
+      <h1 id="hero-h">Job boards, creators and stores, <span class="dim">read into</span> clean rows</h1>
+      <p class="lead">Flash Scrape builds and maintains actors <a href="https://apify.com/flash_scraper">on the Apify Store</a>. Guides show one actor doing one job, with an input you can run. Comparisons rank the most-used actors for a job by the users the public Apify Store API listed on a stated date, and mark ours as ours.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#guides">Read the guides</a>
+        <a class="btn" href="#runs">Open a recorded run</a>
+      </div>
     </div>
+    <dl class="hero-stats">
+      <div><dt>5.4 s</dt><dd>100 remote jobs from 9 boards</dd></div>
+      <div><dt>2,312</dt><dd>Shopify products in 42 s</dd></div>
+      <div><dt>49</dt><dd>creator emails from 3 niches</dd></div>
+    </dl>
   </div>
+</section>
 
+<section class="runs" id="runs" aria-labelledby="runs-h">
+  <div class="section-head">
+    <h2 id="runs-h">Open a recorded run</h2>
+    <p>Rows from real runs, emails masked</p>
+  </div>
   <figure class="run" aria-label="Rows from recorded Flash Scrape runs">
     <div class="run-bar">
       <span class="run-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -46,7 +60,7 @@ layout: default
 
 <section class="demos" aria-labelledby="demos-h">
   <div class="section-head">
-    <h2 id="demos-h">Recorded runs</h2>
+    <h2 id="demos-h">Watch a run</h2>
     <p>Real actor output, emails masked</p>
   </div>
   <div class="demo-grid">
@@ -115,3 +129,5 @@ layout: default
   <p>The pricing tab on each actor's Store page is the authoritative price. Read <a href="{{ "/about/" | relative_url }}">how we write</a>, or follow new posts <a href="{{ "/feed.xml" | relative_url }}">via RSS</a>.</p>
   <a class="btn btn-primary" href="https://apify.com/flash_scraper" rel="noopener">Open Flash Scrape on Apify</a>
 </section>
+
+<script src="{{ "/assets/glyphs.js" | relative_url }}" defer></script>
