@@ -14,6 +14,10 @@ Flash Scrape is a publisher on the Apify Store: https://apify.com/flash_scraper.
 {% for post in site.posts -%}
 - [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description }} Published {{ post.date | date: "%Y-%m-%d" }}{% if post.last_modified_at %}, updated {{ post.last_modified_at | date: "%Y-%m-%d" }}{% endif %}.
 {% endfor %}
+## For agents, MCP and API
+
+- [For agents, MCP and API]({{ "/agents/" | absolute_url }}): the hosted Apify MCP server URL that loads our actors as tools, a Claude Code command, and API examples with real input fields.
+
 ## About
 
 - [How we write]({{ "/about/" | absolute_url }}): who writes this blog and the editorial rules every post follows.

@@ -16,13 +16,17 @@
           <span class="brand-tag">Blog</span>
         </a>
         <nav class="nav-pill" aria-label="Main">
-          <a href="{{ "/" | relative_url }}"{% if here == "home" %} aria-current="page"{% endif %}>Home</a>
-          <a href="{{ "/" | relative_url }}#guides"{% if here == "guides" %} aria-current="page"{% endif %}>Guides</a>
-          <a href="{{ "/" | relative_url }}#comparisons"{% if here == "comparisons" %} aria-current="page"{% endif %}>Comparisons</a>
-          <a href="{{ "/about/" | relative_url }}"{% if here == "about" %} aria-current="page"{% endif %}>About</a>
+          <a data-key="home" href="{{ "/" | relative_url }}"{% if here == "home" %} aria-current="page"{% endif %}>Home</a>
+          <a data-key="guides" href="{{ "/" | relative_url }}#guides"{% if here == "guides" %} aria-current="page"{% endif %}>Guides</a>
+          <a data-key="comparisons" href="{{ "/" | relative_url }}#comparisons"{% if here == "comparisons" %} aria-current="page"{% endif %}>Comparisons</a>
+          <a data-key="about" href="{{ "/about/" | relative_url }}"{% if here == "about" %} aria-current="page"{% endif %}>About</a>
         </nav>
         <div class="nav-end">
-          <a class="nav-ghost" href="https://github.com/ZAKRIAZ" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span>GitHub</span></a>
+          <div class="nav-dev" aria-label="Developers">
+            <a href="{{ "/agents/" | relative_url }}#agents"{% if page.url contains "/agents" %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>For agents</a>
+            <a href="{{ "/agents/" | relative_url }}#mcp"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 8.5 7.8 3.2a2 2 0 0 1 2.8 2.8L5.6 11M7 7.2l3.6-3.6a2 2 0 0 1 2.8 2.8l-5 5a2 2 0 0 0 0 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>MCP</a>
+            <a href="{{ "/agents/" | relative_url }}#api"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>API</a>
+          </div>
           <a class="btn btn-primary btn-sm" href="https://apify.com/flash_scraper" rel="noopener">Apify Store <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Menu"><span></span><span></span></button>
         </div>
@@ -32,6 +36,9 @@
         <a href="{{ "/" | relative_url }}#guides">Guides</a>
         <a href="{{ "/" | relative_url }}#comparisons">Comparisons</a>
         <a href="{{ "/about/" | relative_url }}">About</a>
+        <a href="{{ "/agents/" | relative_url }}#agents">For agents</a>
+        <a href="{{ "/agents/" | relative_url }}#mcp">MCP</a>
+        <a href="{{ "/agents/" | relative_url }}#api">API</a>
         <a href="https://github.com/ZAKRIAZ" rel="noopener">GitHub</a>
         <a class="btn btn-primary" href="https://apify.com/flash_scraper" rel="noopener">Apify Store</a>
       </div>

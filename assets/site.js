@@ -6,7 +6,7 @@
   var pills = nav.querySelectorAll('.nav-pill a');
   var secs = ['guides', 'comparisons'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
   if (nav.classList.contains('nav-over') && secs.length && 'IntersectionObserver' in window) {
-    var cur = function (id) { pills.forEach(function (a) { var h = a.getAttribute('href'); var on = id ? h.slice(-id.length - 1) === '#' + id : !/#/.test(h); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); };
+    var cur = function (id) { pills.forEach(function (a) { if (a.dataset.key === (id || 'home')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); };
     var vis = {};
     var so = new IntersectionObserver(function (es) {
       es.forEach(function (e) { vis[e.target.id] = e.isIntersecting; });
@@ -67,4 +67,17 @@
     });
   });
   play(run.querySelector('.run-panel:not([hidden])'));
+})();
+
+// Copy buttons on code blocks
+(function () {
+  document.querySelectorAll('div.highlighter-rouge, pre.highlight').forEach(function (box) {
+    if (box.closest('.highlighter-rouge') && box.tagName === 'PRE') return;
+    var code = box.querySelector('code'); if (!code) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(code.innerText.replace(/\n$/, '')).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); });
+    });
+    box.style.position = 'relative'; box.appendChild(b);
+  });
 })();

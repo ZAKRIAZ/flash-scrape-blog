@@ -54,10 +54,25 @@ a:hover { color: $ink; }
 .nav-pill a { height: 32px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 8px; font: 500 14px $sans; color: $ink-2; transition: color .15s $ease, background-color .15s $ease; }
 .nav-pill a:hover { color: $ink; background: rgba(238, 240, 245, .05); }
 .nav-pill a[aria-current="page"] { color: $deep; background: $ink; }
+.nav-end .btn, .nav-pill a { white-space: nowrap; }
 .nav-end { justify-self: end; display: flex; align-items: center; gap: 8px; }
 .nav-ghost { height: 34px; padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; border-radius: 8px; font: 500 14px $sans; color: $ink-2; border: 1px solid $line; background: rgba(238, 240, 245, .03); transition: color .15s $ease, border-color .15s $ease; }
 .nav-ghost:hover { color: $ink; border-color: $line-2; }
 .nav-end .btn svg { margin-left: 6px; }
+.nav-dev { display: flex; align-items: center; gap: 4px; margin-right: 8px; }
+.nav-dev a { white-space: nowrap; height: 34px; padding: 0 10px; display: inline-flex; align-items: center; gap: 8px; border-radius: 8px; font: 500 14px $sans; color: $ink-2; transition: color .15s $ease, background-color .15s $ease; }
+.nav-dev a svg { color: $ink-3; transition: color .15s $ease; }
+.nav-dev a:hover, .nav-dev a[aria-current="page"] { color: $ink; background: rgba(238, 240, 245, .05); }
+.nav-dev a:hover svg { color: $accent-text; }
+@media (max-width: 1240px) { .brand-tag { display: none; } .nav-dev a { padding: 0 8px; } }
+@media (max-width: 1120px) { .nav-dev { display: none; } }
+// Agents page
+.agents .lead-p { font-size: 19px; color: $ink-2; line-height: 1.6; }
+.agent-jump { display: flex; gap: 12px; flex-wrap: wrap; margin: 32px 0 8px; }
+.agent-jump a { height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 10px; border-radius: 10px; border: 1px solid $line-2; background: $card; color: $ink; font: 500 15px $sans; text-decoration: none !important; }
+.agent-jump a:hover { border-color: rgba(141, 179, 245, .45); }
+.agent-jump svg { color: $accent-text; }
+.agents section { scroll-margin-top: 96px; }
 .nav-menu { display: none; width: 36px; height: 34px; border-radius: 8px; border: 1px solid $line-2; background: $raised; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
 .nav-menu span { width: 14px; height: 1.5px; background: $ink; border-radius: 1px; transition: transform .2s $ease; }
 .nav-menu[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
@@ -213,6 +228,11 @@ section { scroll-margin-top: 80px; }
 code { font: 400 .86em $mono; background: $raised; border: 1px solid $line; border-radius: 6px; padding: 1px 6px; color: $ink; }
 pre, .highlight { background: $deep !important; border: 1px solid $line-2; border-radius: 12px; padding: 16px 20px; overflow-x: auto; font-size: 14px; line-height: 1.6; }
 pre code { background: none; border: 0; padding: 0; }
+.highlight .highlight, .highlight pre, div.highlighter-rouge pre.highlight { border: 0 !important; padding: 0 !important; margin: 0; background: none !important; }
+div.highlighter-rouge { margin: 16px 0 24px; }
+div.highlighter-rouge > div.highlight { padding-right: 84px !important; }
+.copy { position: absolute; top: 10px; right: 10px; height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid $line-2; background: $raised; color: $ink-2; font: 500 12px $sans; cursor: pointer; opacity: .85; transition: color .15s $ease, opacity .15s $ease; }
+.copy:hover { color: $ink; opacity: 1; }
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .nt { color: #a9c5f5; }
 .highlight .s, .highlight .s1, .highlight .s2 { color: #9fd9bb; }
 .highlight .c, .highlight .c1 { color: $ink-3; }
