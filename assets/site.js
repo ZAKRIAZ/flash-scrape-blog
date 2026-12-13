@@ -116,3 +116,44 @@
     });
   });
 })();
+
+// MCP config builder and API request builder
+(function () {
+  function seg(root, attr, cb) {
+    var bs = root.querySelectorAll('[role=tab]');
+    bs.forEach(function (b) { b.addEventListener('click', function () { bs.forEach(function (o) { o.setAttribute('aria-selected', o === b ? 'true' : 'false'); }); cb(b.dataset[attr]); }); });
+  }
+  var mb = document.querySelector('.mcp-builder');
+  if (mb) {
+    var client = 'claude', out = document.getElementById('mcp-out'), where = document.getElementById('mcp-where'), names = document.getElementById('mcp-names');
+    var render = function () {
+      var ids = [].map.call(mb.querySelectorAll('.mcp-pick input:checked'), function (i) { return i.value; });
+      var url = 'https://mcp.apify.com' + (ids.length ? '?tools=' + ids.join(',') : '');
+      var tok = mb.querySelector('input[name=auth]:checked').value === 'token';
+      var cfg = { mcpServers: { 'flash-scrape': { type: 'http', url: url } } };
+      if (tok) cfg.mcpServers['flash-scrape'].headers = { Authorization: 'Bearer <APIFY_TOKEN>' };
+      var txt, w;
+      if (client === 'claude') { txt = 'claude mcp add --transport http flash-scrape "' + url + '"' + (tok ? ' \\\n  --header "Authorization: Bearer $APIFY_TOKEN"' : ''); w = tok ? 'Run this in your terminal with APIFY_TOKEN set.' : 'Run this in your terminal. Claude Code asks you to sign in to Apify on first use.'; }
+      else if (client === 'cursor') { txt = JSON.stringify(cfg, null, 2); w = 'Paste into .cursor/mcp.json in your project, or ~/.cursor/mcp.json for every project.'; }
+      else if (client === 'json') { txt = JSON.stringify(cfg, null, 2); w = 'Paste into your client\'s MCP config file, under mcpServers.'; }
+      else { txt = url; w = 'Paste this URL into any client that adds a remote MCP server by URL.'; }
+      out.textContent = txt; where.textContent = w;
+      names.textContent = ids.filter(function (i) { return i.indexOf('/') > 0; }).map(function (i) { return i.replace('/', '--'); }).join(', ') + (ids.indexOf('actors,docs') >= 0 ? ', plus Apify search and docs tools' : '') || 'none yet. Pick at least one actor';
+    };
+    mb.addEventListener('change', render); seg(mb, 'c', function (c) { client = c; render(); }); render();
+  }
+  var ab = document.querySelector('.api-builder');
+  if (ab) {
+    var lang = 'curl', sel = document.getElementById('api-actor'), ao = document.getElementById('api-out'), aw = document.getElementById('api-where'), an = document.getElementById('api-note');
+    var rend = function () {
+      var o = sel.options[sel.selectedIndex], id = o.value, inp = JSON.parse(o.dataset.input), t, w;
+      var pretty = JSON.stringify(inp, null, 2);
+      if (lang === 'curl') { t = 'curl -X POST \\\n  "https://api.apify.com/v2/acts/flash_scraper~' + id + '/run-sync-get-dataset-items" \\\n  -H "Authorization: Bearer $APIFY_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d \'' + JSON.stringify(inp) + '\''; w = 'Set APIFY_TOKEN in your shell first. Add ?format=csv to the URL for a CSV.'; }
+      else if (lang === 'py') { t = 'import os\nfrom apify_client import ApifyClient\n\nclient = ApifyClient(os.environ["APIFY_TOKEN"])\nrun = client.actor("flash_scraper/' + id + '").call(run_input=' + JSON.stringify(inp, null, 4).replace(/\btrue\b/g, 'True').replace(/\bfalse\b/g, 'False') + ')\nfor row in client.dataset(run["defaultDatasetId"]).iterate_items():\n    print(row)'; w = 'pip install apify-client, then run with APIFY_TOKEN set.'; }
+      else { t = 'import { ApifyClient } from "apify-client";\n\nconst client = new ApifyClient({ token: process.env.APIFY_TOKEN });\nconst run = await client.actor("flash_scraper/' + id + '").call(' + pretty + ');\nconst { items } = await client.dataset(run.defaultDatasetId).listItems();\nconsole.log(items);'; w = 'npm install apify-client, then run as an ES module with APIFY_TOKEN set.'; }
+      ao.textContent = t; aw.textContent = w;
+      an.innerHTML = 'Every field and its default is on the <a href="https://apify.com/flash_scraper/' + id + '/input-schema" rel="noopener">actor\'s input page</a>.';
+    };
+    sel.addEventListener('change', rend); seg(ab, 'l', function (l) { lang = l; rend(); }); rend();
+  }
+})();

@@ -16,7 +16,9 @@ Flash Scrape is a publisher on the Apify Store: https://apify.com/flash_scraper.
 {% endfor %}
 ## For agents, MCP and API
 
-- [For agents, MCP and API]({{ "/agents/" | absolute_url }}): the hosted Apify MCP server URL that loads our actors as tools, a Claude Code command, and API examples with real input fields.
+- [For agents]({{ "/agents/" | absolute_url }}): which Flash Scrape actor fits which task, with an example prompt for each.
+- [MCP setup]({{ "/mcp/" | absolute_url }}): the hosted Apify MCP server URL that loads our actors as tools, with configs for Claude Code, Cursor and any MCP client.
+- [API examples]({{ "/api/" | absolute_url }}): cURL, Python and JavaScript requests with real input fields for each actor.
 
 ## About
 

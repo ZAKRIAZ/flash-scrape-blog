@@ -23,9 +23,9 @@
         </nav>
         <div class="nav-end">
           <div class="nav-dev" aria-label="Developers">
-            <a href="{{ "/agents/" | relative_url }}#agents"{% if page.url contains "/agents" %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>For agents</a>
-            <a href="{{ "/agents/" | relative_url }}#mcp"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 8.5 7.8 3.2a2 2 0 0 1 2.8 2.8L5.6 11M7 7.2l3.6-3.6a2 2 0 0 1 2.8 2.8l-5 5a2 2 0 0 0 0 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>MCP</a>
-            <a href="{{ "/agents/" | relative_url }}#api"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>API</a>
+            <a href="{{ "/agents/" | relative_url }}"{% if page.url contains "/agents" %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>For agents</a>
+            <a href="{{ "/mcp/" | relative_url }}"{% if page.url contains "/mcp" %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 8.5 7.8 3.2a2 2 0 0 1 2.8 2.8L5.6 11M7 7.2l3.6-3.6a2 2 0 0 1 2.8 2.8l-5 5a2 2 0 0 0 0 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>MCP</a>
+            <a href="{{ "/api/" | relative_url }}"{% if page.url == "/api/" %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>API</a>
           </div>
           <a class="btn btn-primary btn-sm" href="https://apify.com/flash_scraper" rel="noopener">Apify Store <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Menu"><span></span><span></span></button>
@@ -36,9 +36,9 @@
         <a href="{{ "/" | relative_url }}#guides">Guides</a>
         <a href="{{ "/" | relative_url }}#comparisons">Comparisons</a>
         <a href="{{ "/about/" | relative_url }}">About</a>
-        <a href="{{ "/agents/" | relative_url }}#agents">For agents</a>
-        <a href="{{ "/agents/" | relative_url }}#mcp">MCP</a>
-        <a href="{{ "/agents/" | relative_url }}#api">API</a>
+        <a href="{{ "/agents/" | relative_url }}">For agents</a>
+        <a href="{{ "/mcp/" | relative_url }}"{% if page.url contains "/mcp" %} aria-current="page"{% endif %}>MCP</a>
+        <a href="{{ "/api/" | relative_url }}"{% if page.url == "/api/" %} aria-current="page"{% endif %}>API</a>
         <a href="https://github.com/ZAKRIAZ" rel="noopener">GitHub</a>
         <a class="btn btn-primary" href="https://apify.com/flash_scraper" rel="noopener">Apify Store</a>
       </div>

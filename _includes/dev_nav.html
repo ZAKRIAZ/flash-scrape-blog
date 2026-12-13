@@ -1,0 +1,5 @@
+<nav class="dev-tabs" aria-label="For agents, MCP and API">
+  <a href="{{ "/agents/" | relative_url }}"{% if include.on == "agents" %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>For agents</a>
+  <a href="{{ "/mcp/" | relative_url }}"{% if include.on == "mcp" %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 8.5 7.8 3.2a2 2 0 0 1 2.8 2.8L5.6 11M7 7.2l3.6-3.6a2 2 0 0 1 2.8 2.8l-5 5a2 2 0 0 0 0 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>MCP</a>
+  <a href="{{ "/api/" | relative_url }}"{% if include.on == "api" %} aria-current="page"{% endif %}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>API</a>
+</nav>
