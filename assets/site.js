@@ -162,7 +162,7 @@
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('js-motion');
-  var groups = ['.section-head', '.demo', '.guide-grid > li', '.ledger > li', '.dev-card', '.mcp-builder', '.api-builder', '.api-calls > div', '.closing', '.post-cta'];
+  var groups = ['.section-head', '.demo', '.guide-grid > li', '.ledger > li', '.cmp-grid > li', '.dev-card', '.mcp-builder', '.api-builder', '.api-calls > div', '.closing', '.post-cta'];
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   groups.forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (el, i) {
@@ -244,4 +244,12 @@
   });
   document.querySelectorAll('.nav-search, .sheet-search').forEach(function (b) { b.addEventListener('click', open); });
   if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll('.nav-search kbd').forEach(function (k) { k.textContent = 'Ctrl K'; });
+})();
+
+// Cursor-follow glow on comparison cards
+(function () {
+  if (matchMedia('(hover: none)').matches) return;
+  document.querySelectorAll('.cmp').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
 })();

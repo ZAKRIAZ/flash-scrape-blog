@@ -127,13 +127,24 @@ layout: default
     <h2 id="comparisons-h">Comparisons</h2>
     <p><span class="num">{{ comparisons.size }}</span> dated comparisons of Apify Store actors</p>
   </div>
-  <ol class="ledger">
+  <ol class="cmp-grid">
   {%- for post in comparisons %}
     {%- assign sl = post.slug -%}{%- if sl contains 'job' or sl contains 'linkedin' or sl contains 'indeed' or sl contains 'glassdoor' or sl contains 'remote' or sl contains 'workday' -%}{%- assign tp = 'jobs' -%}{%- elsif sl contains 'youtube' or sl contains 'creator' or sl contains 'influencer' or sl contains 'tiktok' or sl contains 'instagram' -%}{%- assign tp = 'creators' -%}{%- elsif sl contains 'shopify' or sl contains 'amazon' or sl contains 'store' -%}{%- assign tp = 'stores' -%}{%- else -%}{%- assign tp = 'leads' -%}{%- endif -%}
-    <li data-topic="{{ tp }}"><a href="{{ post.url | relative_url }}">
-      <time class="l-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-      <span class="l-main"><span class="l-title">{{ post.title | escape }}</span><span class="l-desc">{{ post.description | escape }}</span></span>
-      <svg class="l-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    {%- assign lb = site.data.leaderboards[post.slug] -%}
+    <li data-topic="{{ tp }}"><a class="cmp" href="{{ post.url | relative_url }}">
+      <span class="cmp-meta"><span class="cmp-tp">{% case tp %}{% when 'jobs' %}Jobs{% when 'creators' %}Creators{% when 'stores' %}Stores{% else %}Leads and emails{% endcase %}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>{% if lb %}<span>{{ lb.count }} actors</span>{% endif %}</span>
+      <h3 class="cmp-title">{{ post.title | remove: " on Apify in 2026, Compared" | remove: ", Compared" | escape }}</h3>
+      {%- if lb %}
+      <span class="cmp-board" aria-label="Most used by total Apify users on {{ post.date | date: '%b %-d, %Y' }}">
+        <span class="cmp-cap">Most used, total users</span>
+        {%- for r in lb.top %}
+        <span class="cmp-row"><span class="cmp-rank">{{ forloop.index }}</span><span class="cmp-name">{{ r.name | escape }}</span><span class="cmp-n">{{ r.label }}</span><span class="cmp-bar" style="--p:{{ r.pct }}%"></span></span>
+        {%- endfor %}
+      </span>
+      {%- else %}
+      <span class="cmp-desc">{{ post.description | escape }}</span>
+      {%- endif %}
+      <span class="cmp-go">Read the comparison <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a></li>
   {%- endfor %}
   </ol>
