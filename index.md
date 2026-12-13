@@ -16,7 +16,7 @@ layout: default
         <a class="btn" href="#runs">Open a recorded run</a>
       </div>
     </div>
-    <dl class="hero-stats">
+    <dl class="hero-stats" aria-label="Recorded runs">
       <div><dt>5.4 s</dt><dd>100 remote jobs from 9 boards</dd></div>
       <div><dt>2,312</dt><dd>Shopify products in 42 s</dd></div>
       <div><dt>49</dt><dd>creator emails from 3 niches</dd></div>
@@ -60,33 +60,38 @@ layout: default
 <section class="demos" aria-labelledby="demos-h">
   <div class="section-head">
     <h2 id="demos-h">Watch a run</h2>
-    <p>Each one opens on the actor's public Apify Store page, then plays a real run. Emails masked</p>
+    <p>Real runs recorded in the Apify Console: the input, Save &amp; start, then the results. Waiting time is sped up and labelled</p>
   </div>
   <div class="demo-grid">
-    <a class="demo demo-wide" href="https://apify.com/flash_scraper/creator-leads-scraper" rel="noopener">
-      <video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="The Creator Leads Scraper Store page, then a real run: YouTube creators with business emails"></video>
+    <div class="demo demo-wide">
+      <video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Creator Leads Scraper run in the Apify Console: YouTube creators with business emails"></video>
+      <button type="button" class="demo-sound" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="x" d="m11 6 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Sound</span></button>
       <div class="demo-body">
         <h3>YouTube creators with business emails</h3>
         <p>Search by niche and get channels that publish a business email, each with an email check</p>
-        <span class="demo-link">Creator Leads Scraper</span>
+        <a class="demo-link" href="https://apify.com/flash_scraper/creator-leads-scraper" rel="noopener">Creator Leads Scraper</a>
       </div>
-    </a>
-    <a class="demo" href="https://apify.com/flash_scraper/remote-job-aggregator" rel="noopener">
-      <video src="{{ "/assets/demo/remote.mp4" | relative_url }}" poster="{{ "/assets/demo/remote.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="The Remote Jobs Scraper Store page, then a real run: jobs from 9 remote job boards"></video>
+    </div>
+    <div class="demo">
+      <video src="{{ "/assets/demo/remote.mp4" | relative_url }}" poster="{{ "/assets/demo/remote.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Remote Jobs Scraper run in the Apify Console: jobs from 9 remote job boards"></video>
+      <button type="button" class="demo-sound" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="x" d="m11 6 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Sound</span></button>
       <div class="demo-body">
         <h3>Remote jobs from 9 boards</h3>
         <p>One run, one deduplicated feed, only new jobs on repeat runs</p>
-        <span class="demo-link">Remote Jobs Scraper</span>
+        <a class="demo-link" href="https://apify.com/flash_scraper/remote-job-aggregator" rel="noopener">Remote Jobs Scraper</a>
       </div>
-    </a>
-    <a class="demo" href="https://apify.com/flash_scraper/shopify-store-scraper" rel="noopener">
-      <video src="{{ "/assets/demo/shopify.mp4" | relative_url }}" poster="{{ "/assets/demo/shopify.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="The Shopify Store Scraper Store page, then a real run: a store's products with prices and variants"></video>
+    </div>
+    <div class="demo">
+      <video src="{{ "/assets/demo/shopify.mp4" | relative_url }}" poster="{{ "/assets/demo/shopify.jpg" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="A real Shopify Store Scraper run in the Apify Console: a store's products with prices and variants"></video>
+      <button type="button" class="demo-sound" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="x" d="m11 6 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Sound</span></button>
+
+
       <div class="demo-body">
         <h3>A Shopify store's full catalog</h3>
         <p>Products, prices, variants and stock from the store's public feed</p>
-        <span class="demo-link">Shopify Store Scraper</span>
+        <a class="demo-link" href="https://apify.com/flash_scraper/shopify-store-scraper" rel="noopener">Shopify Store Scraper</a>
       </div>
-    </a>
+    </div>
   </div>
 </section>
 

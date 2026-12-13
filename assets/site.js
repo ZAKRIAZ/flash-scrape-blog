@@ -81,3 +81,19 @@
     box.style.position = 'relative'; box.appendChild(b);
   });
 })();
+
+// Sound toggles on demo videos (autoplay stays muted until asked)
+(function () {
+  document.querySelectorAll('.demo-sound').forEach(function (b) {
+    var v = b.parentElement.querySelector('video'); if (!v) return;
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var on = v.muted;
+      document.querySelectorAll('.demo video').forEach(function (o) { if (o !== v) o.muted = true; });
+      document.querySelectorAll('.demo-sound').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); o.setAttribute('aria-label', 'Turn sound on'); });
+      v.muted = !on;
+      if (on) { v.currentTime = 0; var p = v.play(); if (p) p.catch(function () {}); }
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+    });
+  });
+})();

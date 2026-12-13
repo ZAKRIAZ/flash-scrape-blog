@@ -12,7 +12,7 @@
   var SET = ' .·:-=+<>/"{}$@#';
   var COLORS = ['#2f5fc4', '#4f86e6', '#7fb0ff', '#9fe0c8', '#d9ef9e', '#f3e7b0'];
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  var rawSlot = 0, cleanSlot = 0, textR = 0, statsL = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0;
+  var rawSlot = 0, cleanSlot = 0, TL = 0, TT = 0, TR = 0, TB = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
@@ -22,14 +22,14 @@
     var mobile = W < 1000;
     cell = mobile ? 8 : 10;
     cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
-    var sr = scene.getBoundingClientRect(), tr = scene.querySelector('.hero-text').getBoundingClientRect(), st = scene.querySelector('.hero-stats').getBoundingClientRect();
-    textR = tr.right - sr.left; statsL = st.left - sr.left;
+    var sr = scene.getBoundingClientRect(), tr = scene.querySelector('.hero-text').getBoundingClientRect();
+    TL = tr.left - sr.left - 28; TR = tr.right - sr.left + 28; TT = tr.top - sr.top - 20; TB = tr.bottom - sr.top + 20;
     var bw, bh;
     if (mobile) { bw = W * .9; bh = bw * logo.height / logo.width; box = { x: (W - bw) / 2, y: H * .05, w: bw, h: bh }; }
     else {
-      bw = Math.max(420, statsL - textR + 250); bh = bw * logo.height / logo.width;
-      if (bh > H * .8) { bh = H * .8; bw = bh * logo.width / logo.height; }
-      box = { x: statsL - 56 - bw, y: (H - bh) / 2 - H * .02, w: bw, h: bh };
+      bh = H * .74; bw = bh * logo.width / logo.height;
+      if (bw > W * .72) { bw = W * .72; bh = bw * logo.height / logo.width; }
+      box = { x: (W - bw) / 2, y: (H - bh) / 2 - H * .06, w: bw, h: bh };
     }
     // sample the mark into the grid
     var s = document.createElement('canvas'); s.width = cols; s.height = rows;
@@ -63,10 +63,9 @@
   }
 
   function stream(raw, phase) {
-    var mobile = W < 1000;
     var slot = (raw ? rawSlot++ : cleanSlot++) % 9;
     var y = box.y + (.1 + slot * .1 + rnd(-.02, .02)) * box.h;
-    var x0 = raw ? (mobile ? -40 : Math.max(0, textR - 160)) : box.x + box.w * .62, x1 = raw ? box.x + box.w * .3 : (mobile ? W + 40 : statsL - 24);
+    var x0 = raw ? -40 : box.x + box.w * .62, x1 = raw ? box.x + box.w * .3 : W + 40;
     return { raw: raw, text: (raw ? RAW : CLEAN)[Math.floor(Math.random() * (raw ? RAW : CLEAN).length)], y: Math.round(y / cell) * cell, x0: x0, x1: x1, p: phase, v: rnd(.05, .1) };
   }
 
@@ -89,7 +88,7 @@
       var wave = .86 + .14 * Math.sin(t * 1.3 + x * .11 + y * .07);
       var b = Math.min(1, m * wave + hit * .55 * (m > .1 ? 1 : .3));
       var ch = hit > .35 && m > .1 ? String.fromCharCode(48 + ((x * 7 + y * 3 + ((t * 6) | 0)) % 10)) : SET[Math.min(SET.length - 1, Math.max(1, Math.round(b * (SET.length - 1) * .9 + (chars[i] % 3) - 1)))];
-      ctx.globalAlpha = (.18 + b * .82) * (cx < textR + 20 ? .28 : 1);
+      ctx.globalAlpha = (.18 + b * .82) * (cx > TL && cx < TR && cy > TT && cy < TB ? .3 : 1);
       ctx.fillStyle = COLORS[Math.min(COLORS.length - 1, Math.floor(b * COLORS.length * .98 + (hit > .2 ? 1 : 0)))];
       ctx.fillText(ch, cx, cy);
     }
@@ -99,7 +98,7 @@
       if (!reduce) s.p += s.v / 60;
       if (s.p > 1) streams[k] = s = stream(s.raw, 0);
       var x = s.x0 + (s.x1 - s.x0) * s.p, fade = Math.sin(Math.PI * Math.min(1, Math.max(0, s.p)));
-      ctx.globalAlpha = fade * (s.raw ? .32 : .55);
+      ctx.globalAlpha = fade * (s.raw ? .32 : .55) * (s.y > TT && s.y < TB && x > TL - 200 && x < TR ? .18 : 1);
       ctx.fillStyle = s.raw ? '#7a8296' : '#bfe8d4';
       ctx.save(); ctx.beginPath(); ctx.rect(s.raw ? 0 : box.x, 0, s.raw ? box.x + box.w * .35 : s.x1 - box.x, H); ctx.clip();
       ctx.fillText(s.text, s.raw ? x - ctx.measureText(s.text).width : x, s.y); ctx.restore();
