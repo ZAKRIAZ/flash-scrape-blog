@@ -119,7 +119,7 @@
       if (!reduce) s.p += s.v / 60;
       if (s.p > 1) streams[k] = s = stream(s.raw, 0);
       var x = s.x0 + (s.x1 - s.x0) * s.p, fade = Math.sin(Math.PI * Math.min(1, Math.max(0, s.p)));
-      ctx.globalAlpha = fade * (s.raw ? .32 : .55) * (s.y > TT && s.y < TB && x > TL - 200 && x < TR ? .18 : 1) * (lens.a > .02 && Math.abs(s.y - lens.y) < 190 && x > lens.x - 420 && x < lens.x + 200 ? 1 - lens.a : 1);
+      ctx.globalAlpha = fade * (s.raw ? .32 : .55) * (s.y > TT && s.y < TB && x > TL - 200 && x < TR ? .18 : 1) * (lens.a > .02 && Math.abs(s.y - lens.y) < 120 && x > lens.x - 300 && x < lens.x + 130 ? 1 - lens.a : 1);
       ctx.fillStyle = s.raw ? '#7a8296' : '#bfe8d4';
       ctx.save(); ctx.beginPath(); ctx.rect(s.raw ? 0 : box.x, 0, s.raw ? box.x + box.w * .35 : s.x1 - box.x, H); ctx.clip();
       ctx.fillText(s.text, s.raw ? x - ctx.measureText(s.text).width : x, s.y); ctx.restore();
@@ -127,7 +127,7 @@
     // scanner lens: a glass over the noise that reads it as clean records, syntax-coloured, scrolling
     lens.a += ((lens.on ? 1 : 0) - lens.a) * .16;
     if (lens.a > .02) {
-      var R = Math.min(180, Math.max(120, W * .13)), lx = lens.x, ly = lens.y, A = lens.a;
+      var R = Math.min(110, Math.max(80, W * .075)), lx = lens.x, ly = lens.y, A = lens.a;
       ctx.save(); ctx.beginPath(); ctx.arc(lx, ly, R, 0, 6.2832); ctx.clip();
       var gl = ctx.createRadialGradient(lx - R * .3, ly - R * .4, R * .1, lx, ly, R);
       gl.addColorStop(0, 'rgba(14,26,58,' + .96 * A + ')'); gl.addColorStop(1, 'rgba(4,7,18,' + .97 * A + ')');
