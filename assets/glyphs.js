@@ -33,7 +33,7 @@
   });
   var COLORS = ['#2f5fc4', '#4f86e6', '#7fb0ff', '#9fe0c8', '#d9ef9e', '#f3e7b0'];
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  var rawSlot = 0, cleanSlot = 0, TL = 0, TT = 0, TR = 0, TB = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0, lens = { x: -999, y: -999, a: 0, on: false }, ripples = [], trail = [];
+  var rawSlot = 0, cleanSlot = 0, TL = 0, TT = 0, TR = 0, TB = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0, lens = { x: -999, y: -999, a: 0, on: false }, ripples = [], trail = [], sparks = [], sm = { x: -999, y: -999, v: 0 };
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
@@ -98,6 +98,12 @@
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     ctx.globalAlpha = .55 + .08 * Math.sin(t * .6); ctx.drawImage(glow, 0, 0, W, H); ctx.globalAlpha = 1;
 
+    // smoothed pointer and speed (drives repel, light and trail width)
+    lens.a += ((lens.on ? 1 : 0) - lens.a) * .12;
+    if (sm.x < -900) { sm.x = lens.x; sm.y = lens.y; }
+    var ox = sm.x, oy = sm.y; sm.x += (lens.x - sm.x) * .22; sm.y += (lens.y - sm.y) * .22;
+    sm.v += (Math.min(1, Math.hypot(sm.x - ox, sm.y - oy) / 28) - sm.v) * .15;
+    var REP = cell * 11, repOn = lens.a > .02;
     // glyph mark with scan beam
     var period = 5.5, beam = box.x - box.w * .2 + ((t % period) / period) * box.w * 1.4, bw = box.w * .12;
     ctx.font = '500 ' + (cell + 1) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -105,6 +111,7 @@
     for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
       var i = y * cols + x, m = mask[i]; if (m < .04) continue;
       var cx = x * cell + cell / 2, cy = y * cell + cell / 2;
+      if (repOn) { var rdx = cx - sm.x, rdy = cy - sm.y, rd = Math.hypot(rdx, rdy); if (rd < REP && rd > .1) { var rf = (1 - rd / REP); rf = rf * rf * lens.a * (16 + sm.v * 22); cx += rdx / rd * rf; cy += rdy / rd * rf; } }
       var d = Math.abs(cx - beam), hit = d < bw ? 1 - d / bw : 0;
       var wave = .86 + .14 * Math.sin(t * 1.3 + x * .11 + y * .07);
       var b = Math.min(1, m * wave + hit * .55 * (m > .1 ? 1 : .3));
@@ -124,26 +131,44 @@
       ctx.save(); ctx.beginPath(); ctx.rect(s.raw ? 0 : box.x, 0, s.raw ? box.x + box.w * .35 : s.x1 - box.x, H); ctx.clip();
       ctx.fillText(s.text, s.raw ? x - ctx.measureText(s.text).width : x, s.y); ctx.restore();
     });
-    // pointer trail: glyphs light up and flicker where the mouse passes, then fade
+    // pointer trail: soft light, a continuous glyph ribbon that widens with speed, and drifting sparks
     var nowS = now / 1000;
-    while (trail.length && nowS - trail[0].t > .9) trail.shift();
+    if (lens.a > .02) {
+      ctx.globalCompositeOperation = 'lighter';
+      var lr = 90 + sm.v * 90, lg = ctx.createRadialGradient(sm.x, sm.y, 0, sm.x, sm.y, lr);
+      lg.addColorStop(0, 'rgba(127,176,255,' + (.16 + sm.v * .14) * lens.a + ')'); lg.addColorStop(.5, 'rgba(159,224,200,' + .05 * lens.a + ')'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 1; ctx.fillStyle = lg; ctx.fillRect(sm.x - lr, sm.y - lr, lr * 2, lr * 2);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    while (trail.length && nowS - trail[0].t > 1.1) trail.shift();
     if (trail.length) {
       ctx.font = '600 ' + (cell + 1) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      var TR2 = cell * 7, seen = {};
+      var seen = {};
       for (var ti = trail.length - 1; ti >= 0; ti--) {
-        var tp = trail[ti], life = 1 - (nowS - tp.t) / .9, rr = TR2 * (.55 + .45 * life);
+        var tp = trail[ti], life = 1 - (nowS - tp.t) / 1.1; life = life * life * (3 - 2 * life);
+        var rr = cell * (2.5 + tp.w * 5.5) * (.35 + .65 * life);
         var gx0 = Math.max(0, ((tp.x - rr) / cell) | 0), gx1 = Math.min(cols - 1, ((tp.x + rr) / cell) | 0), gy0 = Math.max(0, ((tp.y - rr) / cell) | 0), gy1 = Math.min(rows - 1, ((tp.y + rr) / cell) | 0);
         for (var gy = gy0; gy <= gy1; gy++) for (var gx = gx0; gx <= gx1; gx++) {
           var key = gy * cols + gx; if (seen[key]) continue;
           var px3 = gx * cell + cell / 2, py3 = gy * cell + cell / 2, dd3 = Math.hypot(px3 - tp.x, py3 - tp.y); if (dd3 > rr) continue;
-          var k3 = (1 - dd3 / rr) * life; if (k3 < .06) continue; seen[key] = 1;
-          var rnd3 = (gx * 73 + gy * 151 + ((t * 12) | 0) * 7) % 97;
-          if (rnd3 > 70 + k3 * 27) continue;
-          ctx.globalAlpha = Math.min(1, .25 + k3 * 1.1);
-          ctx.fillStyle = k3 > .7 ? '#f3e7b0' : k3 > .4 ? '#9fe0c8' : '#7fb0ff';
-          ctx.fillText(k3 > .45 ? String.fromCharCode(48 + rnd3 % 10) : SET[1 + rnd3 % (SET.length - 1)], px3, py3);
+          var k3 = (1 - dd3 / rr) * life; if (k3 < .05) continue; seen[key] = 1;
+          var rnd3 = (gx * 73 + gy * 151 + ((t * 14) | 0) * 7) % 97;
+          if (rnd3 > 62 + k3 * 35) continue;
+          ctx.globalAlpha = Math.min(1, .2 + k3 * 1.15);
+          ctx.fillStyle = k3 > .72 ? '#fff6cf' : k3 > .5 ? '#f3e7b0' : k3 > .3 ? '#9fe0c8' : '#7fb0ff';
+          ctx.fillText(k3 > .4 ? String.fromCharCode(48 + rnd3 % 10) : SET[1 + rnd3 % (SET.length - 1)], px3, py3);
         }
       }
+    }
+    if (sparks.length) {
+      ctx.globalCompositeOperation = 'lighter'; ctx.font = '500 ' + (cell + 2) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center';
+      for (var si = sparks.length - 1; si >= 0; si--) {
+        var sk = sparks[si], age2 = nowS - sk.t; if (age2 > sk.l) { sparks.splice(si, 1); continue; }
+        var f2 = 1 - age2 / sk.l; sk.x += sk.vx; sk.y += sk.vy; sk.vx *= .96; sk.vy = sk.vy * .96 - .03;
+        ctx.globalAlpha = f2 * f2 * .95; ctx.fillStyle = f2 > .6 ? '#f3e7b0' : '#9fe0c8';
+        ctx.fillText(sk.c, sk.x, sk.y);
+      }
+      ctx.globalCompositeOperation = 'source-over';
     }
     // click ripples: a shock wave that turns every glyph it passes into a clean digit
     for (var q = ripples.length - 1; q >= 0; q--) {
@@ -173,7 +198,15 @@
       layout(); frame(performance.now());
       if (reduce) return;
       var fine = matchMedia('(pointer: fine)').matches;
-      scene.addEventListener('pointermove', function (e) { if (!fine && e.pointerType !== 'mouse') return; var r = scene.getBoundingClientRect(); lens.x = e.clientX - r.left; lens.y = e.clientY - r.top; lens.on = true; trail.push({ x: lens.x, y: lens.y, t: performance.now() / 1000 }); if (trail.length > 40) trail.shift(); });
+      scene.addEventListener('pointermove', function (e) { if (!fine && e.pointerType !== 'mouse') return; var r = scene.getBoundingClientRect(); var nx = e.clientX - r.left, ny = e.clientY - r.top, tn = performance.now() / 1000, lp = trail[trail.length - 1];
+        var dist = lp ? Math.hypot(nx - lp.x, ny - lp.y) : 0, w = Math.min(1, dist / 40), steps = lp && nowLive(lp, tn) ? Math.min(12, Math.floor(dist / 9)) : 0;
+        for (var si = 1; si <= steps; si++) trail.push({ x: lp.x + (nx - lp.x) * si / (steps + 1), y: lp.y + (ny - lp.y) * si / (steps + 1), t: tn, w: w });
+        trail.push({ x: nx, y: ny, t: tn, w: w }); while (trail.length > 140) trail.shift();
+        lens.x = nx; lens.y = ny; lens.on = true;
+        var ns = Math.random() < .35 + w * .6 ? (w > .5 ? 2 : 1) : 0;
+        for (var q2 = 0; q2 < ns; q2++) { var an2 = Math.random() * 6.28, spd = .6 + Math.random() * 1.6 + w * 2; sparks.push({ x: nx, y: ny, vx: Math.cos(an2) * spd, vy: Math.sin(an2) * spd - .4, t: tn, l: .6 + Math.random() * .7, c: String.fromCharCode(48 + ((Math.random() * 10) | 0)) }); }
+        if (sparks.length > 80) sparks.splice(0, sparks.length - 80); });
+      function nowLive(p, tn) { return tn - p.t < .12; }
       scene.addEventListener('pointerleave', function () { lens.on = false; });
       scene.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; var r = scene.getBoundingClientRect(); ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); if (ripples.length > 4) ripples.shift(); });
       requestAnimationFrame(loop);
