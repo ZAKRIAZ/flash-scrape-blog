@@ -378,7 +378,7 @@ div.highlighter-rouge > div.highlight { padding-right: 84px !important; }
 }
 
 // Topic filter
-.topics { position: sticky; top: 72px; z-index: 20; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 96px 0 -48px; padding: 10px 12px; border: 1px solid $line; border-radius: 14px; background: rgba(11, 13, 20, .96); }
+.topics { position: sticky; top: 72px; z-index: 20; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 96px 0 8px; padding: 10px 12px; border: 1px solid $line; border-radius: 14px; background: rgba(11, 13, 20, .96); }
 .topics-label { font: 500 13px $sans; color: $ink-3; margin: 0 6px 0 4px; }
 .topics button { height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid $line-2; background: transparent; color: $ink-2; font: 500 14px $sans; cursor: pointer; transition: color .15s $ease, background-color .15s $ease, border-color .15s $ease; }
 .topics button:hover { color: $ink; border-color: rgba(141, 179, 245, .45); }
@@ -386,7 +386,7 @@ div.highlighter-rouge > div.highlight { padding-right: 84px !important; }
 .topics button .c { margin-left: 6px; color: inherit; opacity: .6; font-variant-numeric: tabular-nums; }
 [data-topic][hidden] { display: none !important; }
 .filter-empty { color: $ink-3; font-size: 15px; padding: 24px 8px; }
-@media (max-width: 900px) { .topics { top: 64px; margin: 64px 0 -32px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .topics::-webkit-scrollbar { display: none; } .topics button { flex: 0 0 auto; } }
+@media (max-width: 900px) { .topics { top: 64px; margin: 64px 0 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .topics::-webkit-scrollbar { display: none; } .topics button { flex: 0 0 auto; } }
 // 404
 .nf h1 { font: 300 clamp(40px, 6vw, 64px)/1.05 $sans; letter-spacing: -.035em; margin: 48px 0 16px; }
 .nf > p { color: $ink-2; font-size: 18px; max-width: 40rem; margin: 0 0 40px; }
@@ -617,3 +617,9 @@ body::after { z-index: -2; background:
 .ft-up svg { transition: transform .2s $ease; } .ft-up:hover svg { transform: translateY(-3px); }
 @media (max-width: 900px) { .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .ft-up { margin-left: 0; } .site-footer { padding-top: 56px; } }
+
+// Topic bar: solid, flush under the header, never shows content through or around it
+.topics { top: 64px; background: $bg; box-shadow: 0 -10px 0 0 $bg, 0 14px 22px -10px rgba(0, 0, 0, .6); }
+.topics.stuck { border-radius: 0 0 14px 14px; border-top-color: transparent; }
+#guides, #comparisons { scroll-margin-top: 150px; }
+@media (max-width: 900px) { .topics { top: 64px; } }

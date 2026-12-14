@@ -107,11 +107,15 @@
     var c = document.createElement('span'); c.className = 'c'; c.textContent = n; b.appendChild(c);
     if (!n) b.hidden = true;
     b.addEventListener('click', function () {
+      if (bar.getBoundingClientRect().top <= 66) {
+        var sn = bar.previousElementSibling, y = (sn ? sn.getBoundingClientRect().top : bar.getBoundingClientRect().top) + scrollY - 64;
+        setTimeout(function () { scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 0);
+      }
       btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
       items.forEach(function (li) { li.hidden = !(t === 'all' || li.dataset.topic === t); });
       document.querySelectorAll('#guides, #comparisons').forEach(function (sec) {
         var vis = sec.querySelectorAll('[data-topic]:not([hidden])').length, num = sec.querySelector('.section-head .num');
-        sec.hidden = !vis; if (num) num.textContent = vis;
+        sec.hidden = !vis; if (num) { num.textContent = vis; var tn = num.nextSibling; if (tn && tn.nodeType === 3) tn.textContent = tn.textContent.replace(/^(\s+(?:dated\s+)?)(guide|comparison)s?/, function (m0, pre, w) { return pre + w + (vis === 1 ? '' : 's'); }); }
       });
     });
   });
@@ -344,4 +348,11 @@
   var m = document.querySelector('.ft-mark'), sp = m && m.querySelector('span'); if (!sp) return;
   var fit = function () { sp.style.setProperty('--fs', '100px'); var w = sp.scrollWidth; if (w) sp.style.setProperty('--fs', Math.floor(100 * m.clientWidth / w * .995) + 'px'); };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); addEventListener('resize', fit);
+})();
+
+// Mark the topic bar when it is stuck under the header
+(function () {
+  var bar = document.querySelector('.topics'); if (!bar || !('IntersectionObserver' in window)) return;
+  var sent = document.createElement('div'); sent.style.cssText = 'height:1px;margin-top:-1px'; bar.parentNode.insertBefore(sent, bar);
+  new IntersectionObserver(function (es) { bar.classList.toggle('stuck', !es[0].isIntersecting && es[0].boundingClientRect.top < 70); }, { rootMargin: '-65px 0px 0px 0px' }).observe(sent);
 })();
