@@ -33,7 +33,7 @@
   });
   var COLORS = ['#2f5fc4', '#4f86e6', '#7fb0ff', '#9fe0c8', '#d9ef9e', '#f3e7b0'];
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  var rawSlot = 0, cleanSlot = 0, TL = 0, TT = 0, TR = 0, TB = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0, lens = { x: -999, y: -999, a: 0, on: false, still: 0 }, ripples = [];
+  var rawSlot = 0, cleanSlot = 0, TL = 0, TT = 0, TR = 0, TB = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0, lens = { x: -999, y: -999, a: 0, on: false }, ripples = [], trail = [];
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
@@ -119,56 +119,31 @@
       if (!reduce) s.p += s.v / 60;
       if (s.p > 1) streams[k] = s = stream(s.raw, 0);
       var x = s.x0 + (s.x1 - s.x0) * s.p, fade = Math.sin(Math.PI * Math.min(1, Math.max(0, s.p)));
-      ctx.globalAlpha = fade * (s.raw ? .32 : .55) * (s.y > TT && s.y < TB && x > TL - 200 && x < TR ? .18 : 1) * (lens.a > .02 && Math.abs(s.y - lens.y) < 120 && x > lens.x - 300 && x < lens.x + 130 ? 1 - lens.a : 1);
+      ctx.globalAlpha = fade * (s.raw ? .32 : .55) * (s.y > TT && s.y < TB && x > TL - 200 && x < TR ? .18 : 1);
       ctx.fillStyle = s.raw ? '#7a8296' : '#bfe8d4';
       ctx.save(); ctx.beginPath(); ctx.rect(s.raw ? 0 : box.x, 0, s.raw ? box.x + box.w * .35 : s.x1 - box.x, H); ctx.clip();
       ctx.fillText(s.text, s.raw ? x - ctx.measureText(s.text).width : x, s.y); ctx.restore();
     });
-    // scanner lens: a glass over the noise that reads it as clean records, syntax-coloured, scrolling
-    lens.a += ((lens.on ? 1 : 0) - lens.a) * .16;
-    if (lens.a > .02) {
-      var R = Math.min(110, Math.max(80, W * .075)), lx = lens.x, ly = lens.y, A = lens.a;
-      ctx.save(); ctx.beginPath(); ctx.arc(lx, ly, R, 0, 6.2832); ctx.clip();
-      var gl = ctx.createRadialGradient(lx - R * .3, ly - R * .4, R * .1, lx, ly, R);
-      gl.addColorStop(0, 'rgba(14,26,58,' + .96 * A + ')'); gl.addColorStop(1, 'rgba(4,7,18,' + .97 * A + ')');
-      ctx.globalAlpha = 1; ctx.fillStyle = gl; ctx.fillRect(lx - R, ly - R, R * 2, R * 2);
-      ctx.font = '500 12px "Geist Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      var LH = 17, cw = ctx.measureText('0').width, first = Math.floor((ly - R) / LH), last2 = Math.ceil((ly + R) / LH);
-      for (var li = first; li <= last2; li++) {
-        var rec = RECS[((li % RECS.length) + RECS.length) % RECS.length], toks = rec.t, len = rec.len;
-        var dir = li % 2 ? -1 : 1, sp = 14 + (li * 7 % 5) * 5, shift = ((t * sp * dir) % (len * cw) + len * cw) % (len * cw);
-        var yy = li * LH + LH / 2, dy = Math.abs(yy - ly) / R; if (dy > 1) continue;
-        ctx.globalAlpha = A * (1 - dy * dy * .55);
-        for (var rep = -1; rep < 3; rep++) {
-          var xx = lx - R - shift + rep * len * cw;
-          if (xx > lx + R || xx + len * cw < lx - R) continue;
-          for (var k = 0; k < toks.length; k++) { var tk = toks[k]; ctx.fillStyle = tk[1]; ctx.fillText(tk[0], xx, yy); xx += tk[0].length * cw; }
+    // pointer trail: glyphs light up and flicker where the mouse passes, then fade
+    var nowS = now / 1000;
+    while (trail.length && nowS - trail[0].t > .9) trail.shift();
+    if (trail.length) {
+      ctx.font = '600 ' + (cell + 1) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var TR2 = cell * 7, seen = {};
+      for (var ti = trail.length - 1; ti >= 0; ti--) {
+        var tp = trail[ti], life = 1 - (nowS - tp.t) / .9, rr = TR2 * (.55 + .45 * life);
+        var gx0 = Math.max(0, ((tp.x - rr) / cell) | 0), gx1 = Math.min(cols - 1, ((tp.x + rr) / cell) | 0), gy0 = Math.max(0, ((tp.y - rr) / cell) | 0), gy1 = Math.min(rows - 1, ((tp.y + rr) / cell) | 0);
+        for (var gy = gy0; gy <= gy1; gy++) for (var gx = gx0; gx <= gx1; gx++) {
+          var key = gy * cols + gx; if (seen[key]) continue;
+          var px3 = gx * cell + cell / 2, py3 = gy * cell + cell / 2, dd3 = Math.hypot(px3 - tp.x, py3 - tp.y); if (dd3 > rr) continue;
+          var k3 = (1 - dd3 / rr) * life; if (k3 < .06) continue; seen[key] = 1;
+          var rnd3 = (gx * 73 + gy * 151 + ((t * 12) | 0) * 7) % 97;
+          if (rnd3 > 70 + k3 * 27) continue;
+          ctx.globalAlpha = Math.min(1, .25 + k3 * 1.1);
+          ctx.fillStyle = k3 > .7 ? '#f3e7b0' : k3 > .4 ? '#9fe0c8' : '#7fb0ff';
+          ctx.fillText(k3 > .45 ? String.fromCharCode(48 + rnd3 % 10) : SET[1 + rnd3 % (SET.length - 1)], px3, py3);
         }
       }
-      // scanline sweeping down inside the glass
-      var sy = ly - R + ((t * .55) % 1) * R * 2, sg = ctx.createLinearGradient(0, sy - 24, 0, sy + 2);
-      sg.addColorStop(0, 'rgba(127,176,255,0)'); sg.addColorStop(1, 'rgba(127,176,255,' + .22 * A + ')');
-      ctx.globalAlpha = 1; ctx.fillStyle = sg; ctx.fillRect(lx - R, sy - 24, R * 2, 26);
-      // inner vignette = curved glass
-      var vg = ctx.createRadialGradient(lx, ly, R * .55, lx, ly, R);
-      vg.addColorStop(0, 'rgba(4,7,18,0)'); vg.addColorStop(1, 'rgba(4,7,18,' + .85 * A + ')');
-      ctx.fillStyle = vg; ctx.fillRect(lx - R, ly - R, R * 2, R * 2);
-      ctx.restore();
-      // rim, highlight, ticks
-      ctx.globalAlpha = A; ctx.lineWidth = 1.2;
-      var rim = ctx.createLinearGradient(lx - R, ly - R, lx + R, ly + R);
-      rim.addColorStop(0, 'rgba(190,215,255,.9)'); rim.addColorStop(.5, 'rgba(127,176,255,.35)'); rim.addColorStop(1, 'rgba(159,224,200,.8)');
-      ctx.strokeStyle = rim; ctx.beginPath(); ctx.arc(lx, ly, R, 0, 6.2832); ctx.stroke();
-      ctx.globalAlpha = A * .5; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(lx, ly, R - 5, 3.6, 4.5); ctx.stroke();
-      ctx.lineWidth = 1; ctx.strokeStyle = '#7fb0ff';
-      for (var tq = 0; tq < 4; tq++) { var an = tq * 1.5708 + t * .25; ctx.globalAlpha = A * .8; ctx.beginPath(); ctx.moveTo(lx + Math.cos(an) * (R + 6), ly + Math.sin(an) * (R + 6)); ctx.lineTo(lx + Math.cos(an) * (R + 16), ly + Math.sin(an) * (R + 16)); ctx.stroke(); }
-      ctx.globalAlpha = A * .35; ctx.setLineDash([2, 6]); ctx.beginPath(); ctx.arc(lx, ly, R + 11, -t * .6, -t * .6 + 4.4); ctx.stroke(); ctx.setLineDash([]);
-      // readout chip
-      var rows2 = (2 * R / LH) | 0, label = 'reading ' + rows2 + ' rows';
-      ctx.font = '500 11px "Geist Mono", monospace'; var lw = ctx.measureText(label).width + 18, chx = Math.min(W - lw - 8, lx + R * .62), chy = ly - R * .86;
-      ctx.globalAlpha = A * .92; ctx.fillStyle = 'rgba(8,14,30,.9)'; ctx.strokeStyle = 'rgba(127,176,255,.45)';
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(chx, chy - 11, lw, 22, 11) : ctx.rect(chx, chy - 11, lw, 22); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#9fe0c8'; ctx.textAlign = 'left'; ctx.fillText(label, chx + 9, chy + .5);
     }
     // click ripples: a shock wave that turns every glyph it passes into a clean digit
     for (var q = ripples.length - 1; q >= 0; q--) {
@@ -198,7 +173,7 @@
       layout(); frame(performance.now());
       if (reduce) return;
       var fine = matchMedia('(pointer: fine)').matches;
-      scene.addEventListener('pointermove', function (e) { if (!fine && e.pointerType !== 'mouse') return; var r = scene.getBoundingClientRect(); lens.x = e.clientX - r.left; lens.y = e.clientY - r.top; lens.on = true; });
+      scene.addEventListener('pointermove', function (e) { if (!fine && e.pointerType !== 'mouse') return; var r = scene.getBoundingClientRect(); lens.x = e.clientX - r.left; lens.y = e.clientY - r.top; lens.on = true; trail.push({ x: lens.x, y: lens.y, t: performance.now() / 1000 }); if (trail.length > 40) trail.shift(); });
       scene.addEventListener('pointerleave', function () { lens.on = false; });
       scene.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; var r = scene.getBoundingClientRect(); ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); if (ripples.length > 4) ripples.shift(); });
       requestAnimationFrame(loop);
