@@ -114,7 +114,7 @@
     if (sm.x < -900) { sm.x = lens.x; sm.y = lens.y; }
     var ox = sm.x, oy = sm.y; sm.x += (lens.x - sm.x) * .6; sm.y += (lens.y - sm.y) * .6;
     sm.v += (Math.min(1, Math.hypot(sm.x - ox, sm.y - oy) / 28) - sm.v) * .15;
-    var REP = cell * 11, repOn = lens.a > .02;
+    var REP = cell * 7, repOn = lens.a > .02;
     // glyph mark with scan beam
     var period = 5.5, beam = box.x - box.w * .2 + ((t % period) / period) * box.w * 1.4, bw = box.w * .12;
     ctx.font = '500 ' + (cell + 1) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -123,9 +123,9 @@
     for (var ai2 = 0; ai2 < act.length; ai2++) {
       var i = act[ai2], m = mask[i], y = (i / cols) | 0, x = i - y * cols;
       var cx = x * cell + cell / 2, cy = y * cell + cell / 2;
-      if (repOn) { var rdx = cx - sm.x, rdy = cy - sm.y, rq = rdx * rdx + rdy * rdy; if (rq < REP2 && rq > .01) { var rd = Math.sqrt(rq); var rf = (1 - rd / REP); rf = rf * rf * lens.a * (16 + sm.v * 22); cx += rdx / rd * rf; cy += rdy / rd * rf; } }
+      if (repOn) { var rdx = cx - sm.x, rdy = cy - sm.y, rq = rdx * rdx + rdy * rdy; if (rq < REP2 && rq > .01) { var rd = Math.sqrt(rq); var rf = (1 - rd / REP); rf = rf * rf * lens.a * (6 + sm.v * 8); cx += rdx / rd * rf; cy += rdy / rd * rf; } }
       if (hasB) for (var bi = 0; bi < bursts.length; bi++) { var bu = bursts[bi], tau = (now - bu.t) / 1000, bdx = cx - bu.x, bdy = cy - bu.y, bd = Math.hypot(bdx, bdy) + .1, reach = Math.max(0, 1 - bd / (W * .55));
-        if (reach > 0) { var amp = 120 * reach * reach * Math.exp(-3.2 * tau) * Math.cos(9 * tau); cx += bdx / bd * amp; cy += bdy / bd * amp; } }
+        if (reach > 0) { var amp = 45 * reach * reach * Math.exp(-3.2 * tau) * Math.cos(9 * tau); cx += bdx / bd * amp; cy += bdy / bd * amp; } }
       var d = Math.abs(cx - beam), hit = d < bw ? 1 - d / bw : 0;
       var wave = .86 + .14 * Math.sin(t * 1.3 + x * .11 + y * .07);
       var b = Math.min(1, m * wave + hit * .55 * (m > .1 ? 1 : .3));
@@ -148,18 +148,18 @@
     var nowS = now / 1000, hotDt = Math.min(2, ((now - (frame.pt || now)) || 33) / 33.3); frame.pt = now;
     if (lens.a > .02) {
       ctx.globalCompositeOperation = 'lighter';
-      var lr = 90 + sm.v * 90, lg = ctx.createRadialGradient(sm.x, sm.y, 0, sm.x, sm.y, lr);
-      lg.addColorStop(0, 'rgba(127,176,255,' + (.16 + sm.v * .14) * lens.a + ')'); lg.addColorStop(.5, 'rgba(159,224,200,' + .05 * lens.a + ')'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+      var lr = 60 + sm.v * 40, lg = ctx.createRadialGradient(sm.x, sm.y, 0, sm.x, sm.y, lr);
+      lg.addColorStop(0, 'rgba(127,176,255,' + (.08 + sm.v * .06) * lens.a + ')'); lg.addColorStop(.5, 'rgba(159,224,200,' + .025 * lens.a + ')'); lg.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.globalAlpha = 1; ctx.fillStyle = lg; ctx.fillRect(sm.x - lr, sm.y - lr, lr * 2, lr * 2);
       ctx.globalCompositeOperation = 'source-over';
     }
-    while (trail.length && nowS - trail[0].t > 1.1) trail.shift();
+    while (trail.length && nowS - trail[0].t > .7) trail.shift();
     if (trail.length) {
       ctx.font = '600 ' + (cell + 1) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       var seen = {};
       for (var ti = trail.length - 1; ti >= 0; ti--) {
-        var tp = trail[ti], life = 1 - (nowS - tp.t) / 1.1; life = life * life * (3 - 2 * life);
-        var rr = cell * (2.5 + tp.w * 5.5) * (.35 + .65 * life);
+        var tp = trail[ti], life = 1 - (nowS - tp.t) / .7; life = life * life * (3 - 2 * life);
+        var rr = cell * (1.6 + tp.w * 2.6) * (.35 + .65 * life);
         var gx0 = Math.max(0, ((tp.x - rr) / cell) | 0), gx1 = Math.min(cols - 1, ((tp.x + rr) / cell) | 0), gy0 = Math.max(0, ((tp.y - rr) / cell) | 0), gy1 = Math.min(rows - 1, ((tp.y + rr) / cell) | 0);
         for (var gy = gy0; gy <= gy1; gy++) for (var gx = gx0; gx <= gx1; gx++) {
           var key = gy * cols + gx; if (seen[key]) continue;
@@ -167,7 +167,7 @@
           var k3 = (1 - dd3 / rr) * life; if (k3 < .05) continue; seen[key] = 1;
           var rnd3 = (gx * 73 + gy * 151 + ((t * 14) | 0) * 7) % 97;
           if (rnd3 > 62 + k3 * 35) continue;
-          ctx.globalAlpha = Math.min(1, .2 + k3 * 1.15);
+          ctx.globalAlpha = Math.min(.75, .12 + k3 * .8);
           stamp(k3 > .4 ? String.fromCharCode(48 + rnd3 % 10) : SET[1 + rnd3 % (SET.length - 1)], k3 > .72 ? '#fff6cf' : k3 > .5 ? '#f3e7b0' : k3 > .3 ? '#9fe0c8' : '#7fb0ff', px3, py3, cell + 1, 600);
         }
       }
@@ -177,7 +177,7 @@
       for (var si = sparks.length - 1; si >= 0; si--) {
         var sk = sparks[si], age2 = nowS - sk.t; if (age2 > sk.l) { sparks.splice(si, 1); continue; }
         var f2 = 1 - age2 / sk.l, dtk = hotDt; sk.x += sk.vx * dtk; sk.y += sk.vy * dtk; sk.vx *= Math.pow(.96, dtk); sk.vy = sk.vy * Math.pow(.96, dtk) - .03 * dtk;
-        ctx.globalAlpha = f2 * f2 * .95; ctx.fillStyle = f2 > .6 ? '#f3e7b0' : '#9fe0c8';
+        ctx.globalAlpha = f2 * f2 * .55; ctx.fillStyle = f2 > .6 ? '#f3e7b0' : '#9fe0c8';
         ctx.fillText(sk.c, sk.x, sk.y);
       }
       ctx.globalCompositeOperation = 'source-over';
@@ -185,10 +185,10 @@
     // capture: when the pointer rests, it pulls glyphs in, decodes one clean value, then ships it right
     for (var bq = bursts.length - 1; bq >= 0; bq--) if ((now - bursts[bq].t) / 1000 > 1.8) bursts.splice(bq, 1);
     if (lens.on && sm.v < .04) idle += (now - (frame.lt || now)) / 1000; else idle = 0; frame.lt = now;
-    if (!cap && idle > .35 && nowS > capCool) {
+    if (!cap && idle > .8 && nowS > capCool) {
       var txt = CLEAN[(Math.random() * CLEAN.length) | 0];
       cap = { x: sm.x, y: sm.y, t: nowS, s: txt, parts: [] };
-      for (var pi = 0; pi < 34; pi++) { var pa = Math.random() * 6.28, pr = 70 + Math.random() * 90; cap.parts.push({ a: pa, r: pr, c: SET[1 + ((Math.random() * (SET.length - 1)) | 0)], d: Math.random() * .25 }); }
+      for (var pi = 0; pi < 16; pi++) { var pa = Math.random() * 6.28, pr = 40 + Math.random() * 50; cap.parts.push({ a: pa, r: pr, c: SET[1 + ((Math.random() * (SET.length - 1)) | 0)], d: Math.random() * .25 }); }
     }
     if (cap) {
       var ca = nowS - cap.t, PULL = .55, DEC = .5, HOLD = .9, FLY = .9;
@@ -202,32 +202,32 @@
           ctx.fillText(pp.c, cap.x + Math.cos(an3) * rr2, cap.y + Math.sin(an3) * rr2);
         });
         ctx.globalCompositeOperation = 'source-over';
-        if (ca > PULL * .8) { var fl = 1 - Math.abs(ca - PULL) / .25; ctx.globalAlpha = Math.max(0, fl) * .9; var fg = ctx.createRadialGradient(cap.x, cap.y, 0, cap.x, cap.y, 40); fg.addColorStop(0, 'rgba(255,246,207,.9)'); fg.addColorStop(1, 'rgba(255,246,207,0)'); ctx.fillStyle = fg; ctx.fillRect(cap.x - 40, cap.y - 40, 80, 80); }
+        if (ca > PULL * .8) { var fl = 1 - Math.abs(ca - PULL) / .25; ctx.globalAlpha = Math.max(0, fl) * .9; var fg = ctx.createRadialGradient(cap.x, cap.y, 0, cap.x, cap.y, 24); fg.addColorStop(0, 'rgba(255,246,207,.5)'); fg.addColorStop(1, 'rgba(255,246,207,0)'); ctx.fillStyle = fg; ctx.fillRect(cap.x - 40, cap.y - 40, 80, 80); }
       }
       if (ca > PULL) {           // decode, hold, then ship to the right
         var dk = Math.min(1, (ca - PULL) / DEC), n2 = Math.floor(dk * cap.s.length), out = '';
         for (var ci = 0; ci < cap.s.length; ci++) out += ci < n2 ? cap.s[ci] : (cap.s[ci] === ' ' ? ' ' : SET[1 + ((Math.random() * (SET.length - 1)) | 0)]);
         var fk = Math.max(0, (ca - PULL - DEC - HOLD) / FLY), fx = cap.x + 14 + fk * fk * (W - cap.x + 200), fa = 1 - fk;
-        ctx.font = '500 13px "Geist Mono", monospace'; ctx.textAlign = 'left';
+        ctx.font = '500 12px "Geist Mono", monospace'; ctx.textAlign = 'left';
         var tw = ctx.measureText(out).width;
         ctx.globalAlpha = fa * .9; ctx.fillStyle = 'rgba(8,14,30,.88)'; ctx.strokeStyle = 'rgba(159,224,200,.5)';
         ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(fx - 8, cap.y - 13, tw + 16, 26, 7); else ctx.rect(fx - 8, cap.y - 13, tw + 16, 26); ctx.fill(); ctx.stroke();
         if (fk > 0) { var tl = Math.min(220, fk * 400), tg = ctx.createLinearGradient(fx - 8 - tl, 0, fx - 8, 0); tg.addColorStop(0, 'rgba(159,224,200,0)'); tg.addColorStop(1, 'rgba(159,224,200,' + .5 * fa + ')'); ctx.fillStyle = tg; ctx.fillRect(fx - 8 - tl, cap.y - 1, tl, 2); }
         ctx.globalAlpha = fa; ctx.fillStyle = dk < 1 ? '#7fb0ff' : '#bfe8d4'; ctx.fillText(out, fx, cap.y + .5);
         if (dk < 1) { ctx.fillStyle = '#9fe0c8'; ctx.fillRect(fx + ctx.measureText(out.slice(0, n2)).width + 1, cap.y - 7, 7, 14); }
-        if (fk >= 1) { cap = null; capCool = nowS + 1.1; idle = 0; }
+        if (fk >= 1) { cap = null; capCool = nowS + 3; idle = 0; }
       }
       if (cap && lens.on && Math.hypot(sm.x - cap.x, sm.y - cap.y) > 140 && nowS - cap.t < PULL) cap = null;
     }
     // click ripples: a shock wave that turns every glyph it passes into a clean digit
     for (var q = ripples.length - 1; q >= 0; q--) {
       var rp = ripples[q], age = (now - rp.t) / 1000; if (age > 1.6) { ripples.splice(q, 1); continue; }
-      var rad = age * Math.max(W, H) * .75, band = 26, fadeR = 1 - age / 1.6;
+      var rad = age * Math.max(W, H) * .55, band = 14, fadeR = 1 - age / 1.6;
       ctx.font = '600 ' + (cell + 1) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center';
       var ry0 = Math.max(0, ((rp.y - rad - band) / cell) | 0), ry1 = Math.min(rows, ((rp.y + rad + band) / cell) | 0);
       for (var yy2 = ry0; yy2 <= ry1; yy2++) for (var xx2 = 0; xx2 < cols; xx2++) {
         var px2 = xx2 * cell + cell / 2, py2 = yy2 * cell + cell / 2, dr = Math.abs(Math.hypot(px2 - rp.x, py2 - rp.y) - rad); if (dr > band) continue;
-        ctx.globalAlpha = fadeR * (1 - dr / band) * .9;
+        ctx.globalAlpha = fadeR * (1 - dr / band) * .5;
         stamp(String.fromCharCode(48 + ((xx2 * 3 + yy2 * 5) % 10)), dr < band * .35 ? '#f3e7b0' : '#9fe0c8', px2, py2, cell + 1, 600);
       }
     }
@@ -253,8 +253,8 @@
         for (var si = 1; si <= steps; si++) trail.push({ x: lp.x + (nx - lp.x) * si / (steps + 1), y: lp.y + (ny - lp.y) * si / (steps + 1), t: tn, w: w });
         trail.push({ x: nx, y: ny, t: tn, w: w }); while (trail.length > 70) trail.shift();
         lens.x = nx; lens.y = ny; lens.on = true;
-        var ns = Math.random() < .35 + w * .6 ? (w > .5 ? 2 : 1) : 0;
-        for (var q2 = 0; q2 < ns; q2++) { var an2 = Math.random() * 6.28, spd = .6 + Math.random() * 1.6 + w * 2; sparks.push({ x: nx, y: ny, vx: Math.cos(an2) * spd, vy: Math.sin(an2) * spd - .4, t: tn, l: .6 + Math.random() * .7, c: String.fromCharCode(48 + ((Math.random() * 10) | 0)) }); }
+        var ns = Math.random() < .12 + w * .25 ? 1 : 0;
+        for (var q2 = 0; q2 < ns; q2++) { var an2 = Math.random() * 6.28, spd = .4 + Math.random() * .9 + w * .8; sparks.push({ x: nx, y: ny, vx: Math.cos(an2) * spd, vy: Math.sin(an2) * spd - .4, t: tn, l: .6 + Math.random() * .7, c: String.fromCharCode(48 + ((Math.random() * 10) | 0)) }); }
         if (sparks.length > 80) sparks.splice(0, sparks.length - 80); });
       function nowLive(p, tn) { return tn - p.t < .12; }
       scene.addEventListener('pointerleave', function () { lens.on = false; });
