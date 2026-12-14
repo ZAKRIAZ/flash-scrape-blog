@@ -524,8 +524,8 @@ kbd { font: 500 11.5px $mono; padding: 2px 6px; border-radius: 5px; border: 1px 
 @media (max-width: 680px) { .cmp-grid { grid-template-columns: 1fr; gap: 14px; } .cmp { padding: 18px; } .cmp-title { font-size: 19px; } }
 
 // Scroll story: page -> record -> row
-.story { position: relative; height: 320vh; margin: 40px 0 0; }
-.story-stage { position: sticky; top: 64px; height: calc(100vh - 64px); display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.story { position: relative; height: 320vh; margin: 8px 0 0; }
+.story-stage { position: sticky; top: 64px; height: calc(100vh - 64px); display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(28px, 7vh, 72px); box-sizing: border-box; gap: 28px; }
 .story-head h2 { margin: 0 0 8px; font: 300 clamp(32px, 4vw, 52px)/1.05 $sans; letter-spacing: -.03em; }
 .story-head p { margin: 0; color: $ink-3; font-size: 15px; max-width: 46rem; }
 .story-grid { display: grid; grid-template-columns: 1.15fr .95fr 1.35fr; gap: 18px; align-items: stretch; }
@@ -632,3 +632,8 @@ body::after { z-index: -2; background:
 .works-row svg { width: 18px; height: 18px; fill: currentColor; }
 .works-row a:hover, .works-row a:focus-visible { color: #fff; transform: translateY(-1px); }
 @media (max-width: 600px) { .works-row { gap: 10px 18px; } .works-row a { font-size: 13px; } }
+
+.dev-card .src-chips, .src-chips { list-style: none; margin: 10px 0 12px; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 6px; }
+.dev-card .src-chips li { margin: 0; }
+.src-chips li { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border: 1px solid $line-2; border-radius: 12px; color: $ink-2; font-size: 12px; }
+.src-chips svg { width: 12px; height: 12px; fill: currentColor; opacity: .85; }

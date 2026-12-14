@@ -1,36 +1,42 @@
 # Real input fields and prefill values from each actor's input schema (checked 2026-12-13)
 - id: multi-jobboard-scraper
   name: Job Scraper API
+  sources: [LinkedIn, Indeed, Glassdoor]
   returns: LinkedIn, Indeed and Glassdoor jobs in one deduplicated table
   input: '{"searchTerm": "data analyst", "location": "Chicago, IL", "sites": ["linkedin", "indeed", "glassdoor"], "maxResults": 30}'
   py: '{"searchTerm": "data analyst", "location": "Chicago, IL", "sites": ["linkedin", "indeed", "glassdoor"], "maxResults": 30}'
   prompt: Find data analyst jobs in Chicago on LinkedIn, Indeed and Glassdoor and give me one table without duplicates.
 - id: remote-job-aggregator
   name: Remote Jobs Scraper
+  sources: [9 remote boards]
   returns: Remote jobs from remote job boards in one feed
   input: '{"searchTerms": ["python"], "maxItems": 50}'
   py: '{"searchTerms": ["python"], "maxItems": 50}'
   prompt: Get the newest remote Python jobs from the remote job boards and list title, company and salary.
 - id: linkedin-jobs-scraper
   name: LinkedIn Jobs Scraper
+  sources: [LinkedIn]
   returns: LinkedIn jobs by title and location, or from a search URL
   input: '{"searchQueries": ["data analyst"], "location": "United States"}'
   py: '{"searchQueries": ["data analyst"], "location": "United States"}'
   prompt: Pull LinkedIn data analyst jobs in the United States posted this week.
 - id: creator-leads-scraper
   name: Creator Leads Scraper
+  sources: [YouTube, TikTok, Instagram]
   returns: YouTube, TikTok and Instagram creators with public business emails
   input: '{"platforms": ["youtube"], "searchKeywords": ["real estate"], "maxCreators": 25, "onlyWithEmail": true}'
   py: '{"platforms": ["youtube"], "searchKeywords": ["real estate"], "maxCreators": 25, "onlyWithEmail": True}'
   prompt: Find 25 YouTube real estate creators who publish a business email, and keep only the deliverable ones.
 - id: shopify-store-scraper
   name: Shopify Scraper
+  sources: [Shopify]
   returns: A Shopify store's products, prices, variants and stock
   input: '{"storeUrls": ["https://www.allbirds.com"], "maxProducts": 50}'
   py: '{"storeUrls": ["https://www.allbirds.com"], "maxProducts": 50}'
   prompt: Export the first 50 products from allbirds.com with price, variants and stock.
 - id: local-business-leads
   name: Local Business Leads
+  sources: [OpenStreetMap]
   returns: Local businesses by category and city, with website emails and phones
   input: '{"category": "dentist", "location": "Austin, Texas", "maxItems": 25}'
   py: '{"category": "dentist", "location": "Austin, Texas", "maxItems": 25}'

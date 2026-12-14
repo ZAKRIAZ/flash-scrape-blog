@@ -16,6 +16,7 @@ image: /assets/og/site.jpg
   <article class="dev-card">
     <h3><a href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener">{{ a.name }}</a></h3>
     <p>{{ a.returns }}</p>
+    {%- if a.sources %}<ul class="src-chips" aria-label="Reads from">{% for s in a.sources %}{% assign k = s | downcase %}<li>{% if site.data.source_icons[k] %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ site.data.source_icons[k] }}"/></svg>{% endif %}{{ s }}</li>{% endfor %}</ul>{% endif %}
     <p class="dev-prompt"><span>Try asking</span>“{{ a.prompt }}”</p>
     <code>flash_scraper/{{ a.id }}</code>
   </article>
