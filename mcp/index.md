@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Flash Scrape MCP server setup
-description: Load Flash Scrape actors as MCP tools through the hosted Apify MCP server. Pick actors, pick your client, copy the config for Claude Code, Cursor or any MCP client.
+description: Load Flash Scrape actors as MCP tools via the hosted Apify MCP server. Copy the config for Claude Code, Cursor or any MCP client.
 permalink: /mcp/
 image: /assets/og/site.jpg
 ---

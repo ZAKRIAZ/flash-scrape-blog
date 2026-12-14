@@ -22,7 +22,7 @@ This guide shows agencies and brands how to collect creator emails, social profi
 
 **Disclosure:** we are Flash Scrape, and we built and maintain Creator Leads Scraper, so read this as a vendor guide and compare other tools before you choose. Every figure below comes from our READMEs or our own recorded test runs, dated where the source gives a date.
 
-![A real Creator Leads Scraper run: YouTube creators with business emails and email checks, emails masked]({{ "/assets/demo/creator.gif" | relative_url }})
+<video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.webp" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" style="width:100%;height:auto;border-radius:10px" aria-label="A real Creator Leads Scraper run: YouTube creators with business emails and email checks, emails masked"></video>
 
 ## How do you find YouTube and TikTok creator emails?
 
