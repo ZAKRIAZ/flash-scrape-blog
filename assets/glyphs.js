@@ -33,7 +33,7 @@
   });
   var COLORS = ['#2f5fc4', '#4f86e6', '#7fb0ff', '#9fe0c8', '#d9ef9e', '#f3e7b0'];
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  var rawSlot = 0, cleanSlot = 0, TL = 0, TT = 0, TR = 0, TB = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0, lens = { x: -999, y: -999, a: 0, on: false }, ripples = [], trail = [], sparks = [], sm = { x: -999, y: -999, v: 0 };
+  var rawSlot = 0, cleanSlot = 0, TL = 0, TT = 0, TR = 0, TB = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0, lens = { x: -999, y: -999, a: 0, on: false }, ripples = [], trail = [], sparks = [], sm = { x: -999, y: -999, v: 0 }, idle = 0, cap = null, capCool = 0, bursts = [];
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
@@ -112,6 +112,8 @@
       var i = y * cols + x, m = mask[i]; if (m < .04) continue;
       var cx = x * cell + cell / 2, cy = y * cell + cell / 2;
       if (repOn) { var rdx = cx - sm.x, rdy = cy - sm.y, rd = Math.hypot(rdx, rdy); if (rd < REP && rd > .1) { var rf = (1 - rd / REP); rf = rf * rf * lens.a * (16 + sm.v * 22); cx += rdx / rd * rf; cy += rdy / rd * rf; } }
+      for (var bi = 0; bi < bursts.length; bi++) { var bu = bursts[bi], tau = (now - bu.t) / 1000, bdx = cx - bu.x, bdy = cy - bu.y, bd = Math.hypot(bdx, bdy) + .1, reach = Math.max(0, 1 - bd / (W * .55));
+        if (reach > 0) { var amp = 120 * reach * reach * Math.exp(-3.2 * tau) * Math.cos(9 * tau); cx += bdx / bd * amp; cy += bdy / bd * amp; } }
       var d = Math.abs(cx - beam), hit = d < bw ? 1 - d / bw : 0;
       var wave = .86 + .14 * Math.sin(t * 1.3 + x * .11 + y * .07);
       var b = Math.min(1, m * wave + hit * .55 * (m > .1 ? 1 : .3));
@@ -170,6 +172,43 @@
       }
       ctx.globalCompositeOperation = 'source-over';
     }
+    // capture: when the pointer rests, it pulls glyphs in, decodes one clean value, then ships it right
+    for (var bq = bursts.length - 1; bq >= 0; bq--) if ((now - bursts[bq].t) / 1000 > 1.8) bursts.splice(bq, 1);
+    if (lens.on && sm.v < .04) idle += 1 / 30; else idle = 0;
+    if (!cap && idle > .35 && nowS > capCool) {
+      var txt = CLEAN[(Math.random() * CLEAN.length) | 0];
+      cap = { x: sm.x, y: sm.y, t: nowS, s: txt, parts: [] };
+      for (var pi = 0; pi < 34; pi++) { var pa = Math.random() * 6.28, pr = 70 + Math.random() * 90; cap.parts.push({ a: pa, r: pr, c: SET[1 + ((Math.random() * (SET.length - 1)) | 0)], d: Math.random() * .25 }); }
+    }
+    if (cap) {
+      var ca = nowS - cap.t, PULL = .55, DEC = .5, HOLD = .9, FLY = .9;
+      ctx.textBaseline = 'middle';
+      if (ca < PULL + .25) {   // glyphs spiral into the point
+        ctx.globalCompositeOperation = 'lighter'; ctx.font = '600 ' + (cell + 2) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center';
+        cap.parts.forEach(function (pp) {
+          var k = Math.min(1, Math.max(0, (ca - pp.d) / PULL)); if (k >= 1) return; var e2 = k * k * k;
+          var rr2 = pp.r * (1 - e2), an3 = pp.a + e2 * 2.2;
+          ctx.globalAlpha = (1 - k) * .9 + .1; ctx.fillStyle = k > .6 ? '#fff6cf' : '#9fe0c8';
+          ctx.fillText(pp.c, cap.x + Math.cos(an3) * rr2, cap.y + Math.sin(an3) * rr2);
+        });
+        ctx.globalCompositeOperation = 'source-over';
+        if (ca > PULL * .8) { var fl = 1 - Math.abs(ca - PULL) / .25; ctx.globalAlpha = Math.max(0, fl) * .9; var fg = ctx.createRadialGradient(cap.x, cap.y, 0, cap.x, cap.y, 40); fg.addColorStop(0, 'rgba(255,246,207,.9)'); fg.addColorStop(1, 'rgba(255,246,207,0)'); ctx.fillStyle = fg; ctx.fillRect(cap.x - 40, cap.y - 40, 80, 80); }
+      }
+      if (ca > PULL) {           // decode, hold, then ship to the right
+        var dk = Math.min(1, (ca - PULL) / DEC), n2 = Math.floor(dk * cap.s.length), out = '';
+        for (var ci = 0; ci < cap.s.length; ci++) out += ci < n2 ? cap.s[ci] : (cap.s[ci] === ' ' ? ' ' : SET[1 + ((Math.random() * (SET.length - 1)) | 0)]);
+        var fk = Math.max(0, (ca - PULL - DEC - HOLD) / FLY), fx = cap.x + 14 + fk * fk * (W - cap.x + 200), fa = 1 - fk;
+        ctx.font = '500 13px "Geist Mono", monospace'; ctx.textAlign = 'left';
+        var tw = ctx.measureText(out).width;
+        ctx.globalAlpha = fa * .9; ctx.fillStyle = 'rgba(8,14,30,.88)'; ctx.strokeStyle = 'rgba(159,224,200,.5)';
+        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(fx - 8, cap.y - 13, tw + 16, 26, 7); else ctx.rect(fx - 8, cap.y - 13, tw + 16, 26); ctx.fill(); ctx.stroke();
+        if (fk > 0) { var tl = Math.min(220, fk * 400), tg = ctx.createLinearGradient(fx - 8 - tl, 0, fx - 8, 0); tg.addColorStop(0, 'rgba(159,224,200,0)'); tg.addColorStop(1, 'rgba(159,224,200,' + .5 * fa + ')'); ctx.fillStyle = tg; ctx.fillRect(fx - 8 - tl, cap.y - 1, tl, 2); }
+        ctx.globalAlpha = fa; ctx.fillStyle = dk < 1 ? '#7fb0ff' : '#bfe8d4'; ctx.fillText(out, fx, cap.y + .5);
+        if (dk < 1) { ctx.fillStyle = '#9fe0c8'; ctx.fillRect(fx + ctx.measureText(out.slice(0, n2)).width + 1, cap.y - 7, 7, 14); }
+        if (fk >= 1) { cap = null; capCool = nowS + 1.1; idle = 0; }
+      }
+      if (cap && lens.on && Math.hypot(sm.x - cap.x, sm.y - cap.y) > 140 && nowS - cap.t < PULL) cap = null;
+    }
     // click ripples: a shock wave that turns every glyph it passes into a clean digit
     for (var q = ripples.length - 1; q >= 0; q--) {
       var rp = ripples[q], age = (now - rp.t) / 1000; if (age > 1.6) { ripples.splice(q, 1); continue; }
@@ -208,7 +247,7 @@
         if (sparks.length > 80) sparks.splice(0, sparks.length - 80); });
       function nowLive(p, tn) { return tn - p.t < .12; }
       scene.addEventListener('pointerleave', function () { lens.on = false; });
-      scene.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; var r = scene.getBoundingClientRect(); ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); if (ripples.length > 4) ripples.shift(); });
+      scene.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; var r = scene.getBoundingClientRect(); ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); if (ripples.length > 4) ripples.shift(); bursts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); if (bursts.length > 3) bursts.shift(); });
       requestAnimationFrame(loop);
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
         var on = es[0].isIntersecting; if (on && !running) { running = true; requestAnimationFrame(loop); } running = on;
