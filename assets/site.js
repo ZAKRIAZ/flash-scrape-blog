@@ -356,3 +356,11 @@
   var sent = document.createElement('div'); sent.style.cssText = 'height:1px;margin-top:-1px'; bar.parentNode.insertBefore(sent, bar);
   new IntersectionObserver(function (es) { bar.classList.toggle('stuck', !es[0].isIntersecting && es[0].boundingClientRect.top < 70); }, { rootMargin: '-65px 0px 0px 0px' }).observe(sent);
 })();
+
+// "On this page" fades out before it can overlap the footer
+(function () {
+  var toc = document.querySelector('.toc'), ft = document.querySelector('.site-footer');
+  if (!toc || !ft || !('IntersectionObserver' in window)) return;
+  toc.style.transition = 'opacity .25s ease';
+  new IntersectionObserver(function (es) { toc.classList.toggle('ft-near', es[0].isIntersecting); }, { rootMargin: '0px 0px -' + 0 + 'px 0px', threshold: 0 }).observe(ft);
+})();

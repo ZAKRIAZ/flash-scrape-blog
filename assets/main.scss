@@ -637,3 +637,4 @@ body::after { z-index: -2; background:
 .dev-card .src-chips li { margin: 0; }
 .src-chips li { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border: 1px solid $line-2; border-radius: 12px; color: $ink-2; font-size: 12px; }
 .src-chips svg { width: 12px; height: 12px; fill: currentColor; opacity: .85; }
+.toc.ft-near { opacity: 0 !important; pointer-events: none; }
