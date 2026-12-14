@@ -36,6 +36,18 @@
     if (/\(ours\)/.test(td.textContent)) td.parentNode.classList.add('ours');
   });
 
+
+  // phones and tablets: a collapsible "On this page" above the article
+  if (hs.length > 2) {
+    var d = document.createElement('details'), sm = document.createElement('summary'), ml = document.createElement('ol');
+    d.className = 'toc-m'; sm.innerHTML = 'On this page <span>' + hs.length + ' sections</span>';
+    hs.forEach(function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.id; a.textContent = h.textContent.trim(); li.appendChild(a); ml.appendChild(li);
+    });
+    ml.addEventListener('click', function (e) { if (e.target.closest('a')) d.open = false; });
+    d.appendChild(sm); d.appendChild(ml); content.parentNode.insertBefore(d, content);
+  }
   content.querySelectorAll('h2[id], h3[id]').forEach(function (h) {
     var a = document.createElement('a');
     a.className = 'h-link'; a.href = '#' + h.id; a.setAttribute('aria-label', 'Copy link to this section');

@@ -392,7 +392,7 @@ div.highlighter-rouge > div.highlight { padding-right: 84px !important; }
 .topics button .c { margin-left: 6px; color: inherit; opacity: .6; font-variant-numeric: tabular-nums; }
 [data-topic][hidden] { display: none !important; }
 .filter-empty { color: $ink-3; font-size: 15px; padding: 24px 8px; }
-@media (max-width: 900px) { .topics { top: 64px; margin: 64px 0 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .topics::-webkit-scrollbar { display: none; } .topics button { flex: 0 0 auto; } }
+@media (max-width: 900px) { .topics { top: 64px; margin: 40px 0 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .topics::-webkit-scrollbar { display: none; } .topics button { flex: 0 0 auto; } }
 // 404
 .nf h1 { font: 300 clamp(40px, 6vw, 64px)/1.05 $sans; letter-spacing: -.035em; margin: 48px 0 16px; }
 .nf > p { color: $ink-2; font-size: 18px; max-width: 40rem; margin: 0 0 40px; }
@@ -568,7 +568,7 @@ kbd { font: 500 11.5px $mono; padding: 2px 6px; border-radius: 5px; border: 1px 
 .story[data-r1] .sp-table { border-color: rgba(127, 176, 255, .45); box-shadow: 0 24px 60px -30px rgba(91, 143, 232, .7); } .story[data-r1] .sp-table .dot { background: #8db3f5; box-shadow: 0 0 10px #8db3f5; }
 .story[data-done] .st-done { opacity: 1; }
 @media (max-width: 1000px) {
-  .story { height: auto; margin-top: 64px; }
+  .story { height: auto; margin-top: 24px; }
   .story-stage { position: static; height: auto; }
   .story-grid { grid-template-columns: 1fr; }
   .story-steps { display: none; }
@@ -665,3 +665,29 @@ body::after { z-index: -2; background:
 .h-link.done { opacity: 1; color: #9fe0c8; }
 .h-link.done span { opacity: 1; }
 @media (hover: none) { .h-link { opacity: .5; } }
+
+// Mobile pass 2026-12-14
+@media (max-width: 640px) { .closing { margin-top: 56px; } }
+// footer links: at least 32px tall to tap
+.ft-cols ul { gap: 2px; }
+.ft-cols a { display: inline-block; padding: 6px 0; }
+// heading copy-link is a hover affordance; on touch screens it only wrapped onto its own line
+@media (hover: none) { .h-link { display: none; } }
+// "On this page" for phones and tablets (the side menu only fits from 1320px)
+.toc-m { display: none; }
+@media (max-width: 1319px) {
+  .toc-m { display: block; margin: 0 0 32px; border: 1px solid $line; border-radius: 12px; background: $card; }
+  .toc-m summary { list-style: none; cursor: pointer; padding: 14px 18px; font: 500 14px $sans; color: $ink-2; display: flex; justify-content: space-between; align-items: center; min-height: 48px; box-sizing: border-box; }
+  .toc-m summary::-webkit-details-marker { display: none; }
+  .toc-m summary::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid $ink-3; border-bottom: 1.5px solid $ink-3; transform: rotate(45deg) translateY(-3px); transition: transform .2s $ease; }
+  .toc-m[open] summary::after { transform: rotate(225deg) translateY(-2px); }
+  .toc-m summary span { color: $ink-3; font-weight: 400; }
+  .toc-m ol { margin: 0; padding: 4px 18px 14px 36px; color: $ink-3; }
+  .toc-m li { padding: 7px 0; line-height: 1.4; }
+  .toc-m a { color: $ink-2; text-decoration: none; }
+  .toc-m a:hover { color: $ink; }
+}
+// comparisons: show 4 on phones, then a button for the rest
+.cmp-grid.clip > li:nth-child(n+5) { display: none; }
+.cmp-all { display: block; width: 100%; margin: 16px 0 0; padding: 14px; min-height: 48px; border: 1px solid $line; border-radius: 12px; background: $card; color: $ink; font: 500 14.5px $sans; cursor: pointer; }
+.cmp-all:hover { border-color: $line-2; }

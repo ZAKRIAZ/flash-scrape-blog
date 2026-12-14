@@ -364,3 +364,16 @@
   toc.style.transition = 'opacity .25s ease';
   new IntersectionObserver(function (es) { toc.classList.toggle('ft-near', es[0].isIntersecting); }, { rootMargin: '0px 0px -' + 0 + 'px 0px', threshold: 0 }).observe(ft);
 })();
+
+// Comparisons on phones: first 4 cards, then "Show all"; any topic filter shows everything
+(function () {
+  var g = document.querySelector('.cmp-grid'); if (!g || !window.matchMedia('(max-width: 720px)').matches) return;
+  var n = g.children.length; if (n <= 5) return;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'cmp-all';
+  b.textContent = 'Show all ' + n + ' comparisons';
+  var open = function () { g.classList.remove('clip'); b.remove(); };
+  g.classList.add('clip'); g.parentNode.insertBefore(b, g.nextSibling);
+  b.addEventListener('click', open);
+  var bar = document.querySelector('.topics');
+  if (bar) bar.addEventListener('click', function (e) { if (e.target.closest('button')) open(); });
+})();
