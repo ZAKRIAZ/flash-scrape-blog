@@ -10,6 +10,27 @@
   var RAW = ['<div class="job">', '</a>', 'href="/jobs/', '<span>', 'data-id=', '<li>', '</td>', '<script>', '&nbsp;', 'class="price"', '<h2>', '</div>', '?page=2', '<meta', 'srcset='];
   var CLEAN = ['"title": "Senior Brand Manager"', '"board": "RemoteOK"', '"salary": "$14–$20/hour"', '"email_status": "deliverable"', '"followers": 13000000', '"price": "$130"', '"variants": 13', '"product_type": "Shoes"', '100 jobs', '9 boards', '5.4 s', '2,312 products', '"source": "Remotive"', '"handle": "WIRED"'];
   var SET = ' .·:-=+<>/"{}$@#';
+  var RAW_RECS = [
+    [['title', 'Customer Service Representative'], ['company', 'ShyftOff'], ['salary', '$14-$20/hour'], ['board', 'Remotive']],
+    [['handle', 'MichaelBordenaro'], ['followers', 416000], ['email_status', 'deliverable'], ['platform', 'youtube']],
+    [['title', "Women's Wool Runner Mizzles"], ['vendor', 'Allbirds'], ['price_min', 111.5], ['in_stock', true]],
+    [['title', 'Senior Brand Manager'], ['company', 'Ergomed'], ['board', 'RemoteOK']],
+    [['handle', 'realestatemindset'], ['followers', 242000], ['email_status', 'deliverable']],
+    [['title', "Men's Varsity Jersey"], ['product_type', 'Shoes'], ['price_min', 130], ['variants_count', 13]],
+    [['title', 'Content Marketer'], ['company', 'Pave Bank'], ['board', 'RemoteOK']],
+    [['handle', 'HowMoneyWorks'], ['followers', 1770000], ['lead_score', 94]],
+    [['title', 'Account Executive, Gig Economy'], ['company', 'SemiLink'], ['board', 'RemoteOK']],
+    [['title', "Women's Recycled Tee - Logo"], ['product_type', 'Apparel'], ['price_min', 25], ['variants_count', 5]]
+  ];
+  var RECS = RAW_RECS.map(function (r) {
+    var t = [['{ ', '#5d6b8a']];
+    r.forEach(function (kv, i) {
+      t.push(['"' + kv[0] + '"', '#7fb0ff'], [': ', '#5d6b8a']);
+      var v = kv[1]; t.push(typeof v === 'string' ? ['"' + v + '"', '#9fe0c8'] : [String(v), typeof v === 'boolean' ? '#c7a6ff' : '#f3e7b0']);
+      t.push([i < r.length - 1 ? ', ' : ' }   ', '#5d6b8a']);
+    });
+    return { t: t, len: t.reduce(function (n, x) { return n + x[0].length; }, 0) };
+  });
   var COLORS = ['#2f5fc4', '#4f86e6', '#7fb0ff', '#9fe0c8', '#d9ef9e', '#f3e7b0'];
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   var rawSlot = 0, cleanSlot = 0, TL = 0, TT = 0, TR = 0, TB = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0, lens = { x: -999, y: -999, a: 0, on: false, still: 0 }, ripples = [];
@@ -92,31 +113,62 @@
       ctx.fillStyle = COLORS[Math.min(COLORS.length - 1, Math.floor(b * COLORS.length * .98 + (hit > .2 ? 1 : 0)))];
       ctx.fillText(ch, cx, cy);
     }
-    // scanner lens: under the pointer, the noise resolves into the clean rows it hides
-    lens.a += ((lens.on ? 1 : 0) - lens.a) * .18;
+    // streams: raw HTML in on the left, clean values out on the right
+    ctx.textAlign = 'left'; ctx.font = '400 ' + (cell + 2) + 'px "Geist Mono", monospace';
+    streams.forEach(function (s, k) {
+      if (!reduce) s.p += s.v / 60;
+      if (s.p > 1) streams[k] = s = stream(s.raw, 0);
+      var x = s.x0 + (s.x1 - s.x0) * s.p, fade = Math.sin(Math.PI * Math.min(1, Math.max(0, s.p)));
+      ctx.globalAlpha = fade * (s.raw ? .32 : .55) * (s.y > TT && s.y < TB && x > TL - 200 && x < TR ? .18 : 1) * (lens.a > .02 && Math.abs(s.y - lens.y) < 190 && x > lens.x - 420 && x < lens.x + 200 ? 1 - lens.a : 1);
+      ctx.fillStyle = s.raw ? '#7a8296' : '#bfe8d4';
+      ctx.save(); ctx.beginPath(); ctx.rect(s.raw ? 0 : box.x, 0, s.raw ? box.x + box.w * .35 : s.x1 - box.x, H); ctx.clip();
+      ctx.fillText(s.text, s.raw ? x - ctx.measureText(s.text).width : x, s.y); ctx.restore();
+    });
+    // scanner lens: a glass over the noise that reads it as clean records, syntax-coloured, scrolling
+    lens.a += ((lens.on ? 1 : 0) - lens.a) * .16;
     if (lens.a > .02) {
-      var R = Math.min(170, W * .16), lx = lens.x, ly = lens.y;
-      var dark = ctx.createRadialGradient(lx, ly, 0, lx, ly, R);
-      dark.addColorStop(0, 'rgba(4,8,20,' + (.92 * lens.a) + ')'); dark.addColorStop(.8, 'rgba(4,8,20,' + (.85 * lens.a) + ')'); dark.addColorStop(1, 'rgba(4,8,20,0)');
-      ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(lx, ly, R, 0, 6.2832); ctx.fill();
-      ctx.font = '500 ' + (cell + 1) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center';
-      var x0 = Math.max(0, ((lx - R) / cell) | 0), x1 = Math.min(cols, ((lx + R) / cell) | 0), y0 = Math.max(0, ((ly - R) / cell) | 0), y1 = Math.min(rows, ((ly + R) / cell) | 0);
-      for (var yy = y0; yy <= y1; yy++) {
-        var line = CLEAN[(yy * 7) % CLEAN.length] + '  ', off = (yy * 13 + ((t * 3) | 0) * (yy % 2 ? 1 : -1)) % line.length;
-        for (var xx = x0; xx <= x1; xx++) {
-          var ccx = xx * cell + cell / 2, ccy = yy * cell + cell / 2, dd = Math.hypot(ccx - lx, ccy - ly); if (dd > R) continue;
-          var ch2 = line[(xx + off + line.length * 4) % line.length]; if (ch2 === ' ') continue;
-          var k = 1 - dd / R, edge = dd > R * .82 ? 1 : 0;
-          ctx.globalAlpha = lens.a * (edge ? .5 * k * 6 : .35 + .65 * Math.min(1, k * 1.6));
-          ctx.fillStyle = edge ? '#7fb0ff' : (mask[yy * cols + xx] > .1 ? '#d9ef9e' : '#9fe0c8');
-          ctx.fillText(ch2, ccx, ccy);
+      var R = Math.min(180, Math.max(120, W * .13)), lx = lens.x, ly = lens.y, A = lens.a;
+      ctx.save(); ctx.beginPath(); ctx.arc(lx, ly, R, 0, 6.2832); ctx.clip();
+      var gl = ctx.createRadialGradient(lx - R * .3, ly - R * .4, R * .1, lx, ly, R);
+      gl.addColorStop(0, 'rgba(14,26,58,' + .96 * A + ')'); gl.addColorStop(1, 'rgba(4,7,18,' + .97 * A + ')');
+      ctx.globalAlpha = 1; ctx.fillStyle = gl; ctx.fillRect(lx - R, ly - R, R * 2, R * 2);
+      ctx.font = '500 12px "Geist Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      var LH = 17, cw = ctx.measureText('0').width, first = Math.floor((ly - R) / LH), last2 = Math.ceil((ly + R) / LH);
+      for (var li = first; li <= last2; li++) {
+        var rec = RECS[((li % RECS.length) + RECS.length) % RECS.length], toks = rec.t, len = rec.len;
+        var dir = li % 2 ? -1 : 1, sp = 14 + (li * 7 % 5) * 5, shift = ((t * sp * dir) % (len * cw) + len * cw) % (len * cw);
+        var yy = li * LH + LH / 2, dy = Math.abs(yy - ly) / R; if (dy > 1) continue;
+        ctx.globalAlpha = A * (1 - dy * dy * .55);
+        for (var rep = -1; rep < 3; rep++) {
+          var xx = lx - R - shift + rep * len * cw;
+          if (xx > lx + R || xx + len * cw < lx - R) continue;
+          for (var k = 0; k < toks.length; k++) { var tk = toks[k]; ctx.fillStyle = tk[1]; ctx.fillText(tk[0], xx, yy); xx += tk[0].length * cw; }
         }
       }
-      ctx.globalAlpha = lens.a * .7; ctx.strokeStyle = '#7fb0ff'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(lx, ly, R, 0, 6.2832); ctx.stroke();
-      ctx.globalAlpha = lens.a * .45; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.arc(lx, ly, R + 9, t * .8, t * .8 + 4.2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.globalAlpha = lens.a * .9; ctx.fillStyle = '#9fe0c8'; ctx.textAlign = 'left'; ctx.font = '500 11px "Geist Mono", monospace';
-      ctx.fillText('scan ' + String(Math.round(lx)).padStart(4, '0') + ',' + String(Math.round(ly)).padStart(4, '0') + '  →  rows', lx + R * .72, ly - R * .78);
+      // scanline sweeping down inside the glass
+      var sy = ly - R + ((t * .55) % 1) * R * 2, sg = ctx.createLinearGradient(0, sy - 24, 0, sy + 2);
+      sg.addColorStop(0, 'rgba(127,176,255,0)'); sg.addColorStop(1, 'rgba(127,176,255,' + .22 * A + ')');
+      ctx.globalAlpha = 1; ctx.fillStyle = sg; ctx.fillRect(lx - R, sy - 24, R * 2, 26);
+      // inner vignette = curved glass
+      var vg = ctx.createRadialGradient(lx, ly, R * .55, lx, ly, R);
+      vg.addColorStop(0, 'rgba(4,7,18,0)'); vg.addColorStop(1, 'rgba(4,7,18,' + .85 * A + ')');
+      ctx.fillStyle = vg; ctx.fillRect(lx - R, ly - R, R * 2, R * 2);
+      ctx.restore();
+      // rim, highlight, ticks
+      ctx.globalAlpha = A; ctx.lineWidth = 1.2;
+      var rim = ctx.createLinearGradient(lx - R, ly - R, lx + R, ly + R);
+      rim.addColorStop(0, 'rgba(190,215,255,.9)'); rim.addColorStop(.5, 'rgba(127,176,255,.35)'); rim.addColorStop(1, 'rgba(159,224,200,.8)');
+      ctx.strokeStyle = rim; ctx.beginPath(); ctx.arc(lx, ly, R, 0, 6.2832); ctx.stroke();
+      ctx.globalAlpha = A * .5; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(lx, ly, R - 5, 3.6, 4.5); ctx.stroke();
+      ctx.lineWidth = 1; ctx.strokeStyle = '#7fb0ff';
+      for (var tq = 0; tq < 4; tq++) { var an = tq * 1.5708 + t * .25; ctx.globalAlpha = A * .8; ctx.beginPath(); ctx.moveTo(lx + Math.cos(an) * (R + 6), ly + Math.sin(an) * (R + 6)); ctx.lineTo(lx + Math.cos(an) * (R + 16), ly + Math.sin(an) * (R + 16)); ctx.stroke(); }
+      ctx.globalAlpha = A * .35; ctx.setLineDash([2, 6]); ctx.beginPath(); ctx.arc(lx, ly, R + 11, -t * .6, -t * .6 + 4.4); ctx.stroke(); ctx.setLineDash([]);
+      // readout chip
+      var rows2 = (2 * R / LH) | 0, label = 'reading ' + rows2 + ' rows';
+      ctx.font = '500 11px "Geist Mono", monospace'; var lw = ctx.measureText(label).width + 18, chx = Math.min(W - lw - 8, lx + R * .62), chy = ly - R * .86;
+      ctx.globalAlpha = A * .92; ctx.fillStyle = 'rgba(8,14,30,.9)'; ctx.strokeStyle = 'rgba(127,176,255,.45)';
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(chx, chy - 11, lw, 22, 11) : ctx.rect(chx, chy - 11, lw, 22); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#9fe0c8'; ctx.textAlign = 'left'; ctx.fillText(label, chx + 9, chy + .5);
     }
     // click ripples: a shock wave that turns every glyph it passes into a clean digit
     for (var q = ripples.length - 1; q >= 0; q--) {
@@ -130,17 +182,6 @@
         ctx.fillText(String.fromCharCode(48 + ((xx2 * 3 + yy2 * 5) % 10)), px2, py2);
       }
     }
-    // streams: raw HTML in on the left, clean values out on the right
-    ctx.textAlign = 'left'; ctx.font = '400 ' + (cell + 2) + 'px "Geist Mono", monospace';
-    streams.forEach(function (s, k) {
-      if (!reduce) s.p += s.v / 60;
-      if (s.p > 1) streams[k] = s = stream(s.raw, 0);
-      var x = s.x0 + (s.x1 - s.x0) * s.p, fade = Math.sin(Math.PI * Math.min(1, Math.max(0, s.p)));
-      ctx.globalAlpha = fade * (s.raw ? .32 : .55) * (s.y > TT && s.y < TB && x > TL - 200 && x < TR ? .18 : 1);
-      ctx.fillStyle = s.raw ? '#7a8296' : '#bfe8d4';
-      ctx.save(); ctx.beginPath(); ctx.rect(s.raw ? 0 : box.x, 0, s.raw ? box.x + box.w * .35 : s.x1 - box.x, H); ctx.clip();
-      ctx.fillText(s.text, s.raw ? x - ctx.measureText(s.text).width : x, s.y); ctx.restore();
-    });
     ctx.globalAlpha = 1;
     ctx.fillStyle = ctx.createPattern(grain, 'repeat'); ctx.fillRect(0, 0, W, H);
   }

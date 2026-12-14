@@ -326,3 +326,26 @@
     b.addEventListener('pointerleave', function () { b.style.transform = ''; });
   });
 })();
+
+// Ambient background drift + footer wordmark spotlight
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root = document.documentElement, tick = false;
+  addEventListener('scroll', function () {
+    if (tick) return; tick = true;
+    requestAnimationFrame(function () { tick = false; var y = scrollY, k = y / Math.max(1, document.body.scrollHeight - innerHeight);
+      root.style.setProperty('--sy', y.toFixed(0)); root.style.setProperty('--ax', (Math.sin(k * 6.28) * 12).toFixed(2)); root.style.setProperty('--ay', (k * 30).toFixed(2)); });
+  }, { passive: true });
+  var mk = document.querySelector('.ft-mark span');
+  if (mk && matchMedia('(hover: hover)').matches) {
+    var ft = document.querySelector('.site-footer');
+    ft.addEventListener('pointermove', function (e) { var r = mk.getBoundingClientRect(); mk.style.setProperty('--fx', (e.clientX - r.left) + 'px'); mk.style.setProperty('--fy', (e.clientY - r.top) + 'px'); });
+  }
+})();
+
+// Fit the footer wordmark exactly to the column width
+(function () {
+  var m = document.querySelector('.ft-mark'), sp = m && m.querySelector('span'); if (!sp) return;
+  var fit = function () { sp.style.setProperty('--fs', '100px'); var w = sp.scrollWidth; if (w) sp.style.setProperty('--fs', Math.floor(100 * m.clientWidth / w * .995) + 'px'); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); addEventListener('resize', fit);
+})();

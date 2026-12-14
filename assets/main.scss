@@ -583,3 +583,37 @@ kbd { font: 500 11.5px $mono; padding: 2px 6px; border-radius: 5px; border: 1px 
 .btn-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
 .btn-primary:hover::after { transform: translateX(120%); transition: transform .75s $ease; }
 .mag { transition: transform .25s $ease; will-change: transform; }
+
+// Ambient page background: faint data grid + slow aurora that drifts with scroll
+body { position: relative; }
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before { background-image: linear-gradient(rgba(238, 240, 245, .028) 1px, transparent 1px), linear-gradient(90deg, rgba(238, 240, 245, .028) 1px, transparent 1px); background-size: 56px 56px; background-position: 0 calc(var(--sy, 0) * -0.15px);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%); }
+body::after { z-index: -2; background:
+  radial-gradient(40vw 32vw at calc(18% + var(--ax, 0) * 1%) calc(30% + var(--ay, 0) * 1%), rgba(47, 95, 196, .13), transparent 70%),
+  radial-gradient(36vw 30vw at calc(85% - var(--ax, 0) * 1%) calc(75% - var(--ay, 0) * 1%), rgba(110, 200, 170, .07), transparent 70%), $bg; }
+.page-content, .site-footer { background: transparent; }
+// Footer
+.site-footer { position: relative; overflow: hidden; border-top: 1px solid $line; padding: 72px 0 28px; background: linear-gradient(180deg, transparent, rgba(4, 6, 12, .85) 40%); }
+.site-footer::before { content: ""; position: absolute; left: 50%; top: 0; width: 60%; height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(141, 179, 245, .7), transparent); }
+.ft-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding-bottom: 48px; border-bottom: 1px solid $line; }
+.ft-say { margin: 0; max-width: 40rem; font: 300 clamp(30px, 3.6vw, 46px)/1.1 $sans; letter-spacing: -.03em; color: $ink; }
+.ft-say span { display: block; margin-top: 14px; font: 400 16px/1.6 $sans; letter-spacing: 0; color: $ink-3; }
+.ft-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.ft-cta kbd { margin-left: 6px; }
+.ft-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 44px 0 8px; }
+.ft-h { margin: 0 0 14px; font: 500 13px $sans; color: $ink-3; }
+.ft-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ft-cols a { color: $ink-2; font-size: 14.5px; transition: color .15s $ease, padding .2s $ease; }
+.ft-cols a:hover { color: $ink; padding-left: 4px; }
+.ft-mark { position: relative; margin: 28px 0 6px; user-select: none; overflow: hidden; }
+.ft-mark span { display: inline-block; font: 600 var(--fs, clamp(48px, 12.6vw, 186px))/1.02 $sans; padding-bottom: .06em; letter-spacing: -.06em; white-space: nowrap; color: transparent;
+  -webkit-text-stroke: 1px rgba(238, 240, 245, .07);
+  background: radial-gradient(260px circle at var(--fx, 50%) var(--fy, 50%), rgba(141, 179, 245, .55), rgba(159, 224, 200, .25) 40%, transparent 70%), linear-gradient(180deg, rgba(238, 240, 245, .07), rgba(238, 240, 245, 0) 85%);
+  -webkit-background-clip: text; background-clip: text; }
+.ft-bottom { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid $line; color: $ink-3; font-size: 13px; }
+.ft-bottom .footer-brand { gap: 10px; color: $ink-2; } .ft-bottom .footer-brand img { height: 18px; width: auto; }
+.ft-up { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: $ink-2; }
+.ft-up svg { transition: transform .2s $ease; } .ft-up:hover svg { transform: translateY(-3px); }
+@media (max-width: 900px) { .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ft-up { margin-left: 0; } .site-footer { padding-top: 56px; } }

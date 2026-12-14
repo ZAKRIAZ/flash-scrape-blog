@@ -5,7 +5,7 @@
 {%- endcomment -%}
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
   {%- include head.html -%}
-  <body>
+  <body id="top">
     <a class="skip" href="#main">Skip to content</a>
     {%- if page.url == "/" %}{% assign here = "home" %}{% elsif page.url contains "/about" %}{% assign here = "about" %}{% elsif page.slug contains "apify-2026" %}{% assign here = "comparisons" %}{% elsif page.layout == "post" %}{% assign here = "guides" %}{% endif %}
     <header class="nav{% if page.url == "/" %} nav-over{% endif %}">
@@ -52,20 +52,41 @@
     </main>
 
     <footer class="site-footer">
-      <div class="wrapper footer-inner">
-        <div class="footer-brand">
-          <img src="{{ "/assets/brand/logo_mark.png" | relative_url }}" alt="" width="34" height="24">
-          <div>
-            <p class="footer-title">Flash Scrape</p>
-            <p class="footer-sub">Actors on the Apify Store for jobs, leads, creator emails and Shopify</p>
+      <div class="wrapper">
+        <div class="ft-top">
+          <p class="ft-say">Clean rows from the open web.<span> Jobs, leads, creator emails and Shopify catalogs, as tables you can export or call.</span></p>
+          <div class="ft-cta">
+            <a class="btn btn-primary" href="https://apify.com/flash_scraper" rel="noopener">Open the Apify Store</a>
+            <button type="button" class="btn sheet-search">Search <kbd>⌘K</kbd></button>
           </div>
         </div>
-        <ul class="footer-links">
-          <li><a href="https://apify.com/flash_scraper" rel="noopener">All actors</a></li>
-          <li><a href="{{ "/about/" | relative_url }}">How we write</a></li>
-          <li><a href="{{ "/feed.xml" | relative_url }}">RSS</a></li>
-          <li><a href="https://github.com/ZAKRIAZ" rel="noopener">GitHub</a></li>
-        </ul>
+        <nav class="ft-cols" aria-label="Footer">
+          <div><p class="ft-h">Actors</p><ul>
+            {%- for a in site.data.agent_actors %}<li><a href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener">{{ a.name }}</a></li>{% endfor %}
+          </ul></div>
+          <div><p class="ft-h">Read</p><ul>
+            <li><a href="{{ "/" | relative_url }}#guides">Guides</a></li>
+            <li><a href="{{ "/" | relative_url }}#comparisons">Comparisons</a></li>
+            <li><a href="{{ "/about/" | relative_url }}">How we write</a></li>
+            <li><a href="{{ "/feed.xml" | relative_url }}">RSS feed</a></li>
+          </ul></div>
+          <div><p class="ft-h">Developers</p><ul>
+            <li><a href="{{ "/agents/" | relative_url }}">For agents</a></li>
+            <li><a href="{{ "/mcp/" | relative_url }}">MCP setup</a></li>
+            <li><a href="{{ "/api/" | relative_url }}">API examples</a></li>
+            <li><a href="{{ "/llms.txt" | relative_url }}">llms.txt</a></li>
+          </ul></div>
+          <div><p class="ft-h">Elsewhere</p><ul>
+            <li><a href="https://apify.com/flash_scraper" rel="noopener">Apify Store</a></li>
+            <li><a href="https://github.com/ZAKRIAZ" rel="noopener">GitHub</a></li>
+          </ul></div>
+        </nav>
+        <div class="ft-mark" aria-hidden="true"><span>Flash Scrape</span></div>
+        <div class="ft-bottom">
+          <span class="footer-brand"><img src="{{ "/assets/brand/logo_mark.png" | relative_url }}" alt="" width="34" height="24"> © {{ site.time | date: "%Y" }} Flash Scrape</span>
+          <span>Updated {{ site.time | date: "%b %-d, %Y" }}</span>
+          <a class="ft-up" href="#top">Back to top <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
       </div>
     </footer>
 
