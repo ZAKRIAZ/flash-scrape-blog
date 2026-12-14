@@ -32,10 +32,20 @@
     return { t: t, len: t.reduce(function (n, x) { return n + x[0].length; }, 0) };
   });
   var COLORS = ['#2f5fc4', '#4f86e6', '#7fb0ff', '#9fe0c8', '#d9ef9e', '#f3e7b0'];
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
   var rawSlot = 0, cleanSlot = 0, TL = 0, TT = 0, TR = 0, TB = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0, lens = { x: -999, y: -999, a: 0, on: false }, ripples = [], trail = [], sparks = [], sm = { x: -999, y: -999, v: 0 }, idle = 0, cap = null, capCool = 0, bursts = [];
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
+  // sprite cache: each (char, colour, size) is rasterised once, then stamped with drawImage
+  var SPR = {}, SPW = 0;
+  function spr(ch, col, sz, wt) {
+    var k = ch + col + sz + wt, c = SPR[k]; if (c) return c;
+    var px = Math.ceil(sz * 1.25 * dpr); c = document.createElement('canvas'); c.width = c.height = px;
+    var g = c.getContext('2d'); g.scale(dpr, dpr); g.font = wt + ' ' + sz + 'px "Geist Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col;
+    g.fillText(ch, px / dpr / 2, px / dpr / 2); SPR[k] = c; return c;
+  }
+  function stamp(ch, col, x, y, sz, wt) { var c = spr(ch, col, sz, wt || 500), w = c.width / dpr; ctx.drawImage(c, x - w / 2, y - w / 2, w, w); }
+  var act = null;
 
   function layout() {
     W = scene.clientWidth; H = scene.clientHeight;
@@ -64,6 +74,7 @@
       if (mask[i] < .05 && Math.random() < .012) mask[i] = rnd(.04, .14); // dust
       chars[i] = 1 + Math.floor(Math.random() * (SET.length - 1));
     }
+    var tmp = []; for (var ai = 0; ai < cols * rows; ai++) if (mask[ai] >= .04) tmp.push(ai); act = Int32Array.from(tmp); SPR = {};
     // soft glow behind the mark, like out-of-focus light
     glow = document.createElement('canvas'); glow.width = W; glow.height = H;
     var g = glow.getContext('2d');
@@ -74,7 +85,7 @@
     grd.addColorStop(0, 'rgba(60,110,220,.9)'); grd.addColorStop(.55, 'rgba(150,215,190,.75)'); grd.addColorStop(1, 'rgba(240,225,160,.6)');
     g.fillStyle = grd; g.fillRect(0, 0, W, H);
     // film grain, made once
-    grain = document.createElement('canvas'); grain.width = 160; grain.height = 160;
+    grain = document.createElement('canvas'); grain.width = 160; grain.height = 160; frame.gp = null; frame.bg = null;
     var gr = grain.getContext('2d'), id = gr.createImageData(160, 160);
     for (var k = 0; k < id.data.length; k += 4) { var v = Math.random() * 255; id.data[k] = id.data[k + 1] = id.data[k + 2] = v; id.data[k + 3] = 14; }
     gr.putImageData(id, 0, 0);
@@ -93,34 +104,34 @@
   function frame(now) {
     var t = (now - t0) / 1000;
     ctx.globalAlpha = 1; ctx.fillStyle = '#060a18'; ctx.fillRect(0, 0, W, H);
-    var bg = ctx.createRadialGradient(box.x + box.w * .5, box.y + box.h * .5, 0, box.x + box.w * .5, box.y + box.h * .5, Math.max(W, H) * .7);
-    bg.addColorStop(0, '#13285a'); bg.addColorStop(.5, '#0a1636'); bg.addColorStop(1, '#060a18');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    if (!frame.bg || frame.bgW !== W) { frame.bg = ctx.createRadialGradient(box.x + box.w * .5, box.y + box.h * .5, 0, box.x + box.w * .5, box.y + box.h * .5, Math.max(W, H) * .7);
+      frame.bg.addColorStop(0, '#13285a'); frame.bg.addColorStop(.5, '#0a1636'); frame.bg.addColorStop(1, '#060a18'); frame.bgW = W; }
+    ctx.fillStyle = frame.bg; ctx.fillRect(0, 0, W, H);
     ctx.globalAlpha = .55 + .08 * Math.sin(t * .6); ctx.drawImage(glow, 0, 0, W, H); ctx.globalAlpha = 1;
 
     // smoothed pointer and speed (drives repel, light and trail width)
     lens.a += ((lens.on ? 1 : 0) - lens.a) * .12;
     if (sm.x < -900) { sm.x = lens.x; sm.y = lens.y; }
-    var ox = sm.x, oy = sm.y; sm.x += (lens.x - sm.x) * .22; sm.y += (lens.y - sm.y) * .22;
+    var ox = sm.x, oy = sm.y; sm.x += (lens.x - sm.x) * .6; sm.y += (lens.y - sm.y) * .6;
     sm.v += (Math.min(1, Math.hypot(sm.x - ox, sm.y - oy) / 28) - sm.v) * .15;
     var REP = cell * 11, repOn = lens.a > .02;
     // glyph mark with scan beam
     var period = 5.5, beam = box.x - box.w * .2 + ((t % period) / period) * box.w * 1.4, bw = box.w * .12;
     ctx.font = '500 ' + (cell + 1) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (!reduce) for (var r = 0; r < 18; r++) chars[(Math.random() * chars.length) | 0] = 1 + ((Math.random() * (SET.length - 1)) | 0);
-    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
-      var i = y * cols + x, m = mask[i]; if (m < .04) continue;
+    var GS = cell + 1, hasB = bursts.length > 0, REP2 = REP * REP;
+    for (var ai2 = 0; ai2 < act.length; ai2++) {
+      var i = act[ai2], m = mask[i], y = (i / cols) | 0, x = i - y * cols;
       var cx = x * cell + cell / 2, cy = y * cell + cell / 2;
-      if (repOn) { var rdx = cx - sm.x, rdy = cy - sm.y, rd = Math.hypot(rdx, rdy); if (rd < REP && rd > .1) { var rf = (1 - rd / REP); rf = rf * rf * lens.a * (16 + sm.v * 22); cx += rdx / rd * rf; cy += rdy / rd * rf; } }
-      for (var bi = 0; bi < bursts.length; bi++) { var bu = bursts[bi], tau = (now - bu.t) / 1000, bdx = cx - bu.x, bdy = cy - bu.y, bd = Math.hypot(bdx, bdy) + .1, reach = Math.max(0, 1 - bd / (W * .55));
+      if (repOn) { var rdx = cx - sm.x, rdy = cy - sm.y, rq = rdx * rdx + rdy * rdy; if (rq < REP2 && rq > .01) { var rd = Math.sqrt(rq); var rf = (1 - rd / REP); rf = rf * rf * lens.a * (16 + sm.v * 22); cx += rdx / rd * rf; cy += rdy / rd * rf; } }
+      if (hasB) for (var bi = 0; bi < bursts.length; bi++) { var bu = bursts[bi], tau = (now - bu.t) / 1000, bdx = cx - bu.x, bdy = cy - bu.y, bd = Math.hypot(bdx, bdy) + .1, reach = Math.max(0, 1 - bd / (W * .55));
         if (reach > 0) { var amp = 120 * reach * reach * Math.exp(-3.2 * tau) * Math.cos(9 * tau); cx += bdx / bd * amp; cy += bdy / bd * amp; } }
       var d = Math.abs(cx - beam), hit = d < bw ? 1 - d / bw : 0;
       var wave = .86 + .14 * Math.sin(t * 1.3 + x * .11 + y * .07);
       var b = Math.min(1, m * wave + hit * .55 * (m > .1 ? 1 : .3));
       var ch = hit > .35 && m > .1 ? String.fromCharCode(48 + ((x * 7 + y * 3 + ((t * 6) | 0)) % 10)) : SET[Math.min(SET.length - 1, Math.max(1, Math.round(b * (SET.length - 1) * .9 + (chars[i] % 3) - 1)))];
       ctx.globalAlpha = (.18 + b * .82) * (cx > TL && cx < TR && cy > TT && cy < TB ? .3 : 1);
-      ctx.fillStyle = COLORS[Math.min(COLORS.length - 1, Math.floor(b * COLORS.length * .98 + (hit > .2 ? 1 : 0)))];
-      ctx.fillText(ch, cx, cy);
+      stamp(ch, COLORS[Math.min(COLORS.length - 1, Math.floor(b * COLORS.length * .98 + (hit > .2 ? 1 : 0)))], cx, cy, GS);
     }
     // streams: raw HTML in on the left, clean values out on the right
     ctx.textAlign = 'left'; ctx.font = '400 ' + (cell + 2) + 'px "Geist Mono", monospace';
@@ -134,7 +145,7 @@
       ctx.fillText(s.text, s.raw ? x - ctx.measureText(s.text).width : x, s.y); ctx.restore();
     });
     // pointer trail: soft light, a continuous glyph ribbon that widens with speed, and drifting sparks
-    var nowS = now / 1000;
+    var nowS = now / 1000, hotDt = Math.min(2, ((now - (frame.pt || now)) || 33) / 33.3); frame.pt = now;
     if (lens.a > .02) {
       ctx.globalCompositeOperation = 'lighter';
       var lr = 90 + sm.v * 90, lg = ctx.createRadialGradient(sm.x, sm.y, 0, sm.x, sm.y, lr);
@@ -157,8 +168,7 @@
           var rnd3 = (gx * 73 + gy * 151 + ((t * 14) | 0) * 7) % 97;
           if (rnd3 > 62 + k3 * 35) continue;
           ctx.globalAlpha = Math.min(1, .2 + k3 * 1.15);
-          ctx.fillStyle = k3 > .72 ? '#fff6cf' : k3 > .5 ? '#f3e7b0' : k3 > .3 ? '#9fe0c8' : '#7fb0ff';
-          ctx.fillText(k3 > .4 ? String.fromCharCode(48 + rnd3 % 10) : SET[1 + rnd3 % (SET.length - 1)], px3, py3);
+          stamp(k3 > .4 ? String.fromCharCode(48 + rnd3 % 10) : SET[1 + rnd3 % (SET.length - 1)], k3 > .72 ? '#fff6cf' : k3 > .5 ? '#f3e7b0' : k3 > .3 ? '#9fe0c8' : '#7fb0ff', px3, py3, cell + 1, 600);
         }
       }
     }
@@ -166,7 +176,7 @@
       ctx.globalCompositeOperation = 'lighter'; ctx.font = '500 ' + (cell + 2) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center';
       for (var si = sparks.length - 1; si >= 0; si--) {
         var sk = sparks[si], age2 = nowS - sk.t; if (age2 > sk.l) { sparks.splice(si, 1); continue; }
-        var f2 = 1 - age2 / sk.l; sk.x += sk.vx; sk.y += sk.vy; sk.vx *= .96; sk.vy = sk.vy * .96 - .03;
+        var f2 = 1 - age2 / sk.l, dtk = hotDt; sk.x += sk.vx * dtk; sk.y += sk.vy * dtk; sk.vx *= Math.pow(.96, dtk); sk.vy = sk.vy * Math.pow(.96, dtk) - .03 * dtk;
         ctx.globalAlpha = f2 * f2 * .95; ctx.fillStyle = f2 > .6 ? '#f3e7b0' : '#9fe0c8';
         ctx.fillText(sk.c, sk.x, sk.y);
       }
@@ -174,7 +184,7 @@
     }
     // capture: when the pointer rests, it pulls glyphs in, decodes one clean value, then ships it right
     for (var bq = bursts.length - 1; bq >= 0; bq--) if ((now - bursts[bq].t) / 1000 > 1.8) bursts.splice(bq, 1);
-    if (lens.on && sm.v < .04) idle += 1 / 30; else idle = 0;
+    if (lens.on && sm.v < .04) idle += (now - (frame.lt || now)) / 1000; else idle = 0; frame.lt = now;
     if (!cap && idle > .35 && nowS > capCool) {
       var txt = CLEAN[(Math.random() * CLEAN.length) | 0];
       cap = { x: sm.x, y: sm.y, t: nowS, s: txt, parts: [] };
@@ -217,17 +227,18 @@
       var ry0 = Math.max(0, ((rp.y - rad - band) / cell) | 0), ry1 = Math.min(rows, ((rp.y + rad + band) / cell) | 0);
       for (var yy2 = ry0; yy2 <= ry1; yy2++) for (var xx2 = 0; xx2 < cols; xx2++) {
         var px2 = xx2 * cell + cell / 2, py2 = yy2 * cell + cell / 2, dr = Math.abs(Math.hypot(px2 - rp.x, py2 - rp.y) - rad); if (dr > band) continue;
-        ctx.globalAlpha = fadeR * (1 - dr / band) * .9; ctx.fillStyle = dr < band * .35 ? '#f3e7b0' : '#9fe0c8';
-        ctx.fillText(String.fromCharCode(48 + ((xx2 * 3 + yy2 * 5) % 10)), px2, py2);
+        ctx.globalAlpha = fadeR * (1 - dr / band) * .9;
+        stamp(String.fromCharCode(48 + ((xx2 * 3 + yy2 * 5) % 10)), dr < band * .35 ? '#f3e7b0' : '#9fe0c8', px2, py2, cell + 1, 600);
       }
     }
     ctx.globalAlpha = 1;
-    ctx.fillStyle = ctx.createPattern(grain, 'repeat'); ctx.fillRect(0, 0, W, H);
+    if (!frame.gp) frame.gp = ctx.createPattern(grain, 'repeat'); ctx.fillStyle = frame.gp; ctx.fillRect(0, 0, W, H);
   }
 
   function loop(now) {
     if (!running) return;
-    if (now - last > 1000 / 30) { last = now; frame(now); }
+    var hot = lens.on || ripples.length || bursts.length || sparks.length || cap;
+    if (now - last > (hot ? 1000 / 62 : 1000 / 30)) { last = now; frame(now); }
     requestAnimationFrame(loop);
   }
 
@@ -240,7 +251,7 @@
       scene.addEventListener('pointermove', function (e) { if (!fine && e.pointerType !== 'mouse') return; var r = scene.getBoundingClientRect(); var nx = e.clientX - r.left, ny = e.clientY - r.top, tn = performance.now() / 1000, lp = trail[trail.length - 1];
         var dist = lp ? Math.hypot(nx - lp.x, ny - lp.y) : 0, w = Math.min(1, dist / 40), steps = lp && nowLive(lp, tn) ? Math.min(12, Math.floor(dist / 9)) : 0;
         for (var si = 1; si <= steps; si++) trail.push({ x: lp.x + (nx - lp.x) * si / (steps + 1), y: lp.y + (ny - lp.y) * si / (steps + 1), t: tn, w: w });
-        trail.push({ x: nx, y: ny, t: tn, w: w }); while (trail.length > 140) trail.shift();
+        trail.push({ x: nx, y: ny, t: tn, w: w }); while (trail.length > 70) trail.shift();
         lens.x = nx; lens.y = ny; lens.on = true;
         var ns = Math.random() < .35 + w * .6 ? (w > .5 ? 2 : 1) : 0;
         for (var q2 = 0; q2 < ns; q2++) { var an2 = Math.random() * 6.28, spd = .6 + Math.random() * 1.6 + w * 2; sparks.push({ x: nx, y: ny, vx: Math.cos(an2) * spd, vy: Math.sin(an2) * spd - .4, t: tn, l: .6 + Math.random() * .7, c: String.fromCharCode(48 + ((Math.random() * 10) | 0)) }); }
@@ -252,6 +263,7 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
         var on = es[0].isIntersecting; if (on && !running) { running = true; requestAnimationFrame(loop); } running = on;
       }).observe(scene);
+      document.addEventListener('visibilitychange', function () { var on = !document.hidden; if (on && !running) { running = true; requestAnimationFrame(loop); } running = on; });
       var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { layout(); frame(performance.now()); }, 150); });
     });
   };

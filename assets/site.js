@@ -259,15 +259,17 @@
   var st = document.querySelector('.story'); if (!st) return;
   var steps = [].slice.call(st.querySelectorAll('.story-steps span')), html = st.querySelector('.sp-html'), beam = st.querySelector('.sp-beam');
   var keys = ['f1', 'f2', 'f3', 'f4', 'noise', 'j1', 'j2', 'j3', 'j4', 'r1', 'r2', 'r3', 'r4', 'done'];
-  var apply = function (p) {
+  var lastN = -1, apply = function (p) {
     var n = Math.floor(p * (keys.length + 1));
+    if (beam && html) beam.style.transform = 'translateY(' + (Math.min(1, p / .32) * (html.clientHeight - 46)).toFixed(0) + 'px)';
+    if (n === lastN) return; lastN = n;
     keys.forEach(function (k, i) { if (i < n) st.setAttribute('data-' + k, ''); else st.removeAttribute('data-' + k); });
     if (n > 0) st.setAttribute('data-step', n); else st.removeAttribute('data-step');
-    if (beam && html) beam.style.setProperty('--beam', Math.min(1, p / .32) * (html.clientHeight - 46));
     var b = [0, 4, 5, 9, 14];
     steps.forEach(function (sp, i) { var f = Math.max(0, Math.min(1, (n - b[i]) / (b[i + 1] - b[i]))); sp.style.setProperty('--f', f); sp.classList.toggle('on', f > 0); });
   };
-  var sticky = function () { return getComputedStyle(st.querySelector('.story-stage')).position === 'sticky'; };
+  var stk = null, sticky = function () { if (stk === null) stk = getComputedStyle(st.querySelector('.story-stage')).position === 'sticky'; return stk; };
+  addEventListener('resize', function () { stk = null; });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(1); return; }
   var ticking = false;
   var onScroll = function () {
@@ -330,12 +332,6 @@
 // Ambient background drift + footer wordmark spotlight
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var root = document.documentElement, tick = false;
-  addEventListener('scroll', function () {
-    if (tick) return; tick = true;
-    requestAnimationFrame(function () { tick = false; var y = scrollY, k = y / Math.max(1, document.body.scrollHeight - innerHeight);
-      root.style.setProperty('--sy', y.toFixed(0)); root.style.setProperty('--ax', (Math.sin(k * 6.28) * 12).toFixed(2)); root.style.setProperty('--ay', (k * 30).toFixed(2)); });
-  }, { passive: true });
   var mk = document.querySelector('.ft-mark span');
   if (mk && matchMedia('(hover: hover)').matches) {
     var ft = document.querySelector('.site-footer');
