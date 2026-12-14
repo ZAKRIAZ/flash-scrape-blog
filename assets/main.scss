@@ -522,3 +522,49 @@ kbd { font: 500 11.5px $mono; padding: 2px 6px; border-radius: 5px; border: 1px 
 .cmp-go svg { transition: transform .2s $ease; } .cmp:hover .cmp-go svg { transform: translate(2px, -2px); }
 @media (max-width: 1100px) { .cmp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .cmp-grid { grid-template-columns: 1fr; gap: 14px; } .cmp { padding: 18px; } .cmp-title { font-size: 19px; } }
+
+// Scroll story: page -> record -> row
+.story { position: relative; height: 320vh; margin: 40px 0 0; }
+.story-stage { position: sticky; top: 64px; height: calc(100vh - 64px); display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.story-head h2 { margin: 0 0 8px; font: 300 clamp(32px, 4vw, 52px)/1.05 $sans; letter-spacing: -.03em; }
+.story-head p { margin: 0; color: $ink-3; font-size: 15px; max-width: 46rem; }
+.story-grid { display: grid; grid-template-columns: 1.15fr .95fr 1.35fr; gap: 18px; align-items: stretch; }
+.sp { position: relative; margin: 0; padding: 16px 18px 18px; border: 1px solid $line; border-radius: 16px; background: rgba(9, 12, 22, .82); overflow: hidden; transition: border-color .4s $ease, box-shadow .4s $ease, opacity .5s $ease, transform .5s $ease; }
+.sp figcaption { display: flex; align-items: center; gap: 8px; font: 500 12.5px $sans; color: $ink-3; margin-bottom: 12px; }
+.sp .dot { width: 7px; height: 7px; border-radius: 50%; background: $line-2; transition: background .3s $ease, box-shadow .3s $ease; }
+.sp pre { margin: 0; padding: 0 !important; background: none !important; border: 0 !important; font: 400 12.5px/1.75 $mono; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sp pre code { background: none; padding: 0; color: $ink-3; }
+.sp mark { background: transparent; color: $ink-2; border-radius: 4px; padding: 1px 2px; transition: background .35s $ease, color .35s $ease, box-shadow .35s $ease; }
+.sp .n { transition: opacity .5s $ease, filter .5s $ease; }
+.sp-beam { position: absolute; left: 0; right: 0; top: 0; height: 46px; pointer-events: none; transform: translateY(calc(var(--beam, 0) * 1px)); background: linear-gradient(180deg, transparent, rgba(127, 176, 255, .16) 50%, transparent); border-top: 1px solid rgba(127, 176, 255, .0); opacity: 0; transition: opacity .3s; }
+.jl { display: inline-block; opacity: 0; transform: translateX(-14px); filter: blur(4px); color: $ink; transition: opacity .45s $ease, transform .45s $ease, filter .45s $ease; }
+.st { display: grid; gap: 0; font-size: 13px; border: 1px solid $line; border-radius: 10px; overflow: hidden; }
+.st-r { display: grid; grid-template-columns: 1.7fr 1fr 1.05fr .95fr; gap: 10px; padding: 10px 12px; border-top: 1px solid $line; color: $ink-2; }
+.st-r span { overflow-wrap: break-word; min-width: 0; line-height: 1.4; }
+.st-h { border-top: 0; background: rgba(255, 255, 255, .03); color: $ink-3; font-weight: 500; font-size: 12px; }
+.st-new { background: rgba(127, 176, 255, 0); transition: background .5s $ease; }
+.st-new span { opacity: 0; transform: translateY(10px); transition: opacity .4s $ease, transform .4s $ease; color: $ink; }
+.st-done { margin: 12px 0 0; font: 500 12.5px $mono; color: #9fe0c8; opacity: 0; transition: opacity .5s $ease; }
+.story-steps { display: flex; gap: 8px; flex-wrap: wrap; }
+.story-steps span { position: relative; height: 32px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 16px; border: 1px solid $line; color: $ink-3; font: 500 13px $sans; overflow: hidden; transition: color .3s $ease, border-color .3s $ease; }
+.story-steps span::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(127, 176, 255, .14); transform: scaleX(var(--f, 0)); transform-origin: left; }
+.story-steps span.on { color: $ink; border-color: rgba(127, 176, 255, .45); }
+/* states driven by data-step on .story */
+.story[data-step] .sp-beam { opacity: 1; }
+.story[data-f1] .sp-html mark[data-f="1"], .story[data-f2] .sp-html mark[data-f="2"], .story[data-f3] .sp-html mark[data-f="3"], .story[data-f4] .sp-html mark[data-f="4"] { background: rgba(217, 239, 158, .16); color: #e6f5b8; box-shadow: 0 0 0 1px rgba(217, 239, 158, .35); }
+.story[data-noise] .sp-html .n { opacity: .18; filter: blur(1.5px); }
+.story[data-noise] .sp-html { border-color: rgba(127, 176, 255, .3); }
+.story[data-j1] .jl[data-f="1"], .story[data-j2] .jl[data-f="2"], .story[data-j3] .jl[data-f="3"], .story[data-j4] .jl[data-f="4"] { opacity: 1; transform: none; filter: none; }
+.story[data-j1] .sp-json { border-color: rgba(159, 224, 200, .35); box-shadow: 0 20px 50px -30px rgba(159, 224, 200, .5); } .story[data-j1] .sp-json .dot { background: #9fe0c8; box-shadow: 0 0 10px #9fe0c8; }
+.story[data-noise] .sp-html .dot { background: #7fb0ff; box-shadow: 0 0 10px #7fb0ff; }
+.story[data-r1] .st-new span[data-f="1"], .story[data-r2] .st-new span[data-f="2"], .story[data-r3] .st-new span[data-f="3"], .story[data-r4] .st-new span[data-f="4"] { opacity: 1; transform: none; }
+.story[data-r1] .st-new { background: rgba(127, 176, 255, .1); }
+.story[data-r1] .sp-table { border-color: rgba(127, 176, 255, .45); box-shadow: 0 24px 60px -30px rgba(91, 143, 232, .7); } .story[data-r1] .sp-table .dot { background: #8db3f5; box-shadow: 0 0 10px #8db3f5; }
+.story[data-done] .st-done { opacity: 1; }
+@media (max-width: 1000px) {
+  .story { height: auto; margin-top: 64px; }
+  .story-stage { position: static; height: auto; }
+  .story-grid { grid-template-columns: 1fr; }
+  .story-steps { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .story { height: auto; } .story-stage { position: static; height: auto; } }

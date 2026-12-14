@@ -12,7 +12,7 @@
   var SET = ' .·:-=+<>/"{}$@#';
   var COLORS = ['#2f5fc4', '#4f86e6', '#7fb0ff', '#9fe0c8', '#d9ef9e', '#f3e7b0'];
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  var rawSlot = 0, cleanSlot = 0, TL = 0, TT = 0, TR = 0, TB = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0;
+  var rawSlot = 0, cleanSlot = 0, TL = 0, TT = 0, TR = 0, TB = 0, W, H, cell, cols, rows, mask, chars, logo, box, glow, grain, streams = [], t0 = performance.now(), running = true, last = 0, lens = { x: -999, y: -999, a: 0, on: false, still: 0 }, ripples = [];
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
@@ -92,6 +92,44 @@
       ctx.fillStyle = COLORS[Math.min(COLORS.length - 1, Math.floor(b * COLORS.length * .98 + (hit > .2 ? 1 : 0)))];
       ctx.fillText(ch, cx, cy);
     }
+    // scanner lens: under the pointer, the noise resolves into the clean rows it hides
+    lens.a += ((lens.on ? 1 : 0) - lens.a) * .18;
+    if (lens.a > .02) {
+      var R = Math.min(170, W * .16), lx = lens.x, ly = lens.y;
+      var dark = ctx.createRadialGradient(lx, ly, 0, lx, ly, R);
+      dark.addColorStop(0, 'rgba(4,8,20,' + (.92 * lens.a) + ')'); dark.addColorStop(.8, 'rgba(4,8,20,' + (.85 * lens.a) + ')'); dark.addColorStop(1, 'rgba(4,8,20,0)');
+      ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(lx, ly, R, 0, 6.2832); ctx.fill();
+      ctx.font = '500 ' + (cell + 1) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center';
+      var x0 = Math.max(0, ((lx - R) / cell) | 0), x1 = Math.min(cols, ((lx + R) / cell) | 0), y0 = Math.max(0, ((ly - R) / cell) | 0), y1 = Math.min(rows, ((ly + R) / cell) | 0);
+      for (var yy = y0; yy <= y1; yy++) {
+        var line = CLEAN[(yy * 7) % CLEAN.length] + '  ', off = (yy * 13 + ((t * 3) | 0) * (yy % 2 ? 1 : -1)) % line.length;
+        for (var xx = x0; xx <= x1; xx++) {
+          var ccx = xx * cell + cell / 2, ccy = yy * cell + cell / 2, dd = Math.hypot(ccx - lx, ccy - ly); if (dd > R) continue;
+          var ch2 = line[(xx + off + line.length * 4) % line.length]; if (ch2 === ' ') continue;
+          var k = 1 - dd / R, edge = dd > R * .82 ? 1 : 0;
+          ctx.globalAlpha = lens.a * (edge ? .5 * k * 6 : .35 + .65 * Math.min(1, k * 1.6));
+          ctx.fillStyle = edge ? '#7fb0ff' : (mask[yy * cols + xx] > .1 ? '#d9ef9e' : '#9fe0c8');
+          ctx.fillText(ch2, ccx, ccy);
+        }
+      }
+      ctx.globalAlpha = lens.a * .7; ctx.strokeStyle = '#7fb0ff'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(lx, ly, R, 0, 6.2832); ctx.stroke();
+      ctx.globalAlpha = lens.a * .45; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.arc(lx, ly, R + 9, t * .8, t * .8 + 4.2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha = lens.a * .9; ctx.fillStyle = '#9fe0c8'; ctx.textAlign = 'left'; ctx.font = '500 11px "Geist Mono", monospace';
+      ctx.fillText('scan ' + String(Math.round(lx)).padStart(4, '0') + ',' + String(Math.round(ly)).padStart(4, '0') + '  →  rows', lx + R * .72, ly - R * .78);
+    }
+    // click ripples: a shock wave that turns every glyph it passes into a clean digit
+    for (var q = ripples.length - 1; q >= 0; q--) {
+      var rp = ripples[q], age = (now - rp.t) / 1000; if (age > 1.6) { ripples.splice(q, 1); continue; }
+      var rad = age * Math.max(W, H) * .75, band = 26, fadeR = 1 - age / 1.6;
+      ctx.font = '600 ' + (cell + 1) + 'px "Geist Mono", monospace'; ctx.textAlign = 'center';
+      var ry0 = Math.max(0, ((rp.y - rad - band) / cell) | 0), ry1 = Math.min(rows, ((rp.y + rad + band) / cell) | 0);
+      for (var yy2 = ry0; yy2 <= ry1; yy2++) for (var xx2 = 0; xx2 < cols; xx2++) {
+        var px2 = xx2 * cell + cell / 2, py2 = yy2 * cell + cell / 2, dr = Math.abs(Math.hypot(px2 - rp.x, py2 - rp.y) - rad); if (dr > band) continue;
+        ctx.globalAlpha = fadeR * (1 - dr / band) * .9; ctx.fillStyle = dr < band * .35 ? '#f3e7b0' : '#9fe0c8';
+        ctx.fillText(String.fromCharCode(48 + ((xx2 * 3 + yy2 * 5) % 10)), px2, py2);
+      }
+    }
     // streams: raw HTML in on the left, clean values out on the right
     ctx.textAlign = 'left'; ctx.font = '400 ' + (cell + 2) + 'px "Geist Mono", monospace';
     streams.forEach(function (s, k) {
@@ -118,6 +156,10 @@
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
       layout(); frame(performance.now());
       if (reduce) return;
+      var fine = matchMedia('(pointer: fine)').matches;
+      scene.addEventListener('pointermove', function (e) { if (!fine && e.pointerType !== 'mouse') return; var r = scene.getBoundingClientRect(); lens.x = e.clientX - r.left; lens.y = e.clientY - r.top; lens.on = true; });
+      scene.addEventListener('pointerleave', function () { lens.on = false; });
+      scene.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; var r = scene.getBoundingClientRect(); ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); if (ripples.length > 4) ripples.shift(); });
       requestAnimationFrame(loop);
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
         var on = es[0].isIntersecting; if (on && !running) { running = true; requestAnimationFrame(loop); } running = on;

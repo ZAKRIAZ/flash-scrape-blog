@@ -253,3 +253,34 @@
     c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
   });
 })();
+
+// Scroll story: progress through the section drives each step; on small screens it plays when seen
+(function () {
+  var st = document.querySelector('.story'); if (!st) return;
+  var steps = [].slice.call(st.querySelectorAll('.story-steps span')), html = st.querySelector('.sp-html'), beam = st.querySelector('.sp-beam');
+  var keys = ['f1', 'f2', 'f3', 'f4', 'noise', 'j1', 'j2', 'j3', 'j4', 'r1', 'r2', 'r3', 'r4', 'done'];
+  var apply = function (p) {
+    var n = Math.floor(p * (keys.length + 1));
+    keys.forEach(function (k, i) { if (i < n) st.setAttribute('data-' + k, ''); else st.removeAttribute('data-' + k); });
+    if (n > 0) st.setAttribute('data-step', n); else st.removeAttribute('data-step');
+    if (beam && html) beam.style.setProperty('--beam', Math.min(1, p / .32) * (html.clientHeight - 46));
+    var b = [0, 4, 5, 9, 14];
+    steps.forEach(function (sp, i) { var f = Math.max(0, Math.min(1, (n - b[i]) / (b[i + 1] - b[i]))); sp.style.setProperty('--f', f); sp.classList.toggle('on', f > 0); });
+  };
+  var sticky = function () { return getComputedStyle(st.querySelector('.story-stage')).position === 'sticky'; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(1); return; }
+  var ticking = false;
+  var onScroll = function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false; if (!sticky()) return;
+      var r = st.getBoundingClientRect(), total = r.height - innerHeight + 64;
+      apply(Math.max(0, Math.min(1, -r.top / total)) * .98 + (r.top < -total ? .02 : 0));
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting || sticky()) return;
+    var t0 = performance.now(); (function tick(t) { var p = Math.min(1, (t - t0) / 3200); apply(p); if (p < 1) requestAnimationFrame(tick); })(t0);
+  }, { threshold: .35 }).observe(st);
+})();

@@ -24,6 +24,50 @@ layout: default
   </div>
 </section>
 
+<section class="story" id="story" aria-labelledby="story-h">
+  <div class="story-stage">
+    <div class="story-head">
+      <h2 id="story-h">From a page to a row</h2>
+      <p>Scroll to watch one job posting become one row. The values are row 2 of the remote jobs run below; the markup is simplified.</p>
+    </div>
+    <div class="story-grid">
+      <figure class="sp sp-html" aria-label="Simplified page markup">
+        <figcaption><span class="dot"></span>Page markup</figcaption>
+<pre><code><span class="n">&lt;div class="listing" data-id="88213"&gt;</span>
+<span class="n">  &lt;script&gt;track("view")&lt;/script&gt;</span>
+  &lt;h2 class="job-title"&gt;<mark data-f="1">Customer Service Representative</mark>&lt;/h2&gt;
+<span class="n">  &lt;img srcset="logo@2x.png 2x"&gt;</span>
+  &lt;a class="co" href="/c/shyftoff"&gt;<mark data-f="2">ShyftOff</mark>&lt;/a&gt;
+<span class="n">  &lt;span class="ad"&gt;Sponsored&lt;/span&gt;</span>
+  &lt;span class="pay"&gt;<mark data-f="3">$14-$20/hour</mark>&lt;/span&gt;
+<span class="n">  &lt;div class="share"&gt;…&lt;/div&gt;</span>
+  &lt;meta name="source" content="<mark data-f="4">Remotive</mark>"&gt;
+<span class="n">&lt;/div&gt;</span></code></pre>
+        <span class="sp-beam" aria-hidden="true"></span>
+      </figure>
+      <figure class="sp sp-json" aria-label="The clean record">
+        <figcaption><span class="dot"></span>Clean record</figcaption>
+<pre><code>{
+  <span class="jl" data-f="1">"title": "Customer Service Representative",</span>
+  <span class="jl" data-f="2">"company": "ShyftOff",</span>
+  <span class="jl" data-f="3">"salary": "$14-$20/hour",</span>
+  <span class="jl" data-f="4">"board": "Remotive"</span>
+}</code></pre>
+      </figure>
+      <figure class="sp sp-table" aria-label="Your table">
+        <figcaption><span class="dot"></span>Your table</figcaption>
+        <div class="st">
+          <div class="st-r st-h"><span>Title</span><span>Company</span><span>Salary</span><span>Board</span></div>
+          <div class="st-r"><span>Senior Brand Manager</span><span>Ergomed</span><span>–</span><span>RemoteOK</span></div>
+          <div class="st-r st-new"><span data-f="1">Customer Service Representative</span><span data-f="2">ShyftOff</span><span data-f="3">$14-$20/hour</span><span data-f="4">Remotive</span></div>
+        </div>
+        <p class="st-done" data-f="5">1 row added · noise dropped: script, image, ad, share box</p>
+      </figure>
+    </div>
+    <div class="story-steps" aria-hidden="true"><span data-s="1">Find the fields</span><span data-s="2">Drop the noise</span><span data-s="3">Write the record</span><span data-s="4">Add the row</span></div>
+  </div>
+</section>
+
 <section class="runs" id="runs" aria-labelledby="runs-h">
   <div class="section-head">
     <h2 id="runs-h">Open a recorded run</h2>
