@@ -76,6 +76,6 @@
       {"t":"API examples","d":"cURL, Python and JavaScript requests with real inputs.","u":{{ "/api/" | relative_url | jsonify }},"k":"Developers","w":""},
       {"t":"How we write","d":"How every number on this blog is sourced and dated.","u":{{ "/about/" | relative_url | jsonify }},"k":"About","w":""}
     ]</script>
-    <script src="{{ "/assets/site.js" | relative_url }}" defer></script>
+    <script src="{{ "/assets/site.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>
   </body>
 </html>

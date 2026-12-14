@@ -156,4 +156,4 @@ layout: default
   <a class="btn btn-primary" href="https://apify.com/flash_scraper" rel="noopener">Open Flash Scrape on Apify</a>
 </section>
 
-<script src="{{ "/assets/glyphs.js" | relative_url }}" defer></script>
+<script src="{{ "/assets/glyphs.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>
