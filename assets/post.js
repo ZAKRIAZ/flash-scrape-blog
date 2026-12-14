@@ -1,5 +1,6 @@
 // Post pages: "On this page" menu from the h2 headings (highlights the section in view),
-// a reading progress line, and the row of our own actor marked in comparison tables.
+// a reading progress line, the row of our own actor marked in comparison tables,
+// and a link on each section heading that copies its URL.
 (function () {
   var content = document.querySelector('.post-content');
   if (!content) return;
@@ -33,6 +34,21 @@
   }
   content.querySelectorAll('td').forEach(function (td) {
     if (/\(ours\)/.test(td.textContent)) td.parentNode.classList.add('ours');
+  });
+
+  content.querySelectorAll('h2[id], h3[id]').forEach(function (h) {
+    var a = document.createElement('a');
+    a.className = 'h-link'; a.href = '#' + h.id; a.setAttribute('aria-label', 'Copy link to this section');
+    a.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2.1-2.1a3 3 0 0 0-4.2-4.2l-.7.7M9.5 6.5a3 3 0 0 0-4.2 0L3.2 8.6a3 3 0 0 0 4.2 4.2l.7-.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Copied</span>';
+    a.addEventListener('click', function (e) {
+      var url = location.href.split('#')[0] + '#' + h.id;
+      if (!navigator.clipboard) return;
+      e.preventDefault(); history.replaceState(null, '', '#' + h.id);
+      navigator.clipboard.writeText(url).then(function () {
+        a.classList.add('done'); setTimeout(function () { a.classList.remove('done'); }, 1400);
+      });
+    });
+    h.appendChild(a);
   });
   var bar = document.querySelector('.progress i');
   if (bar) {

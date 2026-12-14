@@ -12,9 +12,7 @@
   <title>{% if page.title == nil or page.title == site.title %}{{ site.title }} | {{ site.tagline }}{% elsif full.size > 60 %}{{ t }}{% else %}{{ full }}{% endif %}</title>
   <meta name="theme-color" content="#07080d">
   <link rel="icon" type="image/png" href="{{ "/assets/brand/logo_mark.png" | relative_url }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="preload" href="{{ "/assets/fonts/geist-latin.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}?v={{ site.time | date: "%s" }}">
   {%- feed_meta -%}
   {%- include faq-jsonld.html -%}

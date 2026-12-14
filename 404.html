@@ -5,8 +5,14 @@ permalink: /404.html
 sitemap: false
 ---
 <div class="nf">
-<h1>Page not found</h1>
-<p>There is no page at this address. Every guide and comparison is listed below, newest first.</p>
+<p class="nf-code" aria-hidden="true">404</p>
+<h1>0 rows returned</h1>
+<div class="nf-log" role="status">
+  <p><span class="k">run</span> <code class="nf-path">this address</code></p>
+  <p><span class="k">status</span> <span class="bad">no page here</span></p>
+  <p class="nf-best" hidden><span class="k">closest</span> <a href="#"></a></p>
+</div>
+<p>The link may be old or mistyped. Every guide and comparison is listed below, newest first.</p>
 <ol class="ledger">
 {%- for post in site.posts %}
   <li><a href="{{ post.url | relative_url }}">
@@ -17,3 +23,30 @@ sitemap: false
 {%- endfor %}
 </ol>
 </div>
+<script>
+(function () {
+  var path = decodeURIComponent(location.pathname.replace(/^\/flash-scrape-blog/, '')) || '/';
+  document.querySelector('.nf-path').textContent = path;
+  // closest guide by shared words in the slug (handles typos like /shopfy-scrapers/)
+  var words = function (s) { return s.toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2; }); };
+  var lev = function (a, b) { var d = [], i, j; for (i = 0; i <= a.length; i++) d[i] = [i];
+    for (j = 1; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[a.length][b.length]; };
+  var near = function (a, b) { var n = Math.max(a.length, b.length), s = 1 - lev(a, b) / n; return s >= .7 ? s : 0; };
+  var COMMON = { best: 1, apify: 1, 2026: 1, scraper: 1, scrapers: 1, the: 1, and: 1, with: 1, one: 1, api: 1, apis: 1 };
+  var q = words(path).filter(function (w) { return !COMMON[w]; }), best = null, top = 0;
+  if (!q.length) return;
+  document.querySelectorAll('.ledger a').forEach(function (a) {
+    var s = words(a.getAttribute('href')).filter(function (w) { return !COMMON[w]; }), sc = 0;
+    q.forEach(function (w) { var m = 0; s.forEach(function (x) { m = Math.max(m, near(w, x)); }); sc += m; });
+    sc /= q.length; if (sc > top) { top = sc; best = a; }
+  });
+  if (best && top >= .4) {
+    var row = document.querySelector('.nf-best'), l = row.querySelector('a');
+    l.href = best.href; l.textContent = best.querySelector('.l-title').textContent; row.hidden = false;
+    best.parentNode.classList.add('nf-hit');
+  }
+})();
+</script>
