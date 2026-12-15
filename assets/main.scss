@@ -691,3 +691,25 @@ body::after { z-index: -2; background:
 .cmp-grid.clip > li:nth-child(n+5) { display: none; }
 .cmp-all { display: block; width: 100%; margin: 16px 0 0; padding: 14px; min-height: 48px; border: 1px solid $line; border-radius: 12px; background: $card; color: $ink; font: 500 14.5px $sans; cursor: pointer; }
 .cmp-all:hover { border-color: $line-2; }
+
+// Colour pass 2026-12-15: aurora glow in the data colours (blue -> teal -> lime) across the hero/story seam
+.scene-inner { z-index: 2; }
+.scene::after { z-index: 1; }
+.scene::before { content: ""; position: absolute; z-index: 1; left: -10%; right: -10%; bottom: 0; height: 58%; pointer-events: none;
+  background:
+    radial-gradient(36% 60% at 26% 62%, rgba(79, 134, 230, .42), transparent 70%),
+    radial-gradient(32% 55% at 50% 70%, rgba(159, 224, 200, .30), transparent 70%),
+    radial-gradient(30% 50% at 75% 60%, rgba(217, 239, 158, .22), transparent 70%);
+  filter: blur(46px); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 62%, transparent 100%);
+  animation: aurora 22s ease-in-out infinite alternate; }
+@keyframes aurora { from { transform: translateX(-3%) scaleY(1); } to { transform: translateX(3%) scaleY(1.12); } }
+.story::before { content: ""; position: absolute; left: 50%; top: -40px; width: 100vw; height: 320px; transform: translateX(-50%); pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(30% 45% at 30% 30%, rgba(79, 134, 230, .16), transparent 70%),
+    radial-gradient(28% 40% at 55% 25%, rgba(159, 224, 200, .11), transparent 70%),
+    radial-gradient(24% 36% at 76% 32%, rgba(217, 239, 158, .08), transparent 70%);
+  filter: blur(30px); }
+.hero-stats dt { background: linear-gradient(100deg, #8db3f5 0%, #9fe0c8 55%, #d9ef9e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-stats div:nth-child(2) dt { background-image: linear-gradient(100deg, #9fe0c8 0%, #d9ef9e 60%, #8db3f5 130%); }
+.hero-stats div:nth-child(3) dt { background-image: linear-gradient(100deg, #d9ef9e 0%, #9fe0c8 50%, #8db3f5 100%); }
+@media (prefers-reduced-motion: reduce) { .scene::before { animation: none; } }
