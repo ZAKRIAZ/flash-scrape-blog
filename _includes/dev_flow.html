@@ -1,0 +1,26 @@
+{%- assign r = site.data.hero_runs[0] -%}
+<figure class="flow flow-{{ include.on }}" aria-label="How a request reaches a Flash Scrape actor">
+  <div class="fl-node fl-you">
+    <span class="fl-k">{% if include.on == "api" %}Your code{% else %}Your agent{% endif %}</span>
+    <span class="fl-v">{% if include.on == "api" %}cURL · Python · JavaScript{% else %}Claude · Cursor · any MCP client{% endif %}</span>
+  </div>
+  <span class="fl-pipe" aria-hidden="true"></span>
+  <div class="fl-node fl-door">
+    <span class="fl-k">{% if include.on == "api" %}Apify API{% elsif include.on == "mcp" %}Apify MCP server{% else %}MCP or API{% endif %}</span>
+    <code class="fl-v">{% if include.on == "api" %}api.apify.com/v2/acts/…{% else %}mcp.apify.com?tools=flash_scraper/…{% endif %}</code>
+  </div>
+  <span class="fl-pipe" aria-hidden="true"></span>
+  <div class="fl-node fl-actor">
+    <span class="fl-k">Flash Scrape actor</span>
+    <code class="fl-v">flash_scraper/{{ r.actor }}</code>
+  </div>
+  <span class="fl-pipe" aria-hidden="true"></span>
+  <div class="fl-node fl-rows">
+    <span class="fl-k">Rows back <em>from a recorded run</em></span>
+<pre class="fl-json"><code>{ <b>"title"</b>: "{{ r.rows[1][0] }}",
+  <b>"company"</b>: "{{ r.rows[1][1] }}",
+  <b>"salary"</b>: "{{ r.rows[1][2] }}",
+  <b>"board"</b>: "{{ r.rows[1][3] }}" }</code></pre>
+    <span class="fl-foot">{% for f in r.foot %}<span><b>{{ f[0] }}</b> {{ f[1] }}</span>{% endfor %}</span>
+  </div>
+</figure>

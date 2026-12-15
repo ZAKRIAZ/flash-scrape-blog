@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<div class="dv">
+  <header class="dv-hero">
+    <div class="dv-hero-text">
+      <p class="dv-eyebrow">Developers</p>
+      <h1>{{ page.heading | default: page.title }}</h1>
+      <p class="dv-lead">{{ page.lead }}</p>
+      {% include dev_nav.html on=page.dev %}
+    </div>
+    {% include dev_flow.html on=page.dev %}
+  </header>
+  <div class="dv-body">
+    {{ content }}
+  </div>
+</div>

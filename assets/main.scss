@@ -730,3 +730,91 @@ body::after { z-index: -2; background:
 .lu-note { margin: 20px 0 0; color: $ink-3; font-size: 14px; }
 @media (max-width: 980px) { .lu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .lu-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Developer pages (/agents/, /mcp/, /api/) ---------- */
+.dv { position: relative; overflow-x: clip; }
+.dv-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; padding: 72px 0 64px; margin-bottom: 8px; }
+.dv-hero::before { content: ""; position: absolute; inset: -40px -10vw 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 60% at 78% 40%, rgba(91,143,232,.16), transparent 70%), radial-gradient(30% 40% at 92% 80%, rgba(76,195,138,.08), transparent 70%); }
+.dv-eyebrow { margin: 0 0 14px; font: 500 13px $mono; color: $accent-text; letter-spacing: .02em; }
+.dv-hero h1 { font: 400 52px/1.05 $serif; letter-spacing: -.035em; margin: 0 0 20px; }
+.dv-lead { font-size: 18px; line-height: 1.65; color: $ink-2; margin: 0 0 28px; max-width: 34rem; }
+.dv-lead a { text-decoration: underline; text-decoration-color: rgba(141,179,245,.4); text-underline-offset: 3px; }
+.dv-lead code { font-size: .88em; }
+.dv-hero .dev-tabs { margin: 0; }
+.dv-body { max-width: none; }
+.dv-body > h2, .dv-sec-head h2 { font: 400 30px/1.2 $serif; letter-spacing: -.02em; margin: 0; }
+.dv-body > h2 { margin: 64px 0 16px; }
+.dv-body > ul, .dv-body > p, .dv-body > ol { max-width: 46rem; color: #d3d7e2; }
+.dv-body > ul li { margin: 0 0 8px; }
+.dv-sec { margin: 72px 0 0; }
+.dv-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid $line; }
+.dv-sec-head p { margin: 0; color: $ink-3; font-size: 14px; }
+
+/* flow diagram */
+.flow { margin: 0; position: relative; display: flex; flex-direction: column; padding: 22px; border: 1px solid $line; border-radius: 20px; background: linear-gradient(180deg, rgba(17,20,28,.9), rgba(11,13,20,.9)); box-shadow: 0 30px 80px -40px rgba(91,143,232,.35); }
+.fl-node { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid $line; border-radius: 14px; background: $card; }
+.fl-k { font: 500 13px $sans; color: $ink; display: flex; justify-content: space-between; gap: 12px; }
+.fl-k em { font-style: normal; color: $ink-3; font-weight: 400; font-size: 12px; }
+.fl-v { font: 400 13px $mono; color: $ink-3; background: none; padding: 0; border: 0; overflow-wrap: anywhere; }
+.fl-actor { border-color: rgba(141,179,245,.35); background: linear-gradient(180deg, rgba(91,143,232,.10), rgba(91,143,232,.03)); }
+.fl-actor .fl-v { color: $accent-text; }
+.flow-agents .fl-you, .flow-mcp .fl-door, .flow-api .fl-door { border-color: $line-2; }
+.fl-pipe { align-self: center; width: 2px; height: 22px; margin: 2px 0; background-image: linear-gradient(to bottom, rgba(141,179,245,.7) 50%, transparent 50%); background-size: 2px 8px; animation: fl-flow 1.2s linear infinite; opacity: .8; }
+@keyframes fl-flow { to { background-position: 0 8px; } }
+.fl-json { margin: 6px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important; font: 400 12.5px/1.6 $mono; color: #9fd9bb; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fl-json b { color: #a9c5f5; font-weight: 400; }
+.fl-foot { display: flex; gap: 14px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed $line-2; font: 400 12px $mono; color: $ink-3; }
+.fl-foot b { color: $ink; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .fl-pipe { animation: none; } }
+
+/* agents: actor cards */
+.ag-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ag { display: flex; flex-direction: column; padding: 22px; border: 1px solid $line; border-radius: 16px; background: $card; transition: border-color .2s $ease; }
+.ag:hover { border-color: $line-2; }
+.ag .src-chips { margin: 0 0 16px; }
+.ag h3 { margin: 0; font: 500 19px/1.3 $sans; letter-spacing: -.01em; }
+.ag h3 a { color: $ink; } .ag h3 a:hover { color: $accent-text; }
+.ag-ret { margin: 6px 0 16px; color: $ink-2; font-size: 14.5px; line-height: 1.55; }
+.ag-ask { position: relative; margin: 0 0 16px; padding: 12px 14px; border-radius: 14px 14px 14px 4px; background: rgba(141,179,245,.08); border: 1px solid rgba(141,179,245,.18); color: $ink; font-size: 14.5px; line-height: 1.5; }
+.ag-ask span { display: block; font: 500 11.5px $mono; color: $accent-text; margin-bottom: 4px; letter-spacing: .02em; }
+.ag-id { margin-top: auto; align-self: flex-start; font: 400 12.5px $mono; color: $ink-3; background: none; padding: 0; border: 0; }
+
+/* agents: connect cards */
+.cx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cx { display: flex; flex-direction: column; padding: 26px; border: 1px solid $line; border-radius: 18px; background: $card; color: inherit; transition: border-color .2s $ease, background-color .2s $ease; }
+.cx:hover { color: inherit; border-color: rgba(141,179,245,.4); background: #141823; }
+.cx-tag { align-self: flex-start; font: 500 12px $mono; color: $deep; background: $accent-text; padding: 3px 9px; border-radius: 6px; margin-bottom: 16px; }
+.cx h3 { margin: 0 0 6px; font: 500 20px/1.3 $sans; color: $ink; }
+.cx p { margin: 0 0 18px; color: $ink-2; font-size: 15px; }
+.cx-code { display: block; padding: 12px 14px; border-radius: 10px; background: $deep; border: 1px solid $line; font: 400 12.5px/1.5 $mono; color: #9fd9bb; overflow-wrap: anywhere; }
+.cx-go { margin-top: 18px; color: $accent-text; font-size: 14.5px; }
+
+/* agents: tiles + llms */
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tiles li { padding: 20px 22px; border: 1px solid $line; border-radius: 16px; color: $ink-2; font-size: 14.5px; line-height: 1.55; }
+.tiles b { display: block; margin-bottom: 6px; color: $ink; font: 500 16px $sans; }
+.llms { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 30px; border: 1px solid $line; border-radius: 18px; background: $card; }
+.llms h2 { font: 400 24px/1.2 $serif; margin: 0 0 6px; }
+.llms p { margin: 0; color: $ink-2; max-width: 42rem; }
+
+/* mcp + api builders on the wider layout */
+.dv-body .mcp-builder, .dv-body .api-builder { margin: 8px 0 0; padding: 32px; border-radius: 20px; background: linear-gradient(180deg, rgba(17,20,28,.95), rgba(11,13,20,.95)); }
+.dv-body .mcp-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dv-body .mcp-builder legend, .dv-body .mcp-legend { font: 500 13px $mono; color: $accent-text; letter-spacing: .02em; }
+.dv-body .mcp-builder div.highlighter-rouge, .dv-body .api-builder div.highlighter-rouge { position: relative; border-radius: 14px; border: 1px solid $line-2; background: $deep; padding-top: 34px; }
+.dv-body .mcp-builder div.highlighter-rouge::before, .dv-body .api-builder div.highlighter-rouge::before { content: ""; position: absolute; top: 13px; left: 14px; width: 8px; height: 8px; border-radius: 50%; background: #3a4256; box-shadow: 14px 0 0 #3a4256, 28px 0 0 #3a4256; }
+.dv-body .api-calls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dv-body .api-calls > div { background: $card; border-radius: 16px; }
+
+@media (max-width: 980px) {
+  .dv-hero { grid-template-columns: 1fr; gap: 36px; padding: 48px 0 40px; }
+  .ag-grid, .tiles, .dv-body .mcp-pick, .dv-body .api-calls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .dv-hero h1 { font-size: 38px; }
+  .ag-grid, .cx-grid, .tiles, .dv-body .mcp-pick, .dv-body .api-calls { grid-template-columns: 1fr; }
+  .dv-sec-head { flex-direction: column; gap: 6px; }
+  .llms { flex-direction: column; align-items: flex-start; }
+  .dv-body .mcp-builder, .dv-body .api-builder { padding: 20px; }
+}

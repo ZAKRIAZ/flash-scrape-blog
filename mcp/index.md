@@ -1,15 +1,13 @@
 ---
-layout: page
+layout: dev
 title: Flash Scrape MCP server setup
 description: Load Flash Scrape actors as MCP tools via the hosted Apify MCP server. Copy the config for Claude Code, Cursor or any MCP client.
 permalink: /mcp/
 image: /assets/og/site.jpg
+dev: mcp
+heading: Flash Scrape as MCP tools
+lead: 'Apify runs a hosted MCP server at <code>https://mcp.apify.com</code>. Its <code>tools</code> parameter picks which actors it loads, and each actor becomes its own tool, named <code>flash_scraper--&lt;actor&gt;</code>. Pick what you need and copy the config.'
 ---
-<div class="dev">
-{% include dev_nav.html on="mcp" %}
-
-<p class="dev-lead">Apify runs a hosted MCP server at <code>https://mcp.apify.com</code>. Its <code>tools</code> parameter picks which actors it loads, and each actor becomes its own tool, named <code>flash_scraper--&lt;actor&gt;</code>. Pick what you need and copy the config.</p>
-
 <section class="mcp-builder" aria-labelledby="b-h">
   <h2 id="b-h">Build your config</h2>
   <fieldset class="mcp-pick">
@@ -53,4 +51,3 @@ image: /assets/og/site.jpg
   <li>“{{ a.prompt }}”</li>
 {%- endfor %}
 </ul>
-</div>

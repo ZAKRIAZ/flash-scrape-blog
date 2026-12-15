@@ -1,15 +1,13 @@
 ---
-layout: page
+layout: dev
 title: Flash Scrape API examples
 description: Run Flash Scrape actors through the Apify API. Pick an actor and a language, copy a working request with real inputs, and get rows back as JSON or CSV.
 permalink: /api/
 image: /assets/og/site.jpg
+dev: api
+heading: Run an actor with one request
+lead: 'One HTTP request runs an actor and returns its rows. Every request needs your Apify token in an <code>Authorization: Bearer</code> header; find it in the Apify Console under Settings, then API &amp; Integrations. Runs are billed to that account.'
 ---
-<div class="dev">
-{% include dev_nav.html on="api" %}
-
-<p class="dev-lead">One HTTP request runs an actor and returns its rows. Every request needs your Apify token in an <code>Authorization: Bearer</code> header; find it in the Apify Console under Settings, then API &amp; Integrations. Runs are billed to that account.</p>
-
 <section class="api-builder" aria-labelledby="ab-h">
   <h2 id="ab-h">Copy a request</h2>
   <div class="api-row">
@@ -45,4 +43,3 @@ image: /assets/og/site.jpg
   <li>Any input field you leave out uses the actor's default. Each actor's Store page lists every field on its Input tab.</li>
   <li>The official clients are <code>pip install apify-client</code> and <code>npm install apify-client</code>. Full reference: <a href="https://docs.apify.com/api/v2" rel="noopener">Apify API docs</a>.</li>
 </ul>
-</div>
