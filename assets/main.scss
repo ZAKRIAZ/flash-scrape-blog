@@ -715,30 +715,3 @@ body::after { z-index: -2; background:
 @media (prefers-reduced-motion: reduce) { .scene::before { animation: none; } }
 // Hero bottom melts into the page grid instead of ending in a hard line
 .scene { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent 100%); }
-
-// Creative pass 2026-12-15
-// cards: a glowing border that follows the cursor (blue -> teal -> lime)
-.guide, .dev-card { position: relative; isolation: isolate; }
-.cmp::after, .guide::after, .dev-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .3s $ease;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), #8db3f5, #9fe0c8 35%, rgba(217, 239, 158, .5) 55%, transparent 75%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.cmp:hover::after, .guide:hover::after, .dev-card:hover::after { opacity: 1; }
-.guide::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; transition: opacity .3s $ease;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(141, 179, 245, .10), transparent 60%); }
-.guide:hover::before { opacity: 1; }
-// primary buttons: a slow spinning colour ring on hover
-@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.btn-primary { position: relative; }
-.btn-primary::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0; transition: opacity .3s $ease;
-  background: conic-gradient(from var(--ang), #8db3f5, #9fe0c8, #d9ef9e, #8db3f5);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: spin-ang 2.4s linear infinite; }
-.btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 26px -4px rgba(159, 224, 200, .55); }
-.btn-primary:hover::before, .btn-primary:focus-visible::before { opacity: 1; }
-@keyframes spin-ang { to { --ang: 360deg; } }
-// footer wordmark glyph letters
-.ft-mark span i { font-style: normal; display: inline-block; }
-.ft-mark span i.gl { color: #9fe0c8; -webkit-text-stroke: 0; -webkit-background-clip: border-box; text-shadow: 0 0 18px rgba(159, 224, 200, .6); }
-// selection in brand colours
-::selection { background: rgba(159, 224, 200, .32); color: #fff; }
-@media (prefers-reduced-motion: reduce) { .btn-primary::before { animation: none; } }
