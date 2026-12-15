@@ -377,3 +377,9 @@
   var bar = document.querySelector('.topics');
   if (bar) bar.addEventListener('click', function (e) { if (e.target.closest('button')) open(); });
 })();
+
+// Copy actor IDs on the developer pages
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-copy]'); if (!b || !navigator.clipboard) return;
+  navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { b.classList.add('ok'); setTimeout(function () { b.classList.remove('ok'); }, 1400); });
+});

@@ -20,8 +20,8 @@ lead: 'An AI agent can run any Flash Scrape actor as a tool and read the rows it
       </div>
       <h3><a href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener">{{ a.name }}</a></h3>
       <p class="ag-ret">{{ a.returns }}</p>
-      <p class="ag-ask"><span>Try asking</span>{{ a.prompt }}</p>
-      <code class="ag-id">flash_scraper/{{ a.id }}</code>
+      <div class="ag-chat"><span class="ag-av" aria-hidden="true">you</span><p class="ag-ask"><span>Try asking</span>{{ a.prompt }}</p></div>
+      <button type="button" class="ag-id" data-copy="flash_scraper/{{ a.id }}" aria-label="Copy actor ID flash_scraper/{{ a.id }}"><code>flash_scraper/{{ a.id }}</code><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M3 10.5V3.8A1.3 1.3 0 0 1 4.3 2.5H11"/></svg></button>
     </article>
   {%- endfor %}
   </div>
