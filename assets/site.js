@@ -167,7 +167,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('js-motion');
   var groups = ['.section-head', '.demo', '.guide-grid > li', '.ledger > li', '.cmp-grid > li', '.dev-card', '.mcp-builder', '.api-builder', '.api-calls > div', '.closing', '.post-cta'];
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px 10% 0px', threshold: .08 });
   groups.forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (el, i) {
       var r = el.getBoundingClientRect(); if (r.top < innerHeight * .9) return;   // already on screen: no flash

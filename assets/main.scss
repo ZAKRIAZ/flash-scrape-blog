@@ -867,3 +867,15 @@ tr.sx-hit { outline-offset: -1px; }
 @media (max-width: 720px) { .sx-btn { right: 16px; bottom: 16px; } .sx-btn kbd { display: none; } .sx-tr { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); } .sx-tr span:nth-child(n+3) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sx-beam { display: none; } .sx-tr, [data-sx]::after { animation: none; } .sx-drawer { transition: none; } }
 @media print { .sx-btn, .sx-drawer { display: none; } }
+
+// Performance 2026-12-15: no live blurs, no endless animation, quicker reveals (same look, less GPU work)
+.scene::before { filter: none; animation: none; transform: none; }
+.story::before { filter: none; }
+.nav, .nav-over.stuck { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.nav { background: rgba(11, 13, 20, .96); }
+.nav-over.stuck { background: rgba(11, 13, 20, .96); }
+.sx-btn, .sx-drawer { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sx-btn { background: #11141c; }
+.mag { will-change: auto; }
+.js-motion .rv { transform: translateY(10px); transition-duration: .35s; transition-delay: calc(var(--d, 0s) * .5); }
+.wr > span { transition-duration: .5s; transition-delay: calc(var(--i) * 35ms); }

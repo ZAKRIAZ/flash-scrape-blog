@@ -235,10 +235,11 @@
     if (!frame.gp) frame.gp = ctx.createPattern(grain, 'repeat'); ctx.fillStyle = frame.gp; ctx.fillRect(0, 0, W, H);
   }
 
+  var scrolledAt = 0; addEventListener('scroll', function () { scrolledAt = performance.now(); }, { passive: true });
   function loop(now) {
     if (!running) return;
     var hot = lens.on || ripples.length || bursts.length || sparks.length || cap;
-    if (now - last > (hot ? 1000 / 62 : 1000 / 30)) { last = now; frame(now); }
+    if (now - scrolledAt > 180 && now - last > (hot ? 1000 / 62 : 1000 / 20)) { last = now; frame(now); }
     requestAnimationFrame(loop);
   }
 
