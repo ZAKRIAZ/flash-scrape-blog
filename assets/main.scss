@@ -818,3 +818,53 @@ body::after { z-index: -2; background:
   .llms { flex-direction: column; align-items: flex-start; }
   .dv-body .mcp-builder, .dv-body .api-builder { padding: 20px; }
 }
+
+/* Dev pages, round 2: icons, gradient titles, numbered sections */
+.grad { font-style: normal; background: linear-gradient(95deg, #8db3f5 0%, #7fd6c8 55%, #b9e08f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dv-hero h1 .grad { display: inline; padding-right: .04em; }
+.dv-body { counter-reset: dvsec; }
+.dv-sec-head h2, .dv-body > h2, .dv-body .mcp-builder > h2, .dv-body .api-builder > h2 { counter-increment: dvsec; }
+.dv-sec-head h2::before, .dv-body > h2::before, .dv-body .mcp-builder > h2::before, .dv-body .api-builder > h2::before {
+  content: counter(dvsec, decimal-leading-zero); display: block; margin-bottom: 10px; font: 500 12.5px $mono; letter-spacing: .08em; color: $accent-text; opacity: .9; }
+.dv-sec-head { align-items: flex-end; }
+
+/* icon tiles */
+.ag-ic, .cx-ic, .tl-ic, .fl-ic { --hue: 141, 179, 245; display: inline-grid; place-items: center; flex: 0 0 auto; border-radius: 12px;
+  background: radial-gradient(120% 120% at 30% 20%, rgba(var(--hue), .22), rgba(var(--hue), .05) 60%), $deep;
+  border: 1px solid rgba(var(--hue), .32); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 24px -12px rgba(var(--hue), .55); color: rgb(var(--hue)); }
+.ag-ic svg, .cx-ic svg, .tl-ic svg, .fl-ic svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ag-ic { width: 44px; height: 44px; } .ag-ic svg { width: 22px; height: 22px; }
+.ag-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.ag-top .src-chips { margin: 0; justify-content: flex-end; }
+.ag[data-k="multi-jobboard-scraper"], .ag[data-k="linkedin-jobs-scraper"] { --hue: 141, 179, 245; }
+.ag[data-k="remote-job-aggregator"] { --hue: 127, 214, 200; }
+.ag[data-k="creator-leads-scraper"] { --hue: 196, 160, 245; }
+.ag[data-k="shopify-store-scraper"] { --hue: 227, 201, 143; }
+.ag[data-k="local-business-leads"] { --hue: 159, 217, 187; }
+.ag .ag-ic { --hue: inherit; }
+.ag { --hue: 141, 179, 245; position: relative; overflow: hidden; }
+.ag::before { content: ""; position: absolute; inset: 0 0 auto; height: 120px; pointer-events: none; background: radial-gradient(60% 100% at 12% 0%, rgba(var(--hue), .10), transparent 70%); }
+.ag > * { position: relative; }
+.ag .ag-ic { color: rgb(var(--hue)); border-color: rgba(var(--hue), .32); background: radial-gradient(120% 120% at 30% 20%, rgba(var(--hue), .22), rgba(var(--hue), .05) 60%), $deep; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 24px -12px rgba(var(--hue), .55); }
+.ag-ask { background: rgba(var(--hue), .07); border-color: rgba(var(--hue), .2); }
+.ag-ask span { color: rgb(var(--hue)); }
+.ag:hover { border-color: rgba(var(--hue), .35); }
+
+.cx-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.cx-head .cx-tag { margin: 0; }
+.cx-ic { width: 48px; height: 48px; } .cx-ic svg { width: 24px; height: 24px; }
+.cx:nth-child(2) .cx-ic { --hue: 127, 214, 200; }
+.cx:nth-child(2) .cx-tag { background: #7fd6c8; }
+
+.tiles li { position: relative; }
+.tl-ic { width: 38px; height: 38px; margin-bottom: 14px; border-radius: 10px; } .tl-ic svg { width: 19px; height: 19px; }
+.tiles li:nth-child(2) .tl-ic { --hue: 127, 214, 200; } .tiles li:nth-child(3) .tl-ic { --hue: 185, 224, 143; }
+.tl-ic.big { width: 52px; height: 52px; margin: 0; border-radius: 14px; } .tl-ic.big svg { width: 26px; height: 26px; }
+.llms { justify-content: flex-start; } .llms .llms-t { flex: 1; } .llms h2::before { display: none; }
+
+/* flow icons */
+.fl-node { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+.fl-node > :not(.fl-ic) { grid-column: 2; }
+.fl-ic { grid-row: 1 / span 2; align-self: start; width: 34px; height: 34px; border-radius: 10px; } .fl-ic svg { width: 17px; height: 17px; }
+.fl-door .fl-ic { --hue: 127, 214, 200; } .fl-actor .fl-ic { --hue: 141, 179, 245; } .fl-rows .fl-ic { --hue: 185, 224, 143; }
+.fl-rows { grid-template-columns: auto 1fr; } .fl-rows .fl-json, .fl-rows .fl-foot { grid-column: 1 / -1; }

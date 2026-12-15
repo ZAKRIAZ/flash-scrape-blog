@@ -5,7 +5,8 @@ description: Load Flash Scrape actors as MCP tools via the hosted Apify MCP serv
 permalink: /mcp/
 image: /assets/og/site.jpg
 dev: mcp
-heading: Flash Scrape as MCP tools
+heading: Flash Scrape as
+heading_em: MCP tools
 lead: 'Apify runs a hosted MCP server at <code>https://mcp.apify.com</code>. Its <code>tools</code> parameter picks which actors it loads, and each actor becomes its own tool, named <code>flash_scraper--&lt;actor&gt;</code>. Pick what you need and copy the config.'
 ---
 <section class="mcp-builder" aria-labelledby="b-h">
