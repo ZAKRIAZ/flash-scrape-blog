@@ -17,7 +17,8 @@ layout: default
     {%- if page.slug contains 'apify-2026' %}{% assign kind = "Comparisons" %}{% assign anchor = "#comparisons" %}{% else %}{% assign kind = "Guides" %}{% assign anchor = "#guides" %}{% endif %}
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "/" | relative_url }}">Blog</a><span aria-hidden="true">/</span><a href="{{ "/" | relative_url }}{{ anchor }}">{{ kind }}</a></nav>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flash Scrape Blog","item":"{{ "/" | absolute_url }}"},{"@type":"ListItem","position":2,"name":"{{ kind }}","item":"{{ "/" | absolute_url }}{{ anchor }}"},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":"{{ page.url | absolute_url }}"}]}</script>
-    <h1 class="post-title p-name">{{ page.title | escape }}</h1>
+    {%- assign pt = page.title | escape -%}{%- assign em = page.title_em -%}{%- if em == nil and page.title contains " on Apify in " -%}{%- assign em = page.title | remove_first: "Best " | split: " on Apify" | first -%}{%- endif -%}
+    <h1 class="post-title p-name">{% if em %}{% capture emh %}<em class="grad">{{ em | escape }}</em>{% endcapture %}{{ pt | replace_first: em, emh }}{% else %}{{ pt }}{% endif %}</h1>
     {%- if page.description %}<p class="post-desc">{{ page.description | escape }}</p>{% endif %}
     <p class="post-meta">
       {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}

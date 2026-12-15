@@ -222,6 +222,12 @@ layout: default
       <span class="cmp-go">Read the comparison <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a></li>
   {%- endfor %}
+    <li class="cmp-ask-li"><a class="cmp-ask" href="https://github.com/ZAKRIAZ/flash-scrape-blog/issues/new?title=Comparison%20request%3A%20&amp;body=Which%20scrapers%20or%20use%20case%20should%20we%20compare%3F" rel="noopener">
+      <span class="cmp-ask-plus" aria-hidden="true">+</span>
+      <h3>Want a <em class="grad">comparison</em>?</h3>
+      <p>Name a use case or a set of Apify Store actors. We read the public Store data, date it and rank by users, the same way as the others.</p>
+      <span class="cmp-go">Request one on GitHub <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a></li>
   </ol>
 </section>
 
