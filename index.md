@@ -40,7 +40,7 @@ layout: default
 <section class="story" id="story" aria-labelledby="story-h">
   <div class="story-stage">
     <div class="story-head">
-      <h2 id="story-h">From a page to a row</h2>
+      <h2 id="story-h">From a page <em class="grad">to a row</em></h2>
       <p>Scroll to watch one job posting become one row. The values are row 2 of the remote jobs run below; the markup is simplified.</p>
     </div>
     <div class="story-grid">
@@ -83,7 +83,7 @@ layout: default
 
 <section class="lineup" id="actors" aria-labelledby="actors-h">
   <div class="section-head">
-    <h2 id="actors-h">What we run</h2>
+    <h2 id="actors-h">What <em class="grad">we run</em></h2>
     <p>{{ site.data.agent_actors | size }} actors on the Apify Store · prices on each Store page</p>
   </div>
   <ul class="lu-grid">
@@ -101,7 +101,7 @@ layout: default
 
 <section class="runs" id="runs" aria-labelledby="runs-h">
   <div class="section-head">
-    <h2 id="runs-h">Open a recorded run</h2>
+    <h2 id="runs-h">Open a <em class="grad">recorded run</em></h2>
     <p>Rows from real runs, emails masked</p>
   </div>
   <figure class="run" aria-label="Rows from recorded Flash Scrape runs">
@@ -134,7 +134,7 @@ layout: default
 
 <section class="demos" aria-labelledby="demos-h">
   <div class="section-head">
-    <h2 id="demos-h">Watch a run</h2>
+    <h2 id="demos-h">Watch <em class="grad">a run</em></h2>
     <p>Real runs recorded in the Apify Console: the input, Save &amp; start, then the results. Waiting time is sped up and labelled</p>
   </div>
   <div class="demo-grid">
@@ -181,7 +181,7 @@ layout: default
 
 <section id="guides" aria-labelledby="guides-h">
   <div class="section-head">
-    <h2 id="guides-h">Guides</h2>
+    <h2 id="guides-h"><em class="grad">Guides</em></h2>
     <p><span class="num">{{ guides.size }}</span> guides with inputs you can run</p>
   </div>
   <ul class="guide-grid">
@@ -199,7 +199,7 @@ layout: default
 
 <section id="comparisons" aria-labelledby="comparisons-h">
   <div class="section-head">
-    <h2 id="comparisons-h">Comparisons</h2>
+    <h2 id="comparisons-h"><em class="grad">Comparisons</em></h2>
     <p><span class="num">{{ comparisons.size }}</span> dated comparisons of Apify Store actors</p>
   </div>
   <ol class="cmp-grid">

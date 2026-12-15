@@ -318,10 +318,15 @@
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('words-in'); io.unobserve(e.target); } else if (e.boundingClientRect.top < 0) { e.target.classList.add('words-in'); io.unobserve(e.target); } }); }, { threshold: .15 });
     document.querySelectorAll('.section-head h2, .story-head h2, .closing h2, .dev h2, .page-content .wrapper > h1').forEach(function (h) {
-      if (h.querySelector('*') || h.getBoundingClientRect().top < innerHeight * .85) return;
-      var words = h.textContent.trim().split(/\s+/);
+      if (h.querySelector('*:not(em.grad)') || h.getBoundingClientRect().top < innerHeight * .85) return;
+      var esc = function (w) { return w.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+      var parts = [], i = 0;
+      h.childNodes.forEach(function (n) {
+        if (n.nodeType === 3) n.textContent.trim().split(/\s+/).filter(Boolean).forEach(function (w) { parts.push('<span class="wr" aria-hidden="true"><span style="--i:' + (i++) + '">' + esc(w) + '</span></span>'); });
+        else parts.push('<span class="wr" aria-hidden="true"><span style="--i:' + (i++) + '"><em class="grad">' + esc(n.textContent.trim()) + '</em></span></span>');
+      });
       h.setAttribute('aria-label', h.textContent.trim());
-      h.innerHTML = words.map(function (w, i) { return '<span class="wr" aria-hidden="true"><span style="--i:' + i + '">' + w.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</span></span>'; }).join(' ');
+      h.innerHTML = parts.join(' ');
       io.observe(h);
     });
   }
