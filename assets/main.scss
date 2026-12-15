@@ -879,3 +879,5 @@ tr.sx-hit { outline-offset: -1px; }
 .mag { will-change: auto; }
 .js-motion .rv { transform: translateY(10px); transition-duration: .35s; transition-delay: calc(var(--d, 0s) * .5); }
 .wr > span { transition-duration: .5s; transition-delay: calc(var(--i) * 35ms); }
+.story { height: 230vh; }
+@media (max-width: 900px) { .sx-btn { display: none; } }
