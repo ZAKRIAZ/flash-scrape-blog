@@ -388,3 +388,83 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-copy]'); if (!b || !navigator.clipboard) return;
   navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { b.classList.add('ok'); setTimeout(function () { b.classList.remove('ok'); }, 1400); });
 });
+
+// Scrape this page: the blog runs its own scraper on whatever page you are reading
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'sx-btn';
+  btn.innerHTML = '<span class="sx-dot" aria-hidden="true"></span>Scrape this page<kbd>S</kbd>';
+  document.body.appendChild(btn);
+  var drawer, marked = [];
+  function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function tables() {
+    var tb = [].slice.call(document.querySelectorAll('main .post-content table')), rows = [];
+    tb.forEach(function (tab, ti) {
+      var hs = [].map.call(tab.querySelectorAll('thead th'), function (h) { var k = txt(h).toLowerCase(); return k === '#' ? 'rank' : k.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'col'; });
+      if (!hs.length) return;
+      tab.querySelectorAll('tbody tr').forEach(function (tr) {
+        var o = { table: ti + 1 }, cells = tr.querySelectorAll('td, th'), f = [];
+        cells.forEach(function (c, i) { o[hs[i] || 'col_' + i] = txt(c); if (i < 3 && hs[i] !== 'rank') f.push([c, hs[i]]); });
+        rows.push({ o: o, el: tr, f: f });
+      });
+    });
+    return rows;
+  }
+  function collect() {
+    var rows = [], main = document.querySelector('main');
+    main.querySelectorAll('a.guide, a.cmp, a.lu, article.ag').forEach(function (c) {
+      var link = c.tagName === 'A' ? c : c.querySelector('h3 a');
+      var title = c.querySelector('h3, .lu-name'), date = c.querySelector('time');
+      var kind = c.classList.contains('guide') ? 'guide' : c.classList.contains('cmp') ? 'comparison' : 'actor';
+      if (c.closest('[hidden]') || !link) return;
+      rows.push({ type: kind, title: txt(title), date: date ? date.getAttribute('datetime').slice(0, 10) : '', url: link.href, el: c, f: [[title, 'title'], [date, 'date']] });
+    });
+    if (!rows.length) main.querySelectorAll('h2[id], h3[id]').forEach(function (h) {
+      rows.push({ type: h.tagName === 'H2' ? 'section' : 'subsection', title: txt(h), date: '', url: location.href.split('#')[0] + '#' + h.id, el: h, f: [[h, 'title']] });
+    });
+    return rows;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function clear() { marked.forEach(function (m) { m.removeAttribute('data-sx'); m.classList.remove('sx-hit'); }); marked = []; document.documentElement.classList.remove('sx-on'); }
+  function close() { clear(); if (drawer) { drawer.classList.remove('open'); var d = drawer; setTimeout(function () { d.remove(); }, 300); drawer = null; } btn.focus({ preventScroll: true }); }
+  function run() {
+    if (drawer) return close();
+    var t0 = performance.now(), tr = tables(), rows = tr.length ? tr : collect();
+    document.documentElement.classList.add('sx-on');
+    var beam = document.createElement('div'); beam.className = 'sx-beam'; document.body.appendChild(beam);
+    setTimeout(function () { beam.remove(); }, reduce ? 0 : 1300);
+    rows.forEach(function (r, i) {
+      setTimeout(function () {
+        r.el.classList.add('sx-hit'); marked.push(r.el);
+        r.f.forEach(function (p) { if (p[0]) { p[0].setAttribute('data-sx', p[1]); marked.push(p[0]); } });
+      }, reduce ? 0 : 120 + i * 40);
+    });
+    var ms = (performance.now() - t0).toFixed(1);
+    var data = rows.map(function (r) { return r.o || { type: r.type, title: r.title, date: r.date, url: r.url }; });
+    var cols = data.length ? Object.keys(data.reduce(function (a, r) { Object.keys(r).forEach(function (k) { a[k] = 1; }); return a; }, {})).filter(function (k) { return k !== 'table' || tr.length && document.querySelectorAll('main .post-content table').length > 1; }) : ['title'];
+    drawer = document.createElement('section'); drawer.className = 'sx-drawer'; drawer.setAttribute('aria-label', 'Rows scraped from this page');
+    drawer.style.setProperty('--cols', cols.length);
+    drawer.innerHTML = '<div class="sx-bar"><span>flash_scraper / <b>this-page</b></span><span class="sx-ok"><i></i>Run succeeded · <b>' + rows.length + '</b> rows · ' + ms + ' ms</span>' +
+      '<span class="sx-act"><button type="button" data-a="json">Copy JSON</button><button type="button" data-a="csv">Download CSV</button><button type="button" data-a="x" aria-label="Close">Esc</button></span></div>' +
+      '<div class="sx-tbl"><div class="sx-tr sx-th">' + cols.map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>' +
+      data.map(function (r, i) { return '<div class="sx-tr" style="--i:' + i + '">' + cols.map(function (c) { var v = r[c] == null || r[c] === '' ? '–' : String(r[c]); return '<span>' + esc(c === 'url' ? v.replace(location.origin, '') : v) + '</span>'; }).join('') + '</div>'; }).join('') + '</div>';
+    document.body.appendChild(drawer);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { drawer.classList.add('open'); }); });
+    drawer.addEventListener('click', function (e) {
+      var a = e.target.closest('button'); if (!a) return;
+      if (a.dataset.a === 'x') return close();
+      if (a.dataset.a === 'json') navigator.clipboard && navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(function () { a.textContent = 'Copied'; setTimeout(function () { a.textContent = 'Copy JSON'; }, 1400); });
+      if (a.dataset.a === 'csv') {
+        var csv = cols.join(',') + '\n' + data.map(function (r) { return cols.map(function (c) { return '"' + String(r[c] == null ? '' : r[c]).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+        var u = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), l = document.createElement('a');
+        l.href = u; l.download = (location.pathname.split('/').filter(Boolean).pop() || 'flash-scrape') + '.csv'; l.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 500);
+      }
+    });
+  }
+  btn.addEventListener('click', run);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer) return close();
+    if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) run();
+  });
+})();
