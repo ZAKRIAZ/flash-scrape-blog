@@ -253,7 +253,7 @@
 // Cursor-follow glow on comparison cards
 (function () {
   if (matchMedia('(hover: none)').matches) return;
-  document.querySelectorAll('.cmp').forEach(function (c) {
+  document.querySelectorAll('.cmp, .guide, .dev-card').forEach(function (c) {
     c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
   });
 })();
@@ -376,4 +376,47 @@
   b.addEventListener('click', open);
   var bar = document.querySelector('.topics');
   if (bar) bar.addEventListener('click', function (e) { if (e.target.closest('button')) open(); });
+})();
+
+// Creative pass 2026-12-15
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, hover = !matchMedia('(hover: none)').matches;
+  var G = '<>/{}[]=+:;"$#@01';
+  var rg = function () { return G[Math.random() * G.length | 0]; };
+
+  // 1) Section titles decode from scraped glyphs when they enter the view
+  var hs = document.querySelectorAll('.section-head h2, .story-head h2, .closing h2, .nf h1');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        var h = e.target, w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], nd;
+        while ((nd = w.nextNode())) if (nd.nodeValue.trim()) nodes.push({ n: nd, t: nd.nodeValue });
+        var total = nodes.reduce(function (s, x) { return s + x.t.length; }, 0), t0 = performance.now(), D = 750;
+        (function step(now) {
+          var k = Math.min(1, (now - t0) / D), done = Math.floor(k * total), c = 0;
+          nodes.forEach(function (x) { var o = ''; for (var i = 0; i < x.t.length; i++, c++) o += c < done || x.t[i] === ' ' ? x.t[i] : rg(); x.n.nodeValue = o; });
+          if (k < 1) requestAnimationFrame(step); else nodes.forEach(function (x) { x.n.nodeValue = x.t; });
+        })(t0);
+      });
+    }, { threshold: .6 });
+    hs.forEach(function (h) { if (!h.getAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.trim()); io.observe(h); });
+  }
+
+  // 2) Footer wordmark: letters near the cursor flip to data glyphs, then settle back
+  var mk = document.querySelector('.ft-mark span');
+  if (mk && hover && !reduce) {
+    var word = mk.textContent; mk.textContent = '';
+    var spans = word.split('').map(function (ch) { var s = document.createElement('i'); s.textContent = ch; s.dataset.c = ch; mk.appendChild(s); return s; });
+    var busy = new WeakMap();
+    mk.parentNode.addEventListener('pointermove', function (e) {
+      spans.forEach(function (s) {
+        if (s.dataset.c === ' ' || busy.get(s)) return;
+        var r = s.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        if (dx * dx + dy * dy > 90 * 90) return;
+        busy.set(s, 1); s.classList.add('gl'); var k = 0;
+        var iv = setInterval(function () { s.textContent = rg(); if (++k > 5) { clearInterval(iv); s.textContent = s.dataset.c; s.classList.remove('gl'); setTimeout(function () { busy.delete(s); }, 250); } }, 55);
+      });
+    });
+  }
 })();
