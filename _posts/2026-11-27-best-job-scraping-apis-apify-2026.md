@@ -1,12 +1,14 @@
 ---
 layout: post
-title: "Best Job Scraping APIs on Apify in 2026, Compared"
-description: "Eight job scraping APIs on the Apify Store, ordered by total users on 2026-11-27: what each covers, listed prices and users. One of them is ours."
+title: "Best Job Listings Scraper APIs on Apify in 2026, Compared"
+description: "Eight job listings scraper APIs on the Apify Store for LinkedIn, Indeed, Naukri, Google Jobs and career sites, with listed prices and users on 2026-11-27."
 image: /assets/og/best-job-scraping-apis-apify-2026.jpg
 date: 2026-11-27
-last_modified_at: 2026-12-08
-tags: [job scraping, job scraping api, linkedin jobs, indeed jobs, glassdoor jobs, apify, comparison]
+last_modified_at: 2026-12-15
+tags: [job scraping, job scraping api, job listings scraper api, linkedin jobs, indeed jobs, glassdoor jobs, apify, comparison]
 faq:
+  - q: "What is a job listings scraper API?"
+    a: "It is a scraper you call by API that returns job postings from job boards or company career sites as structured rows instead of web pages. On the Apify Store each one is an actor: you send an input such as a search term and location through the Apify API, and read the postings back as JSON, CSV or Excel."
   - q: "What is the most-used job scraping API on Apify?"
     a: "Among the job actors our ten Store searches returned, it is Linkedin Jobs Scraper, with 184,649 total users and 13,008 in the last 30 days on 2026-11-27."
   - q: "How much do job scraping APIs on Apify cost?"
@@ -19,9 +21,11 @@ faq:
     a: "This blog covers our actors, so we compare ours on the same facts as the others. On 2026-11-27 it listed 214 total users, too few to lead the several-boards group, so it comes last and is marked as ours."
 ---
 
+A job listings scraper API returns job postings from boards such as LinkedIn and Indeed, or from company career sites, as rows you can call from code. On the Apify Store each one is an actor you start through the Apify API, then read the postings back as JSON or CSV. This page compares eight of them on the Apify Store: the most-used actor for each job source on 2026-11-27, plus ours, with listed prices and user counts.
+
 **Disclosure:** we built and maintain one of the eight actors compared here, [Job Board Scraper](https://apify.com/flash_scraper/multi-jobboard-scraper). It does not qualify under the selection rule below, so it is listed last and marked as ours. The other seven were chosen and ordered by total users, and each is described only with what its own Apify Store listing says. Every user count, rating and price was read from the public Apify Store API on 2026-11-27.
 
-## How did we pick these job scraping APIs?
+## How did we pick these job listings scraper APIs?
 
 We ran ten job-related searches on the public Apify Store API on 2026-11-27 and saved every response. From the results we kept actors whose own listing says they return job postings, grouped them by the job source each listing names, took the most-used actor in each group by total users, then kept the seven most-used of those.
 
