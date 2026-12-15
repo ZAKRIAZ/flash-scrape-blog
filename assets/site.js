@@ -357,9 +357,9 @@
 
 // Mark the topic bar when it is stuck under the header
 (function () {
-  var bar = document.querySelector('.topics'); if (!bar || !('IntersectionObserver' in window)) return;
-  var sent = document.createElement('div'); sent.style.cssText = 'height:1px;margin-top:-1px'; bar.parentNode.insertBefore(sent, bar);
-  new IntersectionObserver(function (es) { bar.classList.toggle('stuck', !es[0].isIntersecting && es[0].boundingClientRect.top < 70); }, { rootMargin: '-65px 0px 0px 0px' }).observe(sent);
+  var bar = document.querySelector('.topics'); if (!bar) return;
+  var tick = false, check = function () { tick = false; var top = parseFloat(getComputedStyle(bar).top) || 64, r = bar.getBoundingClientRect().top; bar.classList.toggle('stuck', Math.abs(r - top) < 1 && scrollY > 0); };
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true }); addEventListener('resize', check); check();
 })();
 
 // "On this page" fades out before it can overlap the footer

@@ -577,6 +577,7 @@ kbd { font: 500 11.5px $mono; padding: 2px 6px; border-radius: 5px; border: 1px 
 
 // Motion 2: sliding indicators, word reveals, magnetic buttons
 .has-ind { position: relative; isolation: isolate; }
+.topics.has-ind { position: sticky; }
 .ind { position: absolute; z-index: -1; left: 0; top: 0; border-radius: 8px; background: $ink; pointer-events: none; opacity: 0;
   transition: transform .42s cubic-bezier(.2, .9, .25, 1.15), width .42s cubic-bezier(.2, .9, .25, 1.15), height .3s $ease, opacity .2s $ease; }
 .ind.ready { opacity: 1; }
@@ -625,8 +626,8 @@ body::after { z-index: -2; background:
 @media (max-width: 560px) { .ft-up { margin-left: 0; } .site-footer { padding-top: 56px; } }
 
 // Topic bar: solid, flush under the header, never shows content through or around it
-.topics { top: 64px; background: $bg; box-shadow: 0 -10px 0 0 $bg, 0 14px 22px -10px rgba(0, 0, 0, .6); }
-.topics.stuck { border-radius: 0 0 14px 14px; border-top-color: transparent; }
+.topics { top: 64px; background: $bg; transition: border-radius .15s $ease, box-shadow .15s $ease; }
+.topics.stuck { border-radius: 0 0 14px 14px; border-top-color: transparent; box-shadow: 0 -10px 0 0 $bg, 0 14px 22px -10px rgba(0, 0, 0, .6); }
 #guides, #comparisons { scroll-margin-top: 150px; }
 @media (max-width: 900px) { .topics { top: 64px; } }
 
