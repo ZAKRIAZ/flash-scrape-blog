@@ -713,3 +713,5 @@ body::after { z-index: -2; background:
 .hero-stats div:nth-child(2) dt { background-image: linear-gradient(100deg, #9fe0c8 0%, #d9ef9e 60%, #8db3f5 130%); }
 .hero-stats div:nth-child(3) dt { background-image: linear-gradient(100deg, #d9ef9e 0%, #9fe0c8 50%, #8db3f5 100%); }
 @media (prefers-reduced-motion: reduce) { .scene::before { animation: none; } }
+// Hero bottom melts into the page grid instead of ending in a hard line
+.scene { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent 100%); }
