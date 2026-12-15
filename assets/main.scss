@@ -825,3 +825,10 @@ body::after { z-index: -2; background:
 .ag-id.ok { color: $ink; }
 .ag-id.ok code::after { content: " · copied"; color: $ink-3; }
 @media (max-width: 640px) { .rc-bar { height: auto; padding: 10px 16px; font-size: 11.5px; } }
+
+/* gradient title words + hand-drawn underline (Shawn likes these) */
+.grad { font-style: normal; background: linear-gradient(95deg, #8db3f5 0%, #7fd6c8 55%, #b9e08f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dv-hero h1 { font-size: 60px; line-height: 1.04; letter-spacing: -.04em; }
+.h-em { position: relative; display: inline-block; white-space: nowrap; padding-bottom: .06em; }
+.h-em .swoosh { position: absolute; left: 0; right: 0; bottom: -.16em; width: 100%; height: .3em; }
+@media (max-width: 640px) { .dv-hero h1 { font-size: 42px; } .h-em { white-space: normal; } }

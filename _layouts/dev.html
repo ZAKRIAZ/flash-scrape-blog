@@ -5,7 +5,7 @@ layout: default
   <header class="dv-hero">
     <div class="dv-hero-text">
       <p class="dv-eyebrow">Developers</p>
-      <h1>{{ page.heading | default: page.title }}{% if page.heading_em %} {{ page.heading_em }}{% endif %}</h1>
+      <h1>{{ page.heading | default: page.title }}{% if page.heading_em %} <span class="h-em"><em class="grad">{{ page.heading_em }}</em><svg class="swoosh" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="swg" x1="0" x2="1"><stop offset="0" stop-color="#8db3f5"/><stop offset=".55" stop-color="#7fd6c8"/><stop offset="1" stop-color="#b9e08f"/></linearGradient></defs><path d="M3 13C60 5 140 3 297 9" fill="none" stroke="url(#swg)" stroke-width="3.5" stroke-linecap="round"/></svg></span>{% endif %}</h1>
       <p class="dv-lead">{{ page.lead }}</p>
       {% include dev_nav.html on=page.dev %}
     </div>

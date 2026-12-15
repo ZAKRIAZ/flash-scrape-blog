@@ -10,7 +10,7 @@ heading_em: clean web data
 lead: 'An AI agent can run any Flash Scrape actor as a tool and read the rows it returns. Connect it once through the <a href="/flash-scrape-blog/mcp/">Apify MCP server</a>, or call the <a href="/flash-scrape-blog/api/">Apify API</a> from your own code. Runs use your Apify account, and each actor''s Pricing tab on its Store page is the authoritative price.'
 ---
 <section class="dv-sec" aria-labelledby="pick">
-  <div class="dv-sec-head"><h2 id="pick">Which actor for which task</h2><p>Ask in plain words. The agent picks the tool and fills the input</p></div>
+  <div class="dv-sec-head"><h2 id="pick">Which actor for <em class="grad">which task</em></h2><p>Ask in plain words. The agent picks the tool and fills the input</p></div>
   <div class="ag-grid">
   {%- for a in site.data.agent_actors %}
     <article class="ag">
@@ -27,7 +27,7 @@ lead: 'An AI agent can run any Flash Scrape actor as a tool and read the rows it
 </section>
 
 <section class="dv-sec" aria-labelledby="setup">
-  <div class="dv-sec-head"><h2 id="setup">Two ways to connect</h2><p>Same actors, same rows</p></div>
+  <div class="dv-sec-head"><h2 id="setup">Two ways <em class="grad">to connect</em></h2><p>Same actors, same rows</p></div>
   <div class="cx-grid">
     <a class="cx" href="{{ "/mcp/" | relative_url }}">
       <span class="cx-tag">MCP</span>
@@ -47,7 +47,7 @@ lead: 'An AI agent can run any Flash Scrape actor as a tool and read the rows it
 </section>
 
 <section class="dv-sec" aria-labelledby="cost">
-  <div class="dv-sec-head"><h2 id="cost">What a run costs and what the agent can do</h2></div>
+  <div class="dv-sec-head"><h2 id="cost">What a run costs and <em class="grad">what the agent can do</em></h2></div>
   <ul class="tiles">
     <li><b>Billed to your account</b>Each run is billed to the Apify account that connects. The actor's Pricing tab shows the price per result for each plan.</li>
     <li><b>Only the tools you load</b>If you load only Flash Scrape actors, the agent can run only those.</li>
