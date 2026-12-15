@@ -81,6 +81,24 @@ layout: default
   </div>
 </section>
 
+<section class="lineup" id="actors" aria-labelledby="actors-h">
+  <div class="section-head">
+    <h2 id="actors-h">What we run</h2>
+    <p>{{ site.data.agent_actors | size }} actors on the Apify Store · prices on each Store page</p>
+  </div>
+  <ul class="lu-grid">
+  {%- for a in site.data.agent_actors %}
+    <li><a class="lu" href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener">
+      {%- if a.sources %}<span class="src-chips">{% for s in a.sources %}{% assign k = s | downcase %}<span class="chip">{% if site.data.source_icons[k] %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ site.data.source_icons[k] }}"/></svg>{% endif %}{{ s }}</span>{% endfor %}</span>{% endif %}
+      <span class="lu-name">{{ a.name }}</span>
+      <span class="lu-ret">{{ a.returns }}</span>
+      <span class="lu-go">Open on Apify <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a></li>
+  {%- endfor %}
+  </ul>
+  <p class="lu-note">The pricing tab on each actor's Store page is the authoritative price. Read <a href="{{ "/about/" | relative_url }}">how we write</a>, or follow new posts <a href="{{ "/feed.xml" | relative_url }}">via RSS</a>.</p>
+</section>
+
 <section class="runs" id="runs" aria-labelledby="runs-h">
   <div class="section-head">
     <h2 id="runs-h">Open a recorded run</h2>
@@ -207,10 +225,5 @@ layout: default
   </ol>
 </section>
 
-<section class="closing">
-  <h2>Prices live on the Store page</h2>
-  <p>The pricing tab on each actor's Store page is the authoritative price. Read <a href="{{ "/about/" | relative_url }}">how we write</a>, or follow new posts <a href="{{ "/feed.xml" | relative_url }}">via RSS</a>.</p>
-  <a class="btn btn-primary" href="https://apify.com/flash_scraper" rel="noopener">Open Flash Scrape on Apify</a>
-</section>
 
 <script src="{{ "/assets/glyphs.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>
