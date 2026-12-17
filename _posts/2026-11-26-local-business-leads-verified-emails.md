@@ -55,7 +55,7 @@ Email coverage varies too, because many US small businesses publish only a phone
 |---|---|
 | Dentists, Austin, Texas | 32% |
 | Roofing contractors, Dallas, TX | 48% (24 of 25 rows from outside the city) |
-| Restaurants, London, UK | 92% |
+| Restaurants, London, UK | 96% |
 
 For agency work:
 
