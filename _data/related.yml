@@ -4,6 +4,10 @@
 # is skipped, so a renamed post never prints a broken link.
 
 # Jobs
+daily-new-jobs-google-sheets-n8n:
+  - linkedin-indeed-glassdoor-jobs-one-csv
+  - clay-hiring-signals-creator-emails-apify
+  - best-job-scraping-apis-apify-2026
 linkedin-indeed-glassdoor-jobs-one-csv:
   - linkedin-jobs-scrapers-apify-2026
   - indeed-jobs-scrapers-apify-2026
