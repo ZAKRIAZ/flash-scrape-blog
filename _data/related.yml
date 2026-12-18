@@ -78,3 +78,9 @@ remote-hybrid-onsite-jobs-scraper:
   - best-remote-job-scrapers-apify-2026
   - linkedin-indeed-glassdoor-jobs-one-csv
   - daily-new-jobs-google-sheets-n8n
+
+# Migrating from other job actors
+migrate-linkedin-jobs-scraper-apify:
+  - linkedin-jobs-scrapers-apify-2026
+  - indeed-jobs-scrapers-apify-2026
+  - linkedin-indeed-glassdoor-jobs-one-csv
