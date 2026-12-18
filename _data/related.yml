@@ -34,6 +34,10 @@ best-glassdoor-scrapers-apify-2026:
   - linkedin-indeed-glassdoor-jobs-one-csv
 
 # Creator emails
+youtube-creator-emails-by-country:
+  - find-youtube-tiktok-creator-emails
+  - best-youtube-email-scrapers-apify-2026
+  - clay-hiring-signals-creator-emails-apify
 find-youtube-tiktok-creator-emails:
   - best-youtube-email-scrapers-apify-2026
   - best-tiktok-email-scrapers-apify-2026
@@ -68,3 +72,9 @@ best-shopify-scrapers-apify-2026:
   - best-lead-scraping-apis-apify-2026
   - best-email-finder-apis-apify-2026
   - best-google-maps-scrapers-apify-2026
+
+# Remote, hybrid and on-site jobs
+remote-hybrid-onsite-jobs-scraper:
+  - best-remote-job-scrapers-apify-2026
+  - linkedin-indeed-glassdoor-jobs-one-csv
+  - daily-new-jobs-google-sheets-n8n
