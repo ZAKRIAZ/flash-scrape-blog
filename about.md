@@ -1,6 +1,6 @@
 ---
 layout: page
-title: About
+title: About Flash Scrape
 description: Who writes the Flash Scrape Blog, what it covers and the editorial rules every post follows.
 permalink: /about/
 ---

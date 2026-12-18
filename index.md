@@ -96,7 +96,7 @@ layout: default
     </a></li>
   {%- endfor %}
   </ul>
-  <p class="lu-note">The pricing tab on each actor's Store page is the authoritative price. Read <a href="{{ "/about/" | relative_url }}">how we write</a>, or follow new posts <a href="{{ "/feed.xml" | relative_url }}">via RSS</a>.</p>
+  <p class="lu-note">The pricing tab on each actor's Store page is the authoritative price. See <a href="{{ "/tools/" | relative_url }}">what each actor does</a>, read <a href="{{ "/about/" | relative_url }}">how we write</a>, or follow new posts <a href="{{ "/feed.xml" | relative_url }}">via RSS</a>.</p>
 </section>
 
 <section class="runs" id="runs" aria-labelledby="runs-h">

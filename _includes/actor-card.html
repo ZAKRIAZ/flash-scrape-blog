@@ -1,0 +1,41 @@
+{%- comment -%}
+  Actor card(s) for the end of a post. include.ids: actor ids from _data/tools.yml.
+  include.kind: "Guides" or "Comparisons" (sets the label). With no known id it prints
+  the general card that links to the publisher page.
+  Facts come from _data/tools.yml, which quotes each actor's README. No prices.
+{%- endcomment -%}
+{%- assign shown = 0 -%}
+{%- capture cards -%}
+{%- for id in include.ids -%}
+  {%- assign a = site.data.tools | where: "id", id | first -%}
+  {%- if a -%}
+  {%- assign shown = shown | plus: 1 -%}
+  <article class="ac">
+    <p class="ac-label">{% if forloop.first %}{% if include.kind == "Comparisons" %}Our actor in this comparison{% else %}The actor in this guide{% endif %}{% else %}Also used here{% endif %}</p>
+    <h2 class="ac-name"><a href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener">{{ a.name }}</a></h2>
+    <p class="ac-src">{{ a.sources | join: " · " }}</p>
+    <p class="ac-sum">{{ a.summary }}</p>
+    {%- if a.measured %}<p class="ac-run">{{ a.measured }}</p>{% endif %}
+    <div class="ac-cta">
+      <a class="btn btn-primary" href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener">Open on Apify Store <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      {%- if a.examples and a.examples.size > 0 %}
+      <a class="btn" href="{{ a.examples[0].url }}" rel="noopener">Try a ready task</a>
+      {%- endif %}
+    </div>
+  </article>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 %}
+<aside class="acs{% if shown > 1 %} acs-2{% endif %}" aria-label="Run it on your own data">
+  {{ cards }}
+  <p class="acs-note">Runs use your own Apify account; the Pricing tab on each Store page is the authoritative price. <a href="{{ "/tools/" | relative_url }}">See all our actors</a></p>
+</aside>
+{%- else %}
+<aside class="closing closing-post">
+  <h2>Run it on your own data</h2>
+  <p>Every Flash Scrape actor runs on Apify with your own account. The Store page has the live price and an input you can try.</p>
+  <a class="btn btn-primary" href="https://apify.com/flash_scraper" rel="noopener">Browse Flash Scrape actors</a>
+  <p class="closing-more"><a href="{{ "/tools/" | relative_url }}">What each actor does</a></p>
+</aside>
+{%- endif %}

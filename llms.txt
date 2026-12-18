@@ -14,6 +14,13 @@ Flash Scrape is a publisher on the Apify Store: https://apify.com/flash_scraper.
 {% for post in site.posts -%}
 - [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description }} Published {{ post.date | date: "%Y-%m-%d" }}{% if post.last_modified_at %}, updated {{ post.last_modified_at | date: "%Y-%m-%d" }}{% endif %}.
 {% endfor %}
+## Actors
+
+What each actor does, from its README. Store page = README, input form and Pricing tab. Full list: {{ "/tools/" | absolute_url }}
+
+{% for a in site.data.tools -%}
+- [{{ a.name }}](https://apify.com/flash_scraper/{{ a.id }}) (actor ID flash_scraper/{{ a.id }}): {{ a.summary }}
+{% endfor %}
 ## For agents, MCP and API
 
 - [For agents]({{ "/agents/" | absolute_url }}): which Flash Scrape actor fits which task, with an example prompt for each.

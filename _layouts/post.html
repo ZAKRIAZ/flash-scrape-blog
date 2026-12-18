@@ -8,13 +8,16 @@ layout: default
     an Organization author, and the theme's microdata typed the same author as a Person;
   - a visible "Updated" date when the post sets `last_modified_at` (the same key feeds
     the sitemap's lastmod and the JSON-LD dateModified);
-  - a "Related guides" list fed by _data/related.yml.
+  - a "Related guides" list fed by _data/related.yml (same-topic posts when a post has no entry);
+  - an actor card for the post's actor(s) from _data/post_actors.yml + _data/tools.yml,
+    and a link to that actor under "On this page" on wide screens.
 {%- endcomment -%}
 <div class="progress" aria-hidden="true"><i></i></div>
 <article class="post h-entry">
 
   <header class="post-header">
     {%- if page.slug contains 'apify-2026' %}{% assign kind = "Comparisons" %}{% assign anchor = "#comparisons" %}{% else %}{% assign kind = "Guides" %}{% assign anchor = "#guides" %}{% endif %}
+    {%- assign sl = page.slug -%}{%- if sl contains 'job' or sl contains 'linkedin' or sl contains 'indeed' or sl contains 'glassdoor' or sl contains 'remote' -%}{%- assign topic = 'jobs' -%}{%- elsif sl contains 'youtube' or sl contains 'creator' or sl contains 'tiktok' or sl contains 'instagram' -%}{%- assign topic = 'creators' -%}{%- elsif sl contains 'shopify' or sl contains 'store' -%}{%- assign topic = 'stores' -%}{%- else -%}{%- assign topic = 'leads' -%}{%- endif -%}
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "/" | relative_url }}">Blog</a><span aria-hidden="true">/</span><a href="{{ "/" | relative_url }}{{ anchor }}">{{ kind }}</a></nav>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flash Scrape Blog","item":"{{ "/" | absolute_url }}"},{"@type":"ListItem","position":2,"name":"{{ kind }}","item":"{{ "/" | absolute_url }}{{ anchor }}"},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":"{{ page.url | absolute_url }}"}]}</script>
     {%- assign pt = page.title | escape -%}{%- assign em = page.title_em -%}{%- if em == nil and page.title contains " on Apify in " -%}{%- assign em = page.title | remove_first: "Best " | split: " on Apify" | first -%}{%- endif -%}
@@ -29,19 +32,30 @@ layout: default
     </p>
   </header>
 
-  <nav class="toc" aria-label="On this page" hidden><p>On this page</p><ol></ol></nav>
+  {%- assign actors = site.data.post_actors[page.slug] | default: "" -%}
+  {%- assign main_actor = nil -%}{%- if actors.size > 0 -%}{%- assign main_actor = site.data.tools | where: "id", actors[0] | first -%}{%- endif %}
+  <nav class="toc" aria-label="On this page" hidden><p>On this page</p><ol></ol>
+    {%- if main_actor %}
+    <div class="toc-actor"><p>{% if kind == "Comparisons" %}Our actor here{% else %}The actor in this guide{% endif %}</p><a href="https://apify.com/flash_scraper/{{ main_actor.id }}" rel="noopener">{{ main_actor.name }} <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span>Opens on the Apify Store</span></div>
+    {%- endif %}
+  </nav>
 
   <div class="post-content e-content">
     {{ content }}
   </div>
 
-  <aside class="closing closing-post">
-    <h2>Run it on your own data</h2>
-    <p>Every Flash Scrape actor runs on Apify with your own account. The Store page has the live price and an input you can try.</p>
-    <a class="btn btn-primary" href="https://apify.com/flash_scraper" rel="noopener">Browse Flash Scrape actors</a>
-  </aside>
+  {% include actor-card.html ids=actors kind=kind %}
 
   {%- assign related = site.data.related[page.slug] -%}
+  {%- if related == nil or related.size == 0 -%}
+    {%- comment -%} No hand-picked list: up to three other posts on the same topic, newest first {%- endcomment -%}
+    {%- assign related = "" | split: "" -%}
+    {%- for p in site.posts -%}
+      {%- if p.url == page.url or related.size >= 3 -%}{%- continue -%}{%- endif -%}
+      {%- assign ps = p.slug -%}{%- if ps contains 'job' or ps contains 'linkedin' or ps contains 'indeed' or ps contains 'glassdoor' or ps contains 'remote' -%}{%- assign pt2 = 'jobs' -%}{%- elsif ps contains 'youtube' or ps contains 'creator' or ps contains 'tiktok' or ps contains 'instagram' -%}{%- assign pt2 = 'creators' -%}{%- elsif ps contains 'shopify' or ps contains 'store' -%}{%- assign pt2 = 'stores' -%}{%- else -%}{%- assign pt2 = 'leads' -%}{%- endif -%}
+      {%- if pt2 == topic -%}{%- assign related = related | push: ps -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
   {%- if related and related.size > 0 %}
   <section class="related-guides" aria-labelledby="related-guides">
     <h2 id="related-guides">Related guides</h2>

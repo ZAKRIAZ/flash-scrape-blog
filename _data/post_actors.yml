@@ -1,0 +1,26 @@
+# Which of our actors (ids from _data/tools.yml) each post is about, printed as the
+# actor card at the end of the post and in the desktop sidebar under "On this page".
+# Key: the post's slug. Value: up to two actor ids, the main one first.
+# A post missing here, or an id missing from tools.yml, falls back to the
+# general "Browse Flash Scrape actors" card, so nothing breaks.
+
+# Guides
+find-youtube-tiktok-creator-emails: [creator-leads-scraper]
+youtube-creator-emails-by-country: [creator-leads-scraper]
+linkedin-indeed-glassdoor-jobs-one-csv: [multi-jobboard-scraper]
+remote-hybrid-onsite-jobs-scraper: [multi-jobboard-scraper]
+daily-new-jobs-google-sheets-n8n: [multi-jobboard-scraper]
+migrate-linkedin-jobs-scraper-apify: [multi-jobboard-scraper]
+local-business-leads-verified-emails: [local-business-leads]
+clay-hiring-signals-creator-emails-apify: [multi-jobboard-scraper, creator-leads-scraper]
+
+# Comparisons: our own entry in each
+best-job-scraping-apis-apify-2026: [multi-jobboard-scraper]
+best-glassdoor-scrapers-apify-2026: [multi-jobboard-scraper]
+indeed-jobs-scrapers-apify-2026: [multi-jobboard-scraper]
+linkedin-jobs-scrapers-apify-2026: [linkedin-jobs-scraper]
+best-remote-job-scrapers-apify-2026: [remote-job-aggregator]
+best-youtube-email-scrapers-apify-2026: [creator-leads-scraper]
+best-tiktok-email-scrapers-apify-2026: [creator-leads-scraper]
+best-lead-scraping-apis-apify-2026: [local-business-leads, creator-leads-scraper]
+best-shopify-scrapers-apify-2026: [shopify-store-scraper]

@@ -235,11 +235,14 @@
     if (!frame.gp) frame.gp = ctx.createPattern(grain, 'repeat'); ctx.fillStyle = frame.gp; ctx.fillRect(0, 0, W, H);
   }
 
+  // Phones and tablets (no hover, so no lens effects) redraw the idle drift at 12 fps instead of 20:
+  // the look is the same, the main thread is busy 40% less often (2026-12-18 page-speed pass).
+  var IDLE_MS = matchMedia('(hover: none)').matches ? 1000 / 12 : 1000 / 20;
   var scrolledAt = 0; addEventListener('scroll', function () { scrolledAt = performance.now(); }, { passive: true });
   function loop(now) {
     if (!running) return;
     var hot = lens.on || ripples.length || bursts.length || sparks.length || cap;
-    if (now - scrolledAt > 180 && now - last > (hot ? 1000 / 62 : 1000 / 20)) { last = now; frame(now); }
+    if (now - scrolledAt > 180 && now - last > (hot ? 1000 / 62 : IDLE_MS)) { last = now; frame(now); }
     requestAnimationFrame(loop);
   }
 

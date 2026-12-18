@@ -1,0 +1,95 @@
+# The actors listed on /tools/, in the order shown, and the actor card printed under
+# each post (_includes/actor-card.html, mapped by _data/post_actors.yml).
+# Every line is taken from the actor's own README in flash-scrape/actors/<id>/README.md
+# (read 2026-12-18). No prices here on purpose: the Store page's Pricing tab is the
+# authoritative price. A measured line keeps the date its README gives.
+- id: multi-jobboard-scraper
+  name: Job Scraper API
+  category: Jobs
+  sources: [LinkedIn, Indeed, Glassdoor]
+  summary: One search across LinkedIn, Indeed and Glassdoor returns one deduplicated row per role, with company, location and salary where the posting publishes one. No login or API key.
+  points:
+    - One row per role across boards, so the same job listed twice ships once
+    - Optional keyless boards in the same run, such as Remotive, Jobicy and Hacker News
+    - Repeat runs can deliver only new postings, for a daily job feed
+  measured: "Default form, private test run on 2026-11-17: 60 rows (LinkedIn 20, Indeed 20, Glassdoor 20) in 38 seconds, salary on 53 of 60"
+  examples:
+    - title: Daily new-jobs monitor
+      url: https://apify.com/flash_scraper/multi-jobboard-scraper/examples/new-jobs-daily-monitor
+    - title: Company careers pages
+      url: https://apify.com/flash_scraper/multi-jobboard-scraper/examples/watch-company-careers-pages
+  github: ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api
+- id: creator-leads-scraper
+  name: Creator Leads Scraper
+  category: Creators
+  sources: [YouTube, TikTok, Instagram]
+  summary: Find YouTube creators by keyword, or paste TikTok and Instagram handles. Each profile becomes one row with followers, bio, website, social links, a 0-100 lead score and any email the creator published, MX-checked.
+  points:
+    - Published emails only, from the bio, About page, video descriptions or the creator's own site, never guessed
+    - Follower band filters for micro-influencer searches on YouTube
+    - One table for all three platforms, no login, cookie or API key
+  measured: "Default form, private test run on 2026-10-01: 10 creators in 22 seconds, 4 with a published email"
+  examples:
+    - title: Fitness YouTube creators with emails
+      url: https://apify.com/flash_scraper/creator-leads-scraper/examples/fitness-youtube-creators-emails
+    - title: Gaming YouTubers
+      url: https://apify.com/flash_scraper/creator-leads-scraper/examples/gaming-youtubers-email-list
+  github: ZAKRIAZ/youtube-channel-email-scraper
+- id: local-business-leads
+  name: Local Business Leads
+  category: Leads and emails
+  sources: [OpenStreetMap]
+  summary: Turns a business category and a city into a lead list. It finds businesses on OpenStreetMap, reads each business's own website for emails, phones and social profiles, checks email domains for mail servers and scores every row 0-100.
+  points:
+    - No Google Maps scraping, and no API key, proxy or login
+    - Email domains checked over DNS (MX) by default, with a deliverability grade per email
+    - Can enrich a list of websites you already have
+  measured: "Default form (dentists in Austin, Texas), private test run on 2026-11-01: 25 businesses, phone on 25, email on 8, in 162 seconds"
+  examples:
+    - title: Local business leads with emails by category
+      url: https://apify.com/flash_scraper/local-business-leads/examples/find-local-business-leads
+  github: ZAKRIAZ/local-business-leads-scraper
+- id: remote-job-aggregator
+  name: Remote Jobs Scraper
+  category: Jobs
+  sources: [9 remote boards]
+  summary: One run reads RemoteOK, We Work Remotely, Working Nomads, DevITjobs US and UK, Remotive, Jobicy, Himalayas and the Hacker News "Who is hiring?" thread into one deduplicated feed of title, company, location, salary where published, date and link.
+  points:
+    - The same role on two boards ships once
+    - Filters for keyword, salary floor, seniority and country, plus visa and relocation flags
+    - Only new jobs on a schedule, with an optional Slack or Discord webhook
+  measured: "A maxItems 4000 run on 2026-11-24 returned 4,000 unique remote jobs from 5,397 unique postings"
+  examples:
+    - title: Daily new remote data analyst jobs alert
+      url: https://apify.com/flash_scraper/remote-job-aggregator/examples/remote-new-jobs-alert-data-analyst
+  github: ZAKRIAZ/remote-jobs-api
+- id: linkedin-jobs-scraper
+  name: LinkedIn Jobs Scraper
+  category: Jobs
+  sources: [LinkedIn]
+  summary: Scrape LinkedIn jobs by title and place, or from a pasted LinkedIn job search URL, and export them as CSV, JSON or Excel. 27 columns per job, including the full description and applicant count. No LinkedIn login, cookies or API key.
+  points:
+    - Paste a LinkedIn job search URL and its filters are kept
+    - Title, company and agency filters run before job pages are read, so dropped listings are not billed
+    - Only new postings on a schedule, with an optional webhook digest
+  examples:
+    - title: LinkedIn data analyst jobs in London to CSV
+      url: https://apify.com/flash_scraper/linkedin-jobs-scraper/examples/linkedin-data-analyst-jobs-london
+    - title: New LinkedIn product manager jobs alert
+      url: https://apify.com/flash_scraper/linkedin-jobs-scraper/examples/linkedin-new-pm-jobs-alert
+  github: ZAKRIAZ/linkedin-jobs-scraper
+- id: shopify-store-scraper
+  name: Shopify Scraper
+  category: Stores
+  sources: [Shopify]
+  summary: Exports a Shopify store's products, prices, SKUs and stock from its public products feed, one row per product or per variant. It can also find popular Shopify stores by niche keyword.
+  points:
+    - Price and stock monitor that returns only what changed after a baseline run
+    - Many stores in one run, a failing store is logged and skipped
+    - Prices pinned to one market so the currency does not change with the proxy IP
+  examples:
+    - title: Shopify stores by niche
+      url: https://apify.com/flash_scraper/shopify-store-scraper/examples/shopify-store-data-profile
+    - title: Shopify price monitor, daily changes only
+      url: https://apify.com/flash_scraper/shopify-store-scraper/examples/shopify-variants-sku-export
+  github: ZAKRIAZ/shopify-products-scraper

@@ -1,0 +1,69 @@
+---
+layout: default
+title: Flash Scrape actors on the Apify Store
+description: "What each Flash Scrape actor on the Apify Store does: LinkedIn, Indeed and Glassdoor jobs, remote jobs, creator emails, local business leads and Shopify catalogs."
+permalink: /tools/
+image: /assets/og/site.jpg
+---
+{%- comment -%}
+  Actor hub. Every line comes from _data/tools.yml, which quotes each actor's README.
+  The guides under each actor come from _data/post_actors.yml.
+{%- endcomment -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"Flash Scrape actors on the Apify Store","url":{{ page.url | absolute_url | jsonify }},"itemListElement":[
+{%- for a in site.data.tools -%}
+{"@type":"ListItem","position":{{ forloop.index }},"item":{"@type":"SoftwareApplication","@id":"https://apify.com/flash_scraper/{{ a.id }}","name":{{ a.name | jsonify }},"url":"https://apify.com/flash_scraper/{{ a.id }}","description":{{ a.summary | jsonify }},"applicationCategory":"DeveloperApplication","applicationSubCategory":"Web scraper","operatingSystem":"Web (Apify platform)","publisher":{"@type":"Organization","name":"Flash Scrape","url":"https://apify.com/flash_scraper"}{% if a.github %},"sameAs":["https://github.com/{{ a.github }}"]{% endif %}}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]}
+</script>
+
+<div class="tl">
+  <header class="tl-head">
+    <p class="dv-eyebrow">Actors</p>
+    <h1>What each actor does</h1>
+    <p class="tl-lead">Flash Scrape builds and maintains these actors on the Apify Store. Each one runs in the cloud on your own Apify account and returns rows you can export as CSV, JSON or Excel, or read through the API. The facts below come from each actor's README; the Pricing tab on its Store page is the authoritative price.</p>
+    <nav class="tl-jump" aria-label="Jump to an actor">
+      {%- for a in site.data.tools %}<a href="#{{ a.id }}">{{ a.name }}</a>{% endfor %}
+    </nav>
+  </header>
+
+  {%- for a in site.data.tools %}
+  {%- assign posts_for = "" | split: "" -%}
+  {%- for p in site.posts -%}{%- assign ids = site.data.post_actors[p.slug] -%}{%- if ids and ids contains a.id -%}{%- assign posts_for = posts_for | push: p -%}{%- endif -%}{%- endfor %}
+  <section class="tl-item" id="{{ a.id }}" aria-labelledby="{{ a.id }}-h">
+    <div class="tl-main">
+      <p class="tl-meta"><span>{{ a.category }}</span><span>{{ a.sources | join: " · " }}</span></p>
+      <h2 id="{{ a.id }}-h">{{ a.name }}</h2>
+      <p class="tl-sum">{{ a.summary }}</p>
+      <ul class="tl-points">
+        {%- for pt in a.points %}<li>{{ pt }}</li>{% endfor %}
+      </ul>
+      {%- if a.measured %}<p class="ac-run">{{ a.measured }}</p>{% endif %}
+      <div class="ac-cta">
+        <a class="btn btn-primary" href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener">Open on Apify Store <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <code class="tl-id">flash_scraper/{{ a.id }}</code>
+      </div>
+    </div>
+    <div class="tl-side">
+      {%- if a.examples and a.examples.size > 0 %}
+      <p class="tl-h">Ready tasks</p>
+      <ul class="tl-links">
+        {%- for e in a.examples %}<li><a href="{{ e.url }}" rel="noopener">{{ e.title }}</a></li>{% endfor %}
+      </ul>
+      {%- endif %}
+      {%- if posts_for.size > 0 %}
+      <p class="tl-h">Guides and comparisons</p>
+      <ul class="tl-links">
+        {%- for p in posts_for limit: 4 %}<li><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></li>{% endfor %}
+      </ul>
+      {%- endif %}
+      {%- if a.github %}
+      <p class="tl-h">Open-source client</p>
+      <ul class="tl-links"><li><a href="https://github.com/{{ a.github }}" rel="noopener">{{ a.github }}</a></li></ul>
+      {%- endif %}
+    </div>
+  </section>
+  {%- endfor %}
+
+  <p class="tl-foot">More actors are on the <a href="https://apify.com/flash_scraper" rel="noopener">Flash Scrape publisher page</a>. To run any of them from an AI agent, see <a href="{{ "/agents/" | relative_url }}">For agents</a> and <a href="{{ "/mcp/" | relative_url }}">MCP setup</a>; from code, see <a href="{{ "/api/" | relative_url }}">API examples</a>.</p>
+</div>

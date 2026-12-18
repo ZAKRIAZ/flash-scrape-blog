@@ -1,6 +1,8 @@
 {%- comment -%}
   Override of minima 2.5's head.html (the minima version GitHub Pages builds with):
-  the same tags as the theme, plus FAQPage JSON-LD for posts with `faq` front matter.
+  the same tags as the theme, plus FAQPage JSON-LD for posts with `faq` front matter,
+  og:image size/alt (every OG image is 1200x630), robots preview hints, touch icons,
+  and Organization + Blog JSON-LD on the home page.
 {%- endcomment -%}
 <head>
   <meta charset="utf-8">
@@ -11,9 +13,24 @@
   {%- capture full -%}{{ t }} | {{ site.title }}{%- endcapture -%}
   <title>{% if page.title == nil or page.title == site.title %}{{ site.title }} | {{ site.tagline }}{% elsif full.size > 60 %}{{ t }}{% else %}{{ full }}{% endif %}</title>
   <meta name="theme-color" content="#07080d">
-  <link rel="icon" type="image/png" href="{{ "/assets/brand/logo_mark.png" | relative_url }}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  {%- assign og = page.image -%}
+  {%- if og %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ page.title | default: site.title | escape }}">
+  {%- endif %}
+  {%- if page.last_modified_at and page.layout == "post" %}
+  <meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">
+  {%- endif %}
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ "/assets/brand/favicon-64.png" | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ "/assets/brand/apple-touch-icon.png" | relative_url }}">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="{{ "/llms.txt" | relative_url }}">
   <link rel="preload" href="{{ "/assets/fonts/geist-latin.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}?v={{ site.time | date: "%s" }}">
   {%- feed_meta -%}
   {%- include faq-jsonld.html -%}
+  {%- if page.url == "/" %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"{{ "/" | absolute_url }}#org","name":"Flash Scrape","url":"https://apify.com/flash_scraper","logo":{"@type":"ImageObject","url":"{{ "/assets/brand/logo_mark.png" | absolute_url }}","width":180,"height":124},"sameAs":["https://apify.com/flash_scraper","https://github.com/ZAKRIAZ"]},{"@type":"Blog","@id":"{{ "/" | absolute_url }}#blog","name":{{ site.title | jsonify }},"url":"{{ "/" | absolute_url }}","description":{{ site.description | strip | jsonify }},"inLanguage":"en","publisher":{"@id":"{{ "/" | absolute_url }}#org"},"blogPost":[{% for p in site.posts limit: 10 %}{"@type":"BlogPosting","headline":{{ p.title | jsonify }},"url":"{{ p.url | absolute_url }}","datePublished":"{{ p.date | date_to_xmlschema }}"{% if p.last_modified_at %},"dateModified":"{{ p.last_modified_at | date_to_xmlschema }}"{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]}]}</script>
+  {%- endif %}
 </head>

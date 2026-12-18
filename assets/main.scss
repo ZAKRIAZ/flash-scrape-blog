@@ -887,3 +887,66 @@ tr.sx-hit { outline-offset: -1px; }
 .cmp-ask p { margin: 0; font-size: 14.5px; line-height: 1.6; color: $ink-3; }
 .cmp-ask .cmp-go { margin-top: auto; }
 .cmp-ask-plus { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid $line-2; font: 400 20px/1 $mono; color: $ink-2; }
+
+// Actor CTAs and the /tools/ hub, 2026-12-18. Quiet chrome on the 4px grid: card surface,
+// hairlines, one accent (link blue); the off-white primary button is the only bright thing.
+// Actor card at the end of a post (_includes/actor-card.html)
+.acs { margin-top: 64px; display: grid; gap: 16px; }
+.acs-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.acs-2 .acs-note { grid-column: 1 / -1; }
+.ac { padding: 28px 32px 32px; background: $card; border: 1px solid $line; border-radius: 16px; }
+.acs-2 .ac { padding: 24px; display: flex; flex-direction: column; }
+.acs-2 .ac-cta { margin-top: auto; }
+.ac-label { margin: 0 0 8px; font: 400 13px $sans; color: $ink-3; }
+.ac-name { margin: 0; font: 500 24px/1.25 $sans; letter-spacing: -.01em; }
+.ac-name a { color: $ink; text-decoration: none; }
+.ac-name a:hover { color: $accent-text; }
+.ac-src { margin: 4px 0 12px; font-size: 14px; color: $ink-3; }
+.ac-sum { margin: 0 0 16px; color: $ink-2; font-size: 15.5px; line-height: 1.65; max-width: 40rem; }
+.ac-run { margin: 0 0 20px; padding: 8px 12px; border-left: 2px solid $line-2; font: 400 13px/1.6 $mono; color: $ink-2; font-variant-numeric: tabular-nums; }
+.ac-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ac-cta .btn svg { margin-left: 8px; }
+.post-content + .acs .btn, .acs .btn { text-decoration: none; }
+.acs-note { margin: 0; font-size: 14px; color: $ink-3; }
+.acs-note a, .closing-more a, .lu-note a, .tl-foot a { text-decoration: underline; text-decoration-color: rgba(141, 179, 245, .4); text-underline-offset: 3px; }
+.closing-more { grid-column: 1; margin: 8px 0 0 !important; font-size: 14px; }
+@media (max-width: 720px) {
+  .acs-2 { grid-template-columns: 1fr; }
+  .ac { padding: 24px 20px; }
+  .ac-name { font-size: 22px; }
+  .ac-cta .btn { flex: 1 1 auto; justify-content: center; }
+}
+// Sidebar link to the post's actor, under "On this page" (wide screens only, like the menu)
+.toc-actor { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid $line; }
+.toc-actor p { margin: 0 0 4px !important; font: 400 13px $sans !important; color: $ink-3; }
+.toc-actor a { display: inline-flex !important; align-items: center; gap: 6px; padding: 0 !important; margin: 0 !important; border: 0 !important; color: $accent-text !important; font: 500 14px/1.4 $sans; }
+.toc-actor a:hover { color: $ink !important; }
+.toc-actor span { display: block; margin-top: 2px; font-size: 12px; color: $ink-3; }
+
+// /tools/ hub
+.tl { max-width: 1040px; margin: 0 auto; }
+.tl-head { padding: 64px 0 32px; border-bottom: 1px solid $line; }
+.tl-head h1 { font: 400 48px/1.08 $serif; letter-spacing: -.03em; margin: 0 0 16px; }
+.tl-lead { font-size: 18px; line-height: 1.65; color: $ink-2; margin: 0 0 24px; max-width: 44rem; }
+.tl-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.tl-jump a { height: 32px; padding: 0 12px; display: inline-flex; align-items: center; border: 1px solid $line-2; border-radius: 8px; font: 500 13.5px $sans; color: $ink-2; }
+.tl-jump a:hover { color: $ink; border-color: rgba(238, 240, 245, .24); }
+.tl-item { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; padding: 48px 0; border-bottom: 1px solid $line; scroll-margin-top: 80px; }
+.tl-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: 13px; color: $ink-3; }
+.tl-item h2 { font: 500 28px/1.2 $sans; letter-spacing: -.015em; margin: 0 0 12px; }
+.tl-sum { margin: 0 0 16px; color: $ink-2; font-size: 16px; line-height: 1.7; }
+.tl-points { margin: 0 0 20px; padding: 0 0 0 20px; color: $ink-2; font-size: 15px; line-height: 1.6; }
+.tl-points li { margin: 0 0 4px; }
+.tl-id { font: 400 13px $mono; color: $ink-2; }
+.tl-side { padding-top: 28px; }
+.tl-h { margin: 0 0 8px; font: 500 13px $sans; color: $ink-3; }
+.tl-links { list-style: none; margin: 0 0 24px; padding: 0; }
+.tl-links li { margin: 0; }
+.tl-links a { display: inline-block; padding: 4px 0; font-size: 14.5px; line-height: 1.5; }
+.tl-foot { margin: 32px 0 0; color: $ink-3; font-size: 14px; }
+@media (max-width: 820px) {
+  .tl-head { padding-top: 40px; }
+  .tl-head h1 { font-size: 36px; }
+  .tl-item { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
+  .tl-side { padding-top: 0; }
+}
