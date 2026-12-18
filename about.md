@@ -25,8 +25,8 @@ Each actor page on the Apify Store has the README, the input form and the pricin
 
 Seven of our actors also have an open-source (MIT) Python client and command-line tool on GitHub, with examples:
 
-- [ZAKRIAZ/youtube-channel-email-scraper](https://github.com/ZAKRIAZ/youtube-channel-email-scraper): Creator Leads Scraper, YouTube channel emails by keyword or channel.
-- [ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api](https://github.com/ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api): Job Board Scraper, LinkedIn, Indeed and Glassdoor jobs in one deduplicated table.
+- [ZAKRIAZ/youtube-channel-email-scraper](https://github.com/ZAKRIAZ/youtube-channel-email-scraper): YouTube Email Scraper, YouTube channel emails by keyword or channel.
+- [ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api](https://github.com/ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api): Job Scraper API, LinkedIn, Indeed and Glassdoor jobs in one deduplicated table.
 - [ZAKRIAZ/linkedin-jobs-scraper](https://github.com/ZAKRIAZ/linkedin-jobs-scraper): LinkedIn Jobs Scraper, LinkedIn jobs by title and location, or from a search URL.
 - [ZAKRIAZ/local-business-leads-scraper](https://github.com/ZAKRIAZ/local-business-leads-scraper): Local Business Leads, local business leads by category and city.
 - [ZAKRIAZ/remote-jobs-api](https://github.com/ZAKRIAZ/remote-jobs-api): Remote Jobs Scraper, remote jobs from keyless remote job boards.

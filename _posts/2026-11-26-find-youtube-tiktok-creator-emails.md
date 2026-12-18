@@ -19,11 +19,11 @@ faq:
     a: "Up to 300, set with maxCreators (default 10). With an email or score filter on, the run keeps discovering in at most 3 extra waves until it delivers that many or runs out of candidates."
 ---
 
-This guide shows agencies and brands how to collect creator emails, social profiles and a verification status for YouTube, TikTok and Instagram creators with [Creator Leads Scraper](https://apify.com/flash_scraper/creator-leads-scraper), an actor on the Apify Store.
+This guide shows agencies and brands how to collect creator emails, social profiles and a verification status for YouTube, TikTok and Instagram creators with [YouTube Email Scraper](https://apify.com/flash_scraper/creator-leads-scraper), an actor on the Apify Store.
 
-**Disclosure:** we are Flash Scrape, and we built and maintain Creator Leads Scraper, so read this as a vendor guide and compare other tools before you choose. Every figure below comes from our READMEs or our own recorded test runs, dated where the source gives a date.
+**Disclosure:** we are Flash Scrape, and we built and maintain YouTube Email Scraper (formerly Creator Leads Scraper), so read this as a vendor guide and compare other tools before you choose. Every figure below comes from our READMEs or our own recorded test runs, dated where the source gives a date.
 
-<video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.webp" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" style="width:100%;height:auto;border-radius:10px" aria-label="A real Creator Leads Scraper run: YouTube creators with business emails and email checks, emails masked"></video>
+<video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.webp" | relative_url }}" autoplay muted loop playsinline preload="metadata" width="1280" height="720" style="width:100%;height:auto;border-radius:10px" aria-label="A real YouTube Email Scraper run: YouTube creators with business emails and email checks, emails masked"></video>
 
 ## How do you find YouTube and TikTok creator emails?
 
@@ -53,7 +53,7 @@ Of those 144 YouTube emails, 58 came from the About text, 31 from recent video d
 
 List all three platforms, give YouTube one or more search keywords, and paste the TikTok and Instagram handles you already have. The actor returns one table with the same 54 columns on every row, whichever platform it came from. Its default form input, 10 creators across all three platforms, finished in 22 seconds on 2026-10-01.
 
-1. Open [Creator Leads Scraper on the Apify Store](https://apify.com/flash_scraper/creator-leads-scraper) and sign in to your Apify account.
+1. Open [YouTube Email Scraper on the Apify Store](https://apify.com/flash_scraper/creator-leads-scraper) and sign in to your Apify account.
 2. Switch the input to JSON and paste the input below, which matches the form's pre-filled example.
 3. Start the run. In the Output tab, the **Email-ready** view lists each email with its source and status; export the rows as CSV, JSON or Excel.
 

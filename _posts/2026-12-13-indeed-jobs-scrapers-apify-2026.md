@@ -97,7 +97,7 @@ Start from how you search, then compare the start fee, price per job and any pla
 - **Every job of one company:** misceres (company job pages, per its README summary).
 - **Company details on each row:** valig, misceres (ratings and reviews), borderline, kaix, curious_coder or ours.
 - **Checking whether known jobs are still open:** kaix (job-key lookup).
-- **Several job boards in one run:** our [Job Board Scraper](https://apify.com/flash_scraper/multi-jobboard-scraper), or see [Best Job Scraping APIs on Apify in 2026, Compared]({{ "/best-job-scraping-apis-apify-2026/" | relative_url }}) and [LinkedIn, Indeed and Glassdoor Jobs in One CSV or API]({{ "/linkedin-indeed-glassdoor-jobs-one-csv/" | relative_url }}).
+- **Several job boards in one run:** our [Job Scraper API](https://apify.com/flash_scraper/multi-jobboard-scraper), or see [Best Job Scraping APIs on Apify in 2026, Compared]({{ "/best-job-scraping-apis-apify-2026/" | relative_url }}) and [LinkedIn, Indeed and Glassdoor Jobs in One CSV or API]({{ "/linkedin-indeed-glassdoor-jobs-one-csv/" | relative_url }}).
 
 Before you collect or republish Indeed job postings, review Indeed's terms and the law that applies to you. If you use contact details from postings for outreach, follow the consent and opt-out rules that apply to you, such as the GDPR in the EU and CAN-SPAM in the US.
 

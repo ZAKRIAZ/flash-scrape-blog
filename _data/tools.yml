@@ -1,6 +1,8 @@
 # The actors listed on /tools/, in the order shown, and the actor card printed under
 # each post (_includes/actor-card.html, mapped by _data/post_actors.yml).
-# Every line is taken from the actor's own README in flash-scrape/actors/<id>/README.md
+# Names and Store URLs on the site come from _data/actors.json (the live Store titles,
+# written by flash-scrape/tools/presence_sync/fetch_store.py); `name` here is the
+# fallback when an actor is missing there. Every other line is taken from the actor's own README in flash-scrape/actors/<id>/README.md
 # (read 2026-12-18). No prices here on purpose: the Store page's Pricing tab is the
 # authoritative price. A measured line keeps the date its README gives.
 - id: multi-jobboard-scraper
@@ -20,7 +22,7 @@
       url: https://apify.com/flash_scraper/multi-jobboard-scraper/examples/watch-company-careers-pages
   github: ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api
 - id: creator-leads-scraper
-  name: Creator Leads Scraper
+  name: YouTube Email Scraper
   category: Creators
   sources: [YouTube, TikTok, Instagram]
   summary: Find YouTube creators by keyword, or paste TikTok and Instagram handles. Each profile becomes one row with followers, bio, website, social links, a 0-100 lead score and any email the creator published, MX-checked.

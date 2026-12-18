@@ -34,9 +34,14 @@ layout: default
 
   {%- assign actors = site.data.post_actors[page.slug] | default: "" -%}
   {%- assign main_actor = nil -%}{%- if actors.size > 0 -%}{%- assign main_actor = site.data.tools | where: "id", actors[0] | first -%}{%- endif %}
+  {%- if main_actor -%}{%- assign a = main_actor -%}
+  {%- assign live = site.data.actors.actors | where: "slug", a.id | first -%}
+  {%- assign a_name = a.name -%}{%- assign a_url = "https://apify.com/flash_scraper/" | append: a.id -%}
+  {%- if live and live.title -%}{%- assign a_name = live.title | split: ":" | first | split: " - " | first | strip -%}{%- assign a_url = live.url | default: a_url -%}{%- endif -%}
+  {%- endif %}
   <nav class="toc" aria-label="On this page" hidden><p>On this page</p><ol></ol>
     {%- if main_actor %}
-    <div class="toc-actor"><p>{% if kind == "Comparisons" %}Our actor here{% else %}The actor in this guide{% endif %}</p><a href="https://apify.com/flash_scraper/{{ main_actor.id }}" rel="noopener">{{ main_actor.name }} <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span>Opens on the Apify Store</span></div>
+    <div class="toc-actor"><p>{% if kind == "Comparisons" %}Our actor here{% else %}The actor in this guide{% endif %}</p><a href="{{ a_url }}" rel="noopener">{{ a_name | escape }} <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span>Opens on the Apify Store</span></div>
     {%- endif %}
   </nav>
 

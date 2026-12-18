@@ -6,13 +6,17 @@ permalink: /tools/
 image: /assets/og/site.jpg
 ---
 {%- comment -%}
-  Actor hub. Every line comes from _data/tools.yml, which quotes each actor's README.
+  Actor hub. Every line comes from _data/tools.yml, which quotes each actor's README,
+  except the name and Store URL, which come from _data/actors.json (live Store titles).
   The guides under each actor come from _data/post_actors.yml.
 {%- endcomment -%}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","name":"Flash Scrape actors on the Apify Store","url":{{ page.url | absolute_url | jsonify }},"itemListElement":[
 {%- for a in site.data.tools -%}
-{"@type":"ListItem","position":{{ forloop.index }},"item":{"@type":"SoftwareApplication","@id":"https://apify.com/flash_scraper/{{ a.id }}","name":{{ a.name | jsonify }},"url":"https://apify.com/flash_scraper/{{ a.id }}","description":{{ a.summary | jsonify }},"applicationCategory":"DeveloperApplication","applicationSubCategory":"Web scraper","operatingSystem":"Web (Apify platform)","publisher":{"@type":"Organization","name":"Flash Scrape","url":"https://apify.com/flash_scraper"}{% if a.github %},"sameAs":["https://github.com/{{ a.github }}"]{% endif %}}}{% unless forloop.last %},{% endunless %}
+{%- assign live = site.data.actors.actors | where: "slug", a.id | first -%}
+{%- assign a_name = a.name -%}{%- assign a_url = "https://apify.com/flash_scraper/" | append: a.id -%}
+{%- if live and live.title -%}{%- assign a_name = live.title | split: ":" | first | split: " - " | first | strip -%}{%- assign a_url = live.url | default: a_url -%}{%- endif -%}
+{"@type":"ListItem","position":{{ forloop.index }},"item":{"@type":"SoftwareApplication","@id":{{ a_url | jsonify }},"name":{{ a_name | jsonify }},"url":{{ a_url | jsonify }},"description":{{ a.summary | jsonify }},"applicationCategory":"DeveloperApplication","applicationSubCategory":"Web scraper","operatingSystem":"Web (Apify platform)","publisher":{"@type":"Organization","name":"Flash Scrape","url":"https://apify.com/flash_scraper"}{% if a.github %},"sameAs":["https://github.com/{{ a.github }}"]{% endif %}}}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 ]}
 </script>
@@ -23,24 +27,27 @@ image: /assets/og/site.jpg
     <h1>What each actor does</h1>
     <p class="tl-lead">Flash Scrape builds and maintains these actors on the Apify Store. Each one runs in the cloud on your own Apify account and returns rows you can export as CSV, JSON or Excel, or read through the API. The facts below come from each actor's README; the Pricing tab on its Store page is the authoritative price.</p>
     <nav class="tl-jump" aria-label="Jump to an actor">
-      {%- for a in site.data.tools %}<a href="#{{ a.id }}">{{ a.name }}</a>{% endfor %}
+      {%- for a in site.data.tools %}{%- assign live = site.data.actors.actors | where: "slug", a.id | first -%}{%- assign a_name = a.name -%}{%- assign a_url = "https://apify.com/flash_scraper/" | append: a.id -%}{%- if live and live.title -%}{%- assign a_name = live.title | split: ":" | first | split: " - " | first | strip -%}{%- assign a_url = live.url | default: a_url -%}{%- endif -%}<a href="#{{ a.id }}">{{ a_name | escape }}</a>{% endfor %}
     </nav>
   </header>
 
   {%- for a in site.data.tools %}
+  {%- assign live = site.data.actors.actors | where: "slug", a.id | first -%}
+  {%- assign a_name = a.name -%}{%- assign a_url = "https://apify.com/flash_scraper/" | append: a.id -%}
+  {%- if live and live.title -%}{%- assign a_name = live.title | split: ":" | first | split: " - " | first | strip -%}{%- assign a_url = live.url | default: a_url -%}{%- endif -%}
   {%- assign posts_for = "" | split: "" -%}
   {%- for p in site.posts -%}{%- assign ids = site.data.post_actors[p.slug] -%}{%- if ids and ids contains a.id -%}{%- assign posts_for = posts_for | push: p -%}{%- endif -%}{%- endfor %}
   <section class="tl-item" id="{{ a.id }}" aria-labelledby="{{ a.id }}-h">
     <div class="tl-main">
       <p class="tl-meta"><span>{{ a.category }}</span><span>{{ a.sources | join: " · " }}</span></p>
-      <h2 id="{{ a.id }}-h">{{ a.name }}</h2>
+      <h2 id="{{ a.id }}-h">{{ a_name | escape }}</h2>
       <p class="tl-sum">{{ a.summary }}</p>
       <ul class="tl-points">
         {%- for pt in a.points %}<li>{{ pt }}</li>{% endfor %}
       </ul>
       {%- if a.measured %}<p class="ac-run">{{ a.measured }}</p>{% endif %}
       <div class="ac-cta">
-        <a class="btn btn-primary" href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener">Open on Apify Store <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-primary" href="{{ a_url }}" rel="noopener">Open on Apify Store <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <code class="tl-id">flash_scraper/{{ a.id }}</code>
       </div>
     </div>

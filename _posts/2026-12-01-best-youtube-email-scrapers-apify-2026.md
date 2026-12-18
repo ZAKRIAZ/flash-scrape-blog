@@ -18,7 +18,7 @@ faq:
     a: "This blog covers our actors, so we compare ours on the same facts. On 2026-12-01 both passed the main-job test but listed 192 and 3 total users, below the 1,553 of the fifth pick, so they come last and are marked as ours."
 ---
 
-**Disclosure:** we built and maintain two of the seven actors compared here, [Creator Leads Scraper](https://apify.com/flash_scraper/creator-leads-scraper) and [YouTube Channel Leads Scraper](https://apify.com/flash_scraper/youtube-leads-scraper). The selection rule below picks neither, so they are listed last, marked as ours and not counted among the five. The five picks are described only with what their own Apify Store listings say, and every count, rating and price was read from the public Apify API on 2026-12-01.
+**Disclosure:** we built and maintain two of the seven actors compared here, [YouTube Email Scraper](https://apify.com/flash_scraper/creator-leads-scraper) (listed as Creator Leads Scraper on 2026-12-01) and [YouTube Channel Leads Scraper](https://apify.com/flash_scraper/youtube-leads-scraper). The selection rule below picks neither, so they are listed last, marked as ours and not counted among the five. The five picks are described only with what their own Apify Store listings say, and every count, rating and price was read from the public Apify API on 2026-12-01.
 
 ## How did we pick these YouTube email scrapers?
 

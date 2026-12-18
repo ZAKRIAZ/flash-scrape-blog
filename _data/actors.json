@@ -1,0 +1,1114 @@
+{
+  "publisher": "flash_scraper",
+  "fetchedAt": "2026-12-18T14:14:28Z",
+  "count": 20,
+  "actors": [
+    {
+      "slug": "creator-leads-scraper",
+      "id": "9Y46iDe52mQSpJLyE",
+      "title": "YouTube Email Scraper: Creator & Channel Email Finder + TikTok",
+      "description": "YouTube email scraper and YouTube channel email finder for AI agents and MCP: find YouTube creators by keyword and get their emails. TikTok email and Instagram email finder by handle. Build influencer email lists without a login.",
+      "url": "https://apify.com/flash_scraper/creator-leads-scraper",
+      "picture": "https://images.apifyusercontent.com/Ckmlrn-x7jz-vndNlbEYko0ge2qsLQRJK_V0pCjKhZk/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItOVk0NmlEZTUybVFTcEpMeUUtMzdTNTlvQUhDRy1DaGF0R1BUX0xvZ29fQXVnXzlfMjAyNl8lMjgxJTI5LnBuZw.webp",
+      "categories": [
+        "GENERATE_LEADS",
+        "INFLUENCER_AND_CREATOR_OUTREACH",
+        "DISCOVER_AND_PROFILE_CREATORS",
+        "FIND_AND_ENRICH_CREATOR_CONTACTS",
+        "SOCIAL_MEDIA",
+        "INSTAGRAM",
+        "TIKTOK",
+        "YOUTUBE",
+        "CONTACT_DETAILS",
+        "PROFILES",
+        "SEARCH_RESULTS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Creator lead",
+        "per1kUsd": 3.0,
+        "tiersPer1kUsd": {
+          "FREE": 3.0,
+          "BRONZE": 2.7,
+          "SILVER": 2.55,
+          "GOLD": 2.4
+        },
+        "startFeeUsd": null,
+        "events": [
+          {
+            "key": "creator_lead",
+            "title": "Creator lead",
+            "priceUsd": 0.003,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 3.0,
+              "BRONZE": 2.7,
+              "SILVER": 2.55,
+              "GOLD": 2.4
+            }
+          },
+          {
+            "key": "opener",
+            "title": "AI cold opener",
+            "priceUsd": 0.002,
+            "primary": false,
+            "tiersPer1kUsd": {
+              "FREE": 2.0,
+              "BRONZE": 1.8,
+              "SILVER": 1.7,
+              "GOLD": 1.6
+            }
+          },
+          {
+            "key": "instagram_lead",
+            "title": "Instagram creator lead",
+            "priceUsd": 0.004,
+            "primary": false,
+            "tiersPer1kUsd": {
+              "FREE": 4.0,
+              "BRONZE": 3.6,
+              "SILVER": 3.4,
+              "GOLD": 3.2
+            }
+          },
+          {
+            "key": "tiktok_lead",
+            "title": "TikTok creator lead",
+            "priceUsd": 0.004,
+            "primary": false,
+            "tiersPer1kUsd": {
+              "FREE": 4.0,
+              "BRONZE": 3.6,
+              "SILVER": 3.4,
+              "GOLD": 3.2
+            }
+          }
+        ]
+      },
+      "users": 244,
+      "users30d": 41,
+      "users7d": 14,
+      "runs": 86006,
+      "rating": 5,
+      "reviews": 2,
+      "notice": "NONE"
+    },
+    {
+      "slug": "multi-jobboard-scraper",
+      "id": "HzvpqlBISk1PaUKJ3",
+      "title": "Job Scraper API: LinkedIn Jobs, Indeed Jobs, Glassdoor Jobs",
+      "description": "Job board scraper and jobs API for AI agents and MCP: LinkedIn jobs, Indeed jobs and Glassdoor jobs in one run, plus Greenhouse, Lever, Ashby and Workday company job boards. One deduplicated row per job, only-new job alerts, no login.",
+      "url": "https://apify.com/flash_scraper/multi-jobboard-scraper",
+      "picture": "https://images.apifyusercontent.com/WtDktEl-eP7isPb4gxjm74sJ7M7KHdBnI8kI_H0jB3g/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItSHp2cHFsQklTazFQYVVLSjMtS3VsVEZRWGVVWC1Mb2dvX0Rlc2lnbl9SZXF1ZXN0X0F1Z18yOV8yMDI2LnBuZw.webp",
+      "categories": [
+        "COLLECT_AND_DISTRIBUTE_CONTENT",
+        "RESEARCH_MARKETS_AND_COMPETITORS",
+        "BUILD_FEEDS_AND_DIRECTORIES",
+        "JOB_PLATFORMS",
+        "GLASSDOOR",
+        "INDEED",
+        "LINKEDIN",
+        "COMPANY_DATA",
+        "JOB_LISTINGS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Result",
+        "per1kUsd": 5.0,
+        "tiersPer1kUsd": {
+          "FREE": 5.0,
+          "BRONZE": 5.0,
+          "SILVER": 4.75,
+          "GOLD": 4.0
+        },
+        "startFeeUsd": 5e-05,
+        "events": [
+          {
+            "key": "apify-actor-start",
+            "title": "Actor Start",
+            "priceUsd": 5e-05,
+            "primary": false,
+            "tiersPer1kUsd": {}
+          },
+          {
+            "key": "apify-default-dataset-item",
+            "title": "Result",
+            "priceUsd": 0.005,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 5.0,
+              "BRONZE": 5.0,
+              "SILVER": 4.75,
+              "GOLD": 4.0
+            }
+          }
+        ]
+      },
+      "users": 242,
+      "users30d": 46,
+      "users7d": 14,
+      "runs": 7086,
+      "rating": 5,
+      "reviews": 7,
+      "notice": "NONE"
+    },
+    {
+      "slug": "remote-job-aggregator",
+      "id": "HjxcrzAAsZjDh4qPK",
+      "title": "Remote Jobs Scraper & Aggregator: RemoteOK, Remotive",
+      "description": "Remote jobs API and remote job board aggregator for AI agents and MCP: RemoteOK, We Work Remotely, Remotive, Jobicy, Himalayas and 3 more remote job sites in one deduplicated feed, with salary when posted, only-new job alerts and no API key.",
+      "url": "https://apify.com/flash_scraper/remote-job-aggregator",
+      "picture": "https://images.apifyusercontent.com/GsOMeYc4RCIdWmIS-979dZ5xQ0wxAfIOsc6Hby4opvs/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItSGp4Y3J6QUFzWmpEaDRxUEstTE5wTlJSa05jYS1HZW1pbmlfR2VuZXJhdGVkX0ltYWdlX2h4a3d6dGh4a3d6dGh4a3cuanBlZw.webp",
+      "categories": [
+        "COLLECT_AND_DISTRIBUTE_CONTENT",
+        "BUILD_FEEDS_AND_DIRECTORIES",
+        "JOB_PLATFORMS",
+        "JOB_LISTINGS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Job",
+        "per1kUsd": 3.0,
+        "tiersPer1kUsd": {
+          "FREE": 3.0,
+          "BRONZE": 2.7,
+          "SILVER": 2.4,
+          "GOLD": 2.1
+        },
+        "startFeeUsd": 5e-05,
+        "events": [
+          {
+            "key": "apify-default-dataset-item",
+            "title": "Job",
+            "priceUsd": 0.003,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 3.0,
+              "BRONZE": 2.7,
+              "SILVER": 2.4,
+              "GOLD": 2.1
+            }
+          },
+          {
+            "key": "apify-actor-start",
+            "title": "Actor Start",
+            "priceUsd": 5e-05,
+            "primary": false,
+            "tiersPer1kUsd": {}
+          }
+        ]
+      },
+      "users": 156,
+      "users30d": 14,
+      "users7d": 5,
+      "runs": 888,
+      "rating": null,
+      "reviews": 0,
+      "notice": "NONE"
+    },
+    {
+      "slug": "local-business-leads",
+      "id": "BRiuRAMHY1njVTRqQ",
+      "title": "Local Business Leads",
+      "description": "OpenStreetMap scraper: local business leads by category and city, MX-checked business emails, phones, lead score. Dentist leads, chiropractor leads, roofing leads, plumber leads, restaurant leads. Local leads, small business leads, dentist email list. Local business email scraper.",
+      "url": "https://apify.com/flash_scraper/local-business-leads",
+      "picture": "https://images.apifyusercontent.com/_IwIC_HUnLqExfoU7mbQPB_bmc5ooY1mKbzlNk9qj6U/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItQlJpdVJBTUhZMW5qVlRScVEtRkY1MFJTcjJydC1TY3JhcGVyX0xvZ28ud2VicA.webp",
+      "categories": [
+        "GENERATE_LEADS",
+        "EMAIL_PHONE_EXTRACTION",
+        "LOCAL_BUSINESS_PROSPECTING",
+        "B2B_AND_COMPANY_DATA",
+        "MAPS_AND_LOCAL_BUSINESSES",
+        "CONTACT_DETAILS",
+        "PLACES",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Lead",
+        "per1kUsd": 5.0,
+        "tiersPer1kUsd": {
+          "FREE": 5.0,
+          "BRONZE": 4.5,
+          "SILVER": 4.0,
+          "GOLD": 3.5
+        },
+        "startFeeUsd": 5e-05,
+        "events": [
+          {
+            "key": "apify-default-dataset-item",
+            "title": "Lead",
+            "priceUsd": 0.005,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 5.0,
+              "BRONZE": 4.5,
+              "SILVER": 4.0,
+              "GOLD": 3.5
+            }
+          },
+          {
+            "key": "apify-actor-start",
+            "title": "Actor Start",
+            "priceUsd": 5e-05,
+            "primary": false,
+            "tiersPer1kUsd": {}
+          }
+        ]
+      },
+      "users": 94,
+      "users30d": 5,
+      "users7d": 0,
+      "runs": 994,
+      "rating": 5,
+      "reviews": 3,
+      "notice": "NONE"
+    },
+    {
+      "slug": "linkedin-jobs-scraper",
+      "id": "tLw6gWbK8yTwf4k1S",
+      "title": "LinkedIn Jobs Scraper",
+      "description": "LinkedIn job scraper: paste a LinkedIn job search URL or search LinkedIn jobs by title and location. Company, applicant count, salary if shown, full description. Filter Easy Apply, jobs with few applicants or LinkedIn under 10 applicants; LinkedIn job alerts by webhook. No login. CSV, JSON, Excel.",
+      "url": "https://apify.com/flash_scraper/linkedin-jobs-scraper",
+      "picture": "https://images.apifyusercontent.com/bh3YlhxT30TNdCCgs-HazK49UGMcTSOr1jZudOMpzDY/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItdEx3NmdXYks4eVR3ZjRrMVMtWWZoMEdHVExRZS1Mb2dvX3JlcXVlc3RfZm9yX3NjcmFwZXJfJTI4MSUyOS5wbmc.webp",
+      "categories": [
+        "RESEARCH_MARKETS_AND_COMPETITORS",
+        "BUILD_MARKET_DATASETS",
+        "JOB_PLATFORMS",
+        "SOCIAL_MEDIA",
+        "LINKEDIN",
+        "JOB_LISTINGS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Job",
+        "per1kUsd": 2.0,
+        "tiersPer1kUsd": {
+          "FREE": 2.0,
+          "BRONZE": 1.8,
+          "SILVER": 1.6,
+          "GOLD": 1.4
+        },
+        "startFeeUsd": 5e-05,
+        "events": [
+          {
+            "key": "apify-default-dataset-item",
+            "title": "Job",
+            "priceUsd": 0.002,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 2.0,
+              "BRONZE": 1.8,
+              "SILVER": 1.6,
+              "GOLD": 1.4
+            }
+          },
+          {
+            "key": "apify-actor-start",
+            "title": "Actor Start",
+            "priceUsd": 5e-05,
+            "primary": false,
+            "tiersPer1kUsd": {}
+          }
+        ]
+      },
+      "users": 77,
+      "users30d": 19,
+      "users7d": 8,
+      "runs": 9167,
+      "rating": 5,
+      "reviews": 1,
+      "notice": "NONE"
+    },
+    {
+      "slug": "shopify-store-scraper",
+      "id": "fYMvzopU6s9cDsADV",
+      "title": "Shopify Scraper",
+      "description": "Shopify product scraper, Shopify catalog scraper and Shopify products API: export a store's product data, prices, SKUs and stock from its Shopify products JSON feed. Find Shopify stores by niche. Shopify price monitor, Shopify stock monitor and Shopify price tracker for competitor price monitoring.",
+      "url": "https://apify.com/flash_scraper/shopify-store-scraper",
+      "picture": "https://images.apifyusercontent.com/yBF8ED5ZlVDov8ojs_4myVw8jCGeTI9hBE__UpM-6B4/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItZllNdnpvcFU2czljRHNBRFYtazlUMExjdjBLci1TaG9waWZ5X0FwcF9JY29uXyUyODElMjkuanBlZw.webp",
+      "categories": [
+        "RESEARCH_MARKETS_AND_COMPETITORS",
+        "TRACK_PRODUCTS_AND_PRICES",
+        "ECOMMERCE",
+        "SHOPIFY",
+        "COMPANY_DATA",
+        "PRODUCTS",
+        "PROFILES",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Product result",
+        "per1kUsd": 3.0,
+        "tiersPer1kUsd": {},
+        "startFeeUsd": 5e-05,
+        "events": [
+          {
+            "key": "apify-actor-start",
+            "title": "Actor Start",
+            "priceUsd": 5e-05,
+            "primary": false,
+            "tiersPer1kUsd": {
+              "FREE": 0.05,
+              "BRONZE": 0.05,
+              "SILVER": 0.04,
+              "GOLD": 0.03
+            }
+          },
+          {
+            "key": "apify-default-dataset-item",
+            "title": "Product result",
+            "priceUsd": 0.003,
+            "primary": true,
+            "tiersPer1kUsd": {}
+          }
+        ]
+      },
+      "users": 19,
+      "users30d": 1,
+      "users7d": 1,
+      "runs": 295,
+      "rating": 5,
+      "reviews": 2,
+      "notice": "NONE"
+    },
+    {
+      "slug": "google-maps-places",
+      "id": "BF990cuIq5WlKTLQs",
+      "title": "Google Places Scraper",
+      "description": "Google Maps places scraper, Google Maps business scraper and data extractor: a Google Places API alternative with no API key. Search terms and cities in; name, star rating, review count, category, address, hours summary and optional phone and website out. Export CSV, JSON or Excel.",
+      "url": "https://apify.com/flash_scraper/google-maps-places",
+      "picture": "https://images.apifyusercontent.com/S2bHQ8sqHPNmeooWeXuI0QKkFfWghLC4JQmtlZDnEOM/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItQkY5OTBjdUlxNVdsS1RMUXMtak04UGUzT0ZBNy1Hb29nbGVfTWFwc19JY29uc19QaW4uanBlZw.webp",
+      "categories": [
+        "COLLECT_AND_DISTRIBUTE_CONTENT",
+        "GENERATE_LEADS",
+        "LOCAL_BUSINESS_PROSPECTING",
+        "MAP_BUSINESSES_BY_TYPE_AND_LOCATION",
+        "MAPS_AND_LOCAL_BUSINESSES",
+        "GOOGLE",
+        "GOOGLE_MAPS",
+        "CONTACT_DETAILS",
+        "PLACES",
+        "REVIEWS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Place",
+        "per1kUsd": 5.0,
+        "tiersPer1kUsd": {
+          "FREE": 5.0,
+          "BRONZE": 4.5,
+          "SILVER": 4.0,
+          "GOLD": 3.5
+        },
+        "startFeeUsd": null,
+        "events": [
+          {
+            "key": "place",
+            "title": "Place",
+            "priceUsd": 0.005,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 5.0,
+              "BRONZE": 4.5,
+              "SILVER": 4.0,
+              "GOLD": 3.5
+            }
+          }
+        ]
+      },
+      "users": 10,
+      "users30d": 2,
+      "users7d": 1,
+      "runs": 203,
+      "rating": 5,
+      "reviews": 1,
+      "notice": "NONE"
+    },
+    {
+      "slug": "email-pattern-finder",
+      "id": "mvb626RINfBd2keil",
+      "title": "Email Pattern Finder",
+      "description": "Email pattern finder and email guesser. Work email finder by name and domain: find work emails as ranked guesses in a company's work email format. Company email format finder: reads company pages for the company employee email format, or ranks common ones to guess email format by company. MX check.",
+      "url": "https://apify.com/flash_scraper/email-pattern-finder",
+      "picture": "https://images.apifyusercontent.com/VgwQa5kYSxAtE9ZEBqziVEZiljYK3UXWZZinu_dMsGI/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItbXZiNjI2UklOZkJkMmtlaWwtNzdBYjlxdXpQRy1DaGF0R1BUX0ltYWdlX0p1bl8zMF9fMjAyNl9fMDhfMjBfMjJfUE0ucG5n.webp",
+      "categories": [
+        "GENERATE_LEADS",
+        "EMAIL_PHONE_EXTRACTION",
+        "LEAD_ENRICHMENT_AND_VALIDATION",
+        "B2B_AND_COMPANY_DATA",
+        "CONTACT_DETAILS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Apify default dataset item",
+        "per1kUsd": 10.0,
+        "tiersPer1kUsd": {
+          "FREE": 10.0,
+          "BRONZE": 9.0,
+          "SILVER": 8.0,
+          "GOLD": 7.0
+        },
+        "startFeeUsd": null,
+        "events": [
+          {
+            "key": "apify-default-dataset-item",
+            "title": "Apify default dataset item",
+            "priceUsd": 0.01,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 10.0,
+              "BRONZE": 9.0,
+              "SILVER": 8.0,
+              "GOLD": 7.0
+            }
+          }
+        ]
+      },
+      "users": 7,
+      "users30d": 3,
+      "users7d": 1,
+      "runs": 409,
+      "rating": null,
+      "reviews": 0,
+      "notice": "NONE"
+    },
+    {
+      "slug": "telegram-channel-scraper",
+      "id": "H8E8ubPEcOJQVEdcq",
+      "title": "Telegram Channel Scraper - Messages, Views & Links, No Login",
+      "description": "Telegram OSINT scraper for public channels via the t.me preview - no API key, bot token, phone or login. Export Telegram channel message history (text, date, views, media type, links), up to 1,000 recent posts per channel. Telegram OSINT tool: export Telegram channel history to CSV, JSON or Excel.",
+      "url": "https://apify.com/flash_scraper/telegram-channel-scraper",
+      "picture": "https://images.apifyusercontent.com/0vXnhXuztzPIXW-kg9fmPZWhEcNt2s9UQkrxeXW6KOQ/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItSDhFOHViUEVjT0pRVkVkY3EtakJLbEo3UUVROC1CbGFja19BcHBfSWNvbl8lMjgxJTI5LmpwZWc.webp",
+      "categories": [
+        "COLLECT_AND_DISTRIBUTE_CONTENT",
+        "BUILD_AI_TRAINING_DATA",
+        "SCRAPE_FORUMS_AND_COMMUNITY_DISCUSSIONS",
+        "SOCIAL_MEDIA",
+        "TELEGRAM",
+        "SOCIAL_POSTS",
+        "AI_TOOLS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "result",
+        "per1kUsd": 1.0,
+        "tiersPer1kUsd": {},
+        "startFeeUsd": 5e-05,
+        "events": [
+          {
+            "key": "apify-actor-start",
+            "title": "Actor Start",
+            "priceUsd": 5e-05,
+            "primary": false,
+            "tiersPer1kUsd": {}
+          },
+          {
+            "key": "apify-default-dataset-item",
+            "title": "result",
+            "priceUsd": 0.001,
+            "primary": true,
+            "tiersPer1kUsd": {}
+          }
+        ]
+      },
+      "users": 6,
+      "users30d": 1,
+      "users7d": 0,
+      "runs": 147,
+      "rating": 5,
+      "reviews": 1,
+      "notice": "NONE"
+    },
+    {
+      "slug": "pinterest-scraper",
+      "id": "AX8qkSTz4cm9EHpAj",
+      "title": "Pinterest Scraper - Pins, Images, Creators & Search",
+      "description": "Pinterest image scraper: search Pinterest by keyword and export one row per pin with columns for full-resolution image URL, title, description, alt text, outbound link, domain, creator username and followers, board name and URL, created date and dominant colour. Public pins only, no login.",
+      "url": "https://apify.com/flash_scraper/pinterest-scraper",
+      "picture": "https://images.apifyusercontent.com/p2-CLLMniWqf5FDi0mM4I68-9ib8szjQORnaYPFqFkk/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItQVg4cWtTVHo0Y205RUhwQWotcXVLa2E0U09TMS1QaW50ZXJlc3RfQXBwX0ljb25fJTI4MSUyOS5qcGVn.webp",
+      "categories": [
+        "GENERATE_LEADS",
+        "RESEARCH_MARKETS_AND_COMPETITORS",
+        "INFLUENCER_AND_CREATOR_OUTREACH",
+        "TRACK_TRENDS",
+        "DISCOVER_AND_PROFILE_CREATORS",
+        "SPOT_VIRAL_CONTENT_AND_CREATORS",
+        "SOCIAL_MEDIA",
+        "PINTEREST",
+        "PROFILES",
+        "SEARCH_RESULTS",
+        "SOCIAL_POSTS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Pin",
+        "per1kUsd": 4.0,
+        "tiersPer1kUsd": {
+          "FREE": 4.0,
+          "BRONZE": 3.6,
+          "SILVER": 3.2,
+          "GOLD": 2.8
+        },
+        "startFeeUsd": null,
+        "events": [
+          {
+            "key": "result",
+            "title": "Pin",
+            "priceUsd": 0.004,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 4.0,
+              "BRONZE": 3.6,
+              "SILVER": 3.2,
+              "GOLD": 2.8
+            }
+          }
+        ]
+      },
+      "users": 5,
+      "users30d": 0,
+      "users7d": 0,
+      "runs": 220,
+      "rating": null,
+      "reviews": 0,
+      "notice": "NONE"
+    },
+    {
+      "slug": "youtube-leads-scraper",
+      "id": "PFwtvxc165jvXLWak",
+      "title": "YouTube Channel Leads Scraper - Creator Emails & Subscribers",
+      "description": "YouTube channel email scraper: find YouTube channels by keyword or channel URL and get each channel email from the About page and linked site, subscriber counts and filters, verified flag, a 0-100 lead score and optional AI cold openers. YouTube channel data, one row per channel. CSV or JSON.",
+      "url": "https://apify.com/flash_scraper/youtube-leads-scraper",
+      "picture": "https://images.apifyusercontent.com/pAwBImjaVQMyi5s4FZRxC0MZk1eeOqJeRxXuY6X3lDU/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItUEZ3dHZ4YzE2NWp2WExXYWstejhMUmtKOUUyUC1Zb3VUdWJlX1NxdWFyZV9Mb2dvLmpwZWc.webp",
+      "categories": [
+        "GENERATE_LEADS",
+        "INFLUENCER_AND_CREATOR_OUTREACH",
+        "DISCOVER_AND_PROFILE_CREATORS",
+        "FIND_AND_ENRICH_CREATOR_CONTACTS",
+        "SOCIAL_MEDIA",
+        "YOUTUBE",
+        "CONTACT_DETAILS",
+        "PROFILES",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Lead",
+        "per1kUsd": 1.0,
+        "tiersPer1kUsd": {
+          "FREE": 1.0,
+          "BRONZE": 1.0,
+          "SILVER": 1.0,
+          "GOLD": 1.0
+        },
+        "startFeeUsd": null,
+        "events": [
+          {
+            "key": "lead",
+            "title": "Lead",
+            "priceUsd": 0.001,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 1.0,
+              "BRONZE": 1.0,
+              "SILVER": 1.0,
+              "GOLD": 1.0
+            }
+          },
+          {
+            "key": "opener",
+            "title": "Opener",
+            "priceUsd": 0.002,
+            "primary": false,
+            "tiersPer1kUsd": {
+              "FREE": 2.0,
+              "BRONZE": 1.8,
+              "SILVER": 1.6,
+              "GOLD": 1.4
+            }
+          }
+        ]
+      },
+      "users": 4,
+      "users30d": 0,
+      "users7d": 0,
+      "runs": 142,
+      "rating": null,
+      "reviews": 0,
+      "notice": "NONE"
+    },
+    {
+      "slug": "indeed-jobs-scraper",
+      "id": "hTSHbtPfyfOeBXqQ5",
+      "title": "Indeed Jobs Scraper - Listings, Salary & Company",
+      "description": "Scrape Indeed jobs by title + location or Indeed search URL: title, company, location, salary as Indeed publishes it (US searches; estimates flagged), job type, remote flag, posting date, job & apply links, employer rating, reviews & size. Filters run before billing. No login.",
+      "url": "https://apify.com/flash_scraper/indeed-jobs-scraper",
+      "picture": "https://images.apifyusercontent.com/RcdtLyjMrlUPlK64vickAp3MiVeUB3keB9UyREgHIYQ/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItaFRTSGJ0UGZ5Zk9lQlhxUTUtYXdsUXdIYzFnNC1DaGF0R1BUX0xvZ29fQnJpZWZfQXVnXzE3XzIwMjZfJTI4MiUyOS5wbmc.webp",
+      "categories": [
+        "COLLECT_AND_DISTRIBUTE_CONTENT",
+        "RESEARCH_MARKETS_AND_COMPETITORS",
+        "JOB_PLATFORMS",
+        "INDEED",
+        "COMPANY_DATA",
+        "JOB_LISTINGS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "result",
+        "per1kUsd": 1.0,
+        "tiersPer1kUsd": {},
+        "startFeeUsd": 5e-05,
+        "events": [
+          {
+            "key": "apify-actor-start",
+            "title": "Actor Start",
+            "priceUsd": 5e-05,
+            "primary": false,
+            "tiersPer1kUsd": {}
+          },
+          {
+            "key": "apify-default-dataset-item",
+            "title": "result",
+            "priceUsd": 0.001,
+            "primary": true,
+            "tiersPer1kUsd": {}
+          }
+        ]
+      },
+      "users": 3,
+      "users30d": 0,
+      "users7d": 0,
+      "runs": 51,
+      "rating": 5,
+      "reviews": 1,
+      "notice": "NONE"
+    },
+    {
+      "slug": "app-store-scraper",
+      "id": "D3ASOmCfbuUetjJny",
+      "title": "Apple App Store Scraper - Top Charts, Keyword Search & Reviews",
+      "description": "App Store keyword scraper: search any keyword, read App Store top charts by category (top free apps, top paid apps, App Store top grossing apps), App Store ID or bundle ID lookup. Rating, rating count, price, publisher, release date, optional recent reviews. iTunes Search API, no API key, no login.",
+      "url": "https://apify.com/flash_scraper/app-store-scraper",
+      "picture": "https://images.apifyusercontent.com/NqGluROUh627nNOBjJn7PZvWnMxU3PCNfmkOd8EzRZM/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItRDNBU09tQ2ZidVVldGpKbnktYk5NTzVZdTJkeS1CbGFja19JY29uX0FwcHNfU3RvcmUuanBlZw.webp",
+      "categories": [
+        "RESEARCH_MARKETS_AND_COMPETITORS",
+        "RESEARCH_APP_STORES_AND_SOFTWARE_MARKETS",
+        "TRACK_TRENDS",
+        "RESEARCH_KEYWORDS_AND_SEARCH_DEMAND",
+        "DEVELOPER_AND_TECH",
+        "SEARCH_ENGINES_AND_SEO",
+        "APPLE_APP_STORE",
+        "PRODUCTS",
+        "REVIEWS",
+        "SEARCH_RESULTS",
+        "SEO_ANALYTICS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Apify default dataset item",
+        "per1kUsd": 3.0,
+        "tiersPer1kUsd": {
+          "FREE": 3.0,
+          "BRONZE": 2.7,
+          "SILVER": 2.4,
+          "GOLD": 2.1
+        },
+        "startFeeUsd": null,
+        "events": [
+          {
+            "key": "apify-default-dataset-item",
+            "title": "Apify default dataset item",
+            "priceUsd": 0.003,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 3.0,
+              "BRONZE": 2.7,
+              "SILVER": 2.4,
+              "GOLD": 2.1
+            }
+          }
+        ]
+      },
+      "users": 2,
+      "users30d": 0,
+      "users7d": 0,
+      "runs": 125,
+      "rating": 5,
+      "reviews": 1,
+      "notice": "NONE"
+    },
+    {
+      "slug": "crypto-markets-scraper",
+      "id": "NtbVIrdxv5BqfBwy3",
+      "title": "Crypto Markets Scraper - CoinGecko Crypto Prices & Market Cap",
+      "description": "Crypto prices API: live cryptocurrency prices and crypto market data from the CoinGecko API, with rank, symbol, price, market cap, 24h volume, 24h and 7d change, ATH and supply. Top 1,000 coins incl. Bitcoin price, by market cap or volume, or a watchlist. No API key.",
+      "url": "https://apify.com/flash_scraper/crypto-markets-scraper",
+      "picture": "https://images.apifyusercontent.com/v2seh1L2XzPWoEjILn8CO0s7ysRwTVxKXtqIRxc9Zq8/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItTnRiVklyZHh2NUJxZkJ3eTMtQUo0aDRsMXpLci1DaGF0R1BUX0xvZ29fQnJpZWZfQXVnXzE3XzIwMjZfJTI4NyUyOS5wbmc.webp",
+      "categories": [
+        "RESEARCH_MARKETS_AND_COMPETITORS",
+        "TRACK_FINANCIAL_MARKETS_AND_TRADING_DATA",
+        "FINANCE_AND_CRYPTO",
+        "FINANCIAL_DATA",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "result",
+        "per1kUsd": 2.0,
+        "tiersPer1kUsd": {},
+        "startFeeUsd": 5e-05,
+        "events": [
+          {
+            "key": "apify-actor-start",
+            "title": "Actor Start",
+            "priceUsd": 5e-05,
+            "primary": false,
+            "tiersPer1kUsd": {}
+          },
+          {
+            "key": "apify-default-dataset-item",
+            "title": "result",
+            "priceUsd": 0.002,
+            "primary": true,
+            "tiersPer1kUsd": {}
+          }
+        ]
+      },
+      "users": 2,
+      "users30d": 1,
+      "users7d": 0,
+      "runs": 152,
+      "rating": null,
+      "reviews": 0,
+      "notice": "NONE"
+    },
+    {
+      "slug": "tiktok-leads-scraper",
+      "id": "XnHFISupbUwLi3KRu",
+      "title": "TikTok Email Scraper - Creator Leads & Contacts",
+      "description": "Turn TikTok usernames or profile URLs into creator leads: bio, bio link, followers, likes and videos, verified, business and TikTok Shop flags, emails from the bio or linked site (MX-checked) and a 0-100 lead score. No login. CSV, JSON, Excel.",
+      "url": "https://apify.com/flash_scraper/tiktok-leads-scraper",
+      "picture": "https://images.apifyusercontent.com/FXlZht2UhFLx43Z68H8gve_aEAfOi_zD3R-aVqTfq0E/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItWG5IRklTdXBiVXdMaTNLUnUtZ3pUMFRFUjliZy1pT1NfMTRfSW5zcGlyYXRpb24uanBlZw.webp",
+      "categories": [
+        "GENERATE_LEADS",
+        "INFLUENCER_AND_CREATOR_OUTREACH",
+        "FIND_AND_ENRICH_CREATOR_CONTACTS",
+        "SOCIAL_MEDIA",
+        "TIKTOK",
+        "CONTACT_DETAILS",
+        "PROFILES",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Lead",
+        "per1kUsd": 2.0,
+        "tiersPer1kUsd": {
+          "FREE": 2.0,
+          "BRONZE": 2.0,
+          "SILVER": 2.0,
+          "GOLD": 2.0
+        },
+        "startFeeUsd": null,
+        "events": [
+          {
+            "key": "lead",
+            "title": "Lead",
+            "priceUsd": 0.002,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 2.0,
+              "BRONZE": 2.0,
+              "SILVER": 2.0,
+              "GOLD": 2.0
+            }
+          },
+          {
+            "key": "opener",
+            "title": "AI opener",
+            "priceUsd": 0.002,
+            "primary": false,
+            "tiersPer1kUsd": {
+              "FREE": 2.0,
+              "BRONZE": 1.8,
+              "SILVER": 1.6,
+              "GOLD": 1.4
+            }
+          }
+        ]
+      },
+      "users": 2,
+      "users30d": 0,
+      "users7d": 0,
+      "runs": 35,
+      "rating": null,
+      "reviews": 0,
+      "notice": "NONE"
+    },
+    {
+      "slug": "fda-recall-scraper",
+      "id": "re5KKjHvpYEDvem5y",
+      "title": "FDA Recalls Scraper - openFDA Drug, Device & Food Data",
+      "description": "FDA recalls API and FDA recall database search via the openFDA API: drug recalls, medical device recalls and food recalls from FDA enforcement reports, each with firm, product, class, reason, status, dates and a 0-100 risk score. Filter by type, class, state, keyword or date. No API key.",
+      "url": "https://apify.com/flash_scraper/fda-recall-scraper",
+      "picture": "https://images.apifyusercontent.com/5NwwCc0jYXYD5zKTBYL3ye5_DZn326R5JitF4yTxOfQ/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItcmU1S0tqSHZwWUVEdmVtNXktdXBXN2N3TGh2Ri1Mb2dvX0Rlc2lnbl9SZXF1ZXN0XyUyODElMjkucG5n.webp",
+      "categories": [
+        "RESEARCH_MARKETS_AND_COMPETITORS",
+        "BUILD_MARKET_DATASETS",
+        "PROFILE_COMPANIES_AND_DUE_DILIGENCE",
+        "CHECK_COMPLIANCE_AND_ESG",
+        "GOVERNMENT_AND_PUBLIC_DATA",
+        "COMPANY_DATA",
+        "PRODUCTS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "result",
+        "per1kUsd": 8.0,
+        "tiersPer1kUsd": {},
+        "startFeeUsd": 5e-05,
+        "events": [
+          {
+            "key": "apify-actor-start",
+            "title": "Actor Start",
+            "priceUsd": 5e-05,
+            "primary": false,
+            "tiersPer1kUsd": {}
+          },
+          {
+            "key": "apify-default-dataset-item",
+            "title": "result",
+            "priceUsd": 0.008,
+            "primary": true,
+            "tiersPer1kUsd": {}
+          }
+        ]
+      },
+      "users": 1,
+      "users30d": 1,
+      "users7d": 0,
+      "runs": 167,
+      "rating": null,
+      "reviews": 0,
+      "notice": "NONE"
+    },
+    {
+      "slug": "github-repo-scraper",
+      "id": "vBsIZfqSW6MDOOtiW",
+      "title": "GitHub Repo Scraper - Stars, Topics, Forks & Developers",
+      "description": "GitHub stars scraper: search repositories or developers and get stars, forks, watchers, topics, language, licence, owner and last-push date from GitHub's public API. Export CSV, JSON or Excel.",
+      "url": "https://apify.com/flash_scraper/github-repo-scraper",
+      "picture": "https://images.apifyusercontent.com/vFax9jlh_WDg5lsZv9qZGPH29yItloG_0oijh3j8Xfs/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItdkJzSVpmcVNXNk1ET090aVctQjg0ZWJiRUpBSi1QcmltZXIuanBlZw.webp",
+      "categories": [
+        "GENERATE_LEADS",
+        "RESEARCH_MARKETS_AND_COMPETITORS",
+        "DEVELOPER_AND_TECH",
+        "GITHUB",
+        "CONTACT_DETAILS",
+        "PROFILES",
+        "SEARCH_RESULTS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Apify default dataset item",
+        "per1kUsd": 1.0,
+        "tiersPer1kUsd": {
+          "FREE": 1.0,
+          "BRONZE": 1.0,
+          "SILVER": 1.0,
+          "GOLD": 1.0
+        },
+        "startFeeUsd": null,
+        "events": [
+          {
+            "key": "apify-default-dataset-item",
+            "title": "Apify default dataset item",
+            "priceUsd": 0.001,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 1.0,
+              "BRONZE": 1.0,
+              "SILVER": 1.0,
+              "GOLD": 1.0
+            }
+          }
+        ]
+      },
+      "users": 1,
+      "users30d": 0,
+      "users7d": 0,
+      "runs": 122,
+      "rating": null,
+      "reviews": 0,
+      "notice": "NONE"
+    },
+    {
+      "slug": "google-ads-transparency-scraper",
+      "id": "ftny0CjDe3lHbRXVS",
+      "title": "Google Ads Transparency Scraper - Competitor Ads Library",
+      "description": "Google Ads Transparency Center scraper and Google ad library API: see competitor Google Ads. Get text, image and video ads for a domain, brand or advertiser ID, up to 1,000 per run, with preview, first and last shown dates and days active. Only-new-creatives alerts for scheduled runs.",
+      "url": "https://apify.com/flash_scraper/google-ads-transparency-scraper",
+      "picture": "https://images.apifyusercontent.com/YLWRRLlmsEZ6EIHAZskG5fgpwe7YXa0mZHslMAPvgOU/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItZnRueTBDakRlM2xIYlJYVlMtN2x2b3N2YkJzQy1DaGF0R1BUX0ltYWdlX0F1Z18xOF9fMjAyNl9fMDRfMzRfMTZfUE0ucG5n.webp",
+      "categories": [
+        "COLLECT_AND_DISTRIBUTE_CONTENT",
+        "RESEARCH_MARKETS_AND_COMPETITORS",
+        "BUILD_FEEDS_AND_DIRECTORIES",
+        "TRACK_COMPETITORS",
+        "B2B_AND_COMPANY_DATA",
+        "SEARCH_ENGINES_AND_SEO",
+        "GOOGLE",
+        "YOUTUBE",
+        "COMPANY_DATA",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Job result",
+        "per1kUsd": 2.0,
+        "tiersPer1kUsd": {},
+        "startFeeUsd": 5e-05,
+        "events": [
+          {
+            "key": "apify-actor-start",
+            "title": "Actor Start",
+            "priceUsd": 5e-05,
+            "primary": false,
+            "tiersPer1kUsd": {}
+          },
+          {
+            "key": "result",
+            "title": "Job result",
+            "priceUsd": 0.002,
+            "primary": true,
+            "tiersPer1kUsd": {}
+          }
+        ]
+      },
+      "users": 1,
+      "users30d": 1,
+      "users7d": 1,
+      "runs": 106,
+      "rating": null,
+      "reviews": 0,
+      "notice": "NONE"
+    },
+    {
+      "slug": "instagram-profile-scraper",
+      "id": "IgO7ZiOP7aVb3YcLf",
+      "title": "Instagram Profile Scraper - Followers, Bio, Links & Emails",
+      "description": "Scrape public Instagram profiles without login: exact followers and following, bio, every link in bio, verified and private flags, and emails written in the bio or published on the linked website. Pay only per delivered profile. No API key, no session cookies.",
+      "url": "https://apify.com/flash_scraper/instagram-profile-scraper",
+      "picture": "https://images.apifyusercontent.com/Zq3D33pV5yb1eJa-yXcwRKop6tWy6TeJoeaM_EXYsJk/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItSWdPN1ppT1A3YVZiM1ljTGYtejlCeXFkY210bC1TYWx2YW1lbnRvc19SYXBpZG9zX1Bpbi5qcGVn.webp",
+      "categories": [
+        "GENERATE_LEADS",
+        "INFLUENCER_AND_CREATOR_OUTREACH",
+        "DISCOVER_AND_PROFILE_CREATORS",
+        "FIND_AND_ENRICH_CREATOR_CONTACTS",
+        "SOCIAL_MEDIA",
+        "INSTAGRAM",
+        "CONTACT_DETAILS",
+        "PROFILES",
+        "SOCIAL_POSTS",
+        "VIDEOS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Instagram profile",
+        "per1kUsd": 2.0,
+        "tiersPer1kUsd": {},
+        "startFeeUsd": null,
+        "events": [
+          {
+            "key": "profile",
+            "title": "Instagram profile",
+            "priceUsd": 0.002,
+            "primary": true,
+            "tiersPer1kUsd": {}
+          },
+          {
+            "key": "post",
+            "title": "Post row",
+            "priceUsd": 0.001,
+            "primary": false,
+            "tiersPer1kUsd": {}
+          }
+        ]
+      },
+      "users": 1,
+      "users30d": 0,
+      "users7d": 0,
+      "runs": 60,
+      "rating": null,
+      "reviews": 0,
+      "notice": "NONE"
+    },
+    {
+      "slug": "wikipedia-scraper",
+      "id": "OJJJRcwYU5IS8PyoQ",
+      "title": "Wikipedia Scraper",
+      "description": "Wikipedia API scraper and Wikipedia full text scraper: search by keyword or exact titles in any language edition. Get the Wikipedia summary or full text of articles as plaintext, with word count, categories and URL. A Wikipedia dataset for RAG or LLM training data via MediaWiki API.",
+      "url": "https://apify.com/flash_scraper/wikipedia-scraper",
+      "picture": "https://images.apifyusercontent.com/yMQRSf71hSQPp38aiG7oqEL5kJ9c2ns4aLEwwx8LS1g/rs:fill:76:76/cb:1/aHR0cHM6Ly9hcGlmeS1pbWFnZS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vZ1BIT1pLRWYwZjMyZjVuck0tYWN0b3ItT0pKSlJjd1lVNUlTOFB5b1EtQWN1UUVRRzBKRy1BcHBfSWNvbnNfUGluXyUyODElMjkuanBlZw.webp",
+      "categories": [
+        "COLLECT_AND_DISTRIBUTE_CONTENT",
+        "DEVELOPER_TOOLS",
+        "BUILD_AI_TRAINING_DATA",
+        "TRANSFORM_AND_PROCESS_DATA",
+        "CONVERT_WEB_PAGES_TO_AI_READY_TEXT",
+        "PREPARE_DATA_FOR_LLM_AND_RAG",
+        "NEWS_AND_ARTICLES",
+        "NEWS_ARTICLES",
+        "AI_TOOLS",
+        "RUN"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "primaryEvent": "Apify default dataset item",
+        "per1kUsd": 2.0,
+        "tiersPer1kUsd": {
+          "FREE": 2.0,
+          "BRONZE": 1.8,
+          "SILVER": 1.6,
+          "GOLD": 1.4
+        },
+        "startFeeUsd": null,
+        "events": [
+          {
+            "key": "apify-default-dataset-item",
+            "title": "Apify default dataset item",
+            "priceUsd": 0.002,
+            "primary": true,
+            "tiersPer1kUsd": {
+              "FREE": 2.0,
+              "BRONZE": 1.8,
+              "SILVER": 1.6,
+              "GOLD": 1.4
+            }
+          }
+        ]
+      },
+      "users": 1,
+      "users30d": 0,
+      "users7d": 0,
+      "runs": 154,
+      "rating": null,
+      "reviews": 0,
+      "notice": "NONE"
+    }
+  ]
+}

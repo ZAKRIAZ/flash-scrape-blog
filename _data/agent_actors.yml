@@ -21,7 +21,7 @@
   py: '{"searchQueries": ["data analyst"], "location": "United States"}'
   prompt: Pull LinkedIn data analyst jobs in the United States posted this week.
 - id: creator-leads-scraper
-  name: Creator Leads Scraper
+  name: YouTube Email Scraper
   sources: [YouTube, TikTok, Instagram]
   returns: YouTube, TikTok and Instagram creators with public business emails
   input: '{"platforms": ["youtube"], "searchKeywords": ["real estate"], "maxCreators": 25, "onlyWithEmail": true}'

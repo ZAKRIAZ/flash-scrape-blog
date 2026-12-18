@@ -19,7 +19,7 @@ faq:
     a: "No. The actor never signs in to any board, and every row it delivers is public data. From code you only need your Apify token."
 ---
 
-**Disclosure:** we built and maintain the actor this guide migrates to, [Job Board Scraper](https://apify.com/flash_scraper/multi-jobboard-scraper) (`flash_scraper/multi-jobboard-scraper`) on the Apify Store. The three actors we map from are popular, maintained tools, and they each do things ours does not, listed below. Their field names come from their public input and dataset schemas, read through the Apify API on 2026-12-18.
+**Disclosure:** we built and maintain the actor this guide migrates to, [Job Scraper API](https://apify.com/flash_scraper/multi-jobboard-scraper) (formerly Job Board Scraper; `flash_scraper/multi-jobboard-scraper`) on the Apify Store. The three actors we map from are popular, maintained tools, and they each do things ours does not, listed below. Their field names come from their public input and dataset schemas, read through the Apify API on 2026-12-18.
 
 ## What changes when you switch?
 

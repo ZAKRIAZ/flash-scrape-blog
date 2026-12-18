@@ -15,7 +15,7 @@ faq:
     a: "No. Both actors read public pages logged out and never use your accounts. The only credential involved is your Apify API token, which Clay stores as a connection."
 ---
 
-**Disclosure:** we built and maintain both actors this guide uses, [Job Board Scraper](https://apify.com/flash_scraper/multi-jobboard-scraper) and [Creator Leads Scraper](https://apify.com/flash_scraper/creator-leads-scraper) on the Apify Store. Read it as a vendor guide. Clay's steps below are quoted from Clay's own [Apify integration overview](https://university.clay.com/docs/apify-integration-overview), read on 2026-12-16.
+**Disclosure:** we built and maintain both actors this guide uses, [Job Scraper API](https://apify.com/flash_scraper/multi-jobboard-scraper) (formerly Job Board Scraper) and [YouTube Email Scraper](https://apify.com/flash_scraper/creator-leads-scraper) (formerly Creator Leads Scraper) on the Apify Store. Read it as a vendor guide. Clay's steps below are quoted from Clay's own [Apify integration overview](https://university.clay.com/docs/apify-integration-overview), read on 2026-12-16.
 
 ## Can Clay run an Apify actor?
 

@@ -18,7 +18,7 @@ faq:
     a: "This blog covers our actors, so we compare ours on the same facts. On 2026-11-30 Creator Leads Scraper listed 190 total users and Local Business Leads 89, below the eighth pick's 1,721, so both come last and are marked as ours."
 ---
 
-**Disclosure:** we built and maintain two of the ten actors compared here, [Creator Leads Scraper](https://apify.com/flash_scraper/creator-leads-scraper) and [Local Business Leads](https://apify.com/flash_scraper/local-business-leads). Neither qualifies under the selection rule below, so both are listed last and marked as ours. The other eight were chosen and ordered by total users, and each is described only with what its own Apify Store listing says. Every user count, rating and price was read from the public Apify API on 2026-11-30.
+**Disclosure:** we built and maintain two of the ten actors compared here, [YouTube Email Scraper](https://apify.com/flash_scraper/creator-leads-scraper) (listed as Creator Leads Scraper on 2026-11-30) and [Local Business Leads](https://apify.com/flash_scraper/local-business-leads). Neither qualifies under the selection rule below, so both are listed last and marked as ours. The other eight were chosen and ordered by total users, and each is described only with what its own Apify Store listing says. Every user count, rating and price was read from the public Apify API on 2026-11-30.
 
 ## How did we pick these lead scraping APIs?
 

@@ -22,7 +22,7 @@ faq:
     a: "It may have merged into another row (found_on_sites lists every board it was on), sat past maxResults on its board, been skipped as already delivered on an onlyNewJobs watch, or been removed by a filter. RUN_SUMMARY.filter_removed counts what each filter took, and filtered rows are not billed."
 ---
 
-**Disclosure:** we built and maintain the actor this guide covers, [Job Board Scraper](https://apify.com/flash_scraper/multi-jobboard-scraper) on the Apify Store. Read it as a vendor guide and compare other tools before you choose. It is for recruiters, job-board builders and developers who hand job searches to AI agents. Every number comes from the actor's README or from our recorded test runs, dated where the source gives a date.
+**Disclosure:** we built and maintain the actor this guide covers, [Job Scraper API](https://apify.com/flash_scraper/multi-jobboard-scraper) (formerly Job Board Scraper) on the Apify Store. Read it as a vendor guide and compare other tools before you choose. It is for recruiters, job-board builders and developers who hand job searches to AI agents. Every number comes from the actor's README or from our recorded test runs, dated where the source gives a date.
 
 ## Can you get LinkedIn, Indeed and Glassdoor jobs in one CSV?
 

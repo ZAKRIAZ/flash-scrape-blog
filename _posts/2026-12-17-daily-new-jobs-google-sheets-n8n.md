@@ -15,7 +15,7 @@ faq:
     a: "The Apify run returns no rows, so the Google Sheets node writes nothing, and the run costs only the $0.00005 start fee. The run's status message in Apify Console says whether nothing was new or a board was blocked."
 ---
 
-**Disclosure:** we built and maintain the actor this workflow calls, [Job Board Scraper](https://apify.com/flash_scraper/multi-jobboard-scraper) on the Apify Store, and the workflow itself. Read it as a vendor guide. The workflow JSON is free and MIT-licensed on [GitHub](https://github.com/ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api/tree/main/n8n).
+**Disclosure:** we built and maintain the actor this workflow calls, [Job Scraper API](https://apify.com/flash_scraper/multi-jobboard-scraper) (formerly Job Board Scraper) on the Apify Store, and the workflow itself. Read it as a vendor guide. The workflow JSON is free and MIT-licensed on [GitHub](https://github.com/ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api/tree/main/n8n).
 
 ## What does this workflow do?
 

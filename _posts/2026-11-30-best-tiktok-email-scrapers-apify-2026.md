@@ -18,7 +18,7 @@ faq:
     a: "This blog covers our actors, so we compare ours on the same facts. On 2026-11-30 our two listed 2 and 190 total users, below the 338 of the fifth pick, and Creator Leads Scraper's title names YouTube before TikTok, so both come last and are marked as ours."
 ---
 
-**Disclosure:** we built and maintain two of the seven actors compared here, [TikTok Email Scraper - Creator Leads & Contacts](https://apify.com/flash_scraper/tiktok-leads-scraper) and [Creator Leads Scraper](https://apify.com/flash_scraper/creator-leads-scraper). The selection rule below picks neither, so they are listed last, marked as ours and not counted among the five. The five picks are described only with what their own Apify Store listings say, and every count, rating and price was read from the public Apify API on 2026-11-30.
+**Disclosure:** we built and maintain two of the seven actors compared here, [TikTok Email Scraper - Creator Leads & Contacts](https://apify.com/flash_scraper/tiktok-leads-scraper) and [YouTube Email Scraper](https://apify.com/flash_scraper/creator-leads-scraper) (listed as Creator Leads Scraper on 2026-11-30). The selection rule below picks neither, so they are listed last, marked as ours and not counted among the five. The five picks are described only with what their own Apify Store listings say, and every count, rating and price was read from the public Apify API on 2026-11-30.
 
 ## How did we pick these TikTok email scrapers?
 

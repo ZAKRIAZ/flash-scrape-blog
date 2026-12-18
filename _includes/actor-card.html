@@ -3,21 +3,26 @@
   include.kind: "Guides" or "Comparisons" (sets the label). With no known id it prints
   the general card that links to the publisher page.
   Facts come from _data/tools.yml, which quotes each actor's README. No prices.
+  The name and Store URL come from _data/actors.json (live Store title, shortened to
+  the part before ":" or " - "); tools.yml `name` is the fallback.
 {%- endcomment -%}
 {%- assign shown = 0 -%}
 {%- capture cards -%}
 {%- for id in include.ids -%}
   {%- assign a = site.data.tools | where: "id", id | first -%}
   {%- if a -%}
+  {%- assign live = site.data.actors.actors | where: "slug", a.id | first -%}
+  {%- assign a_name = a.name -%}{%- assign a_url = "https://apify.com/flash_scraper/" | append: a.id -%}
+  {%- if live and live.title -%}{%- assign a_name = live.title | split: ":" | first | split: " - " | first | strip -%}{%- assign a_url = live.url | default: a_url -%}{%- endif -%}
   {%- assign shown = shown | plus: 1 -%}
   <article class="ac">
     <p class="ac-label">{% if forloop.first %}{% if include.kind == "Comparisons" %}Our actor in this comparison{% else %}The actor in this guide{% endif %}{% else %}Also used here{% endif %}</p>
-    <h2 class="ac-name"><a href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener">{{ a.name }}</a></h2>
+    <h2 class="ac-name"><a href="{{ a_url }}" rel="noopener">{{ a_name | escape }}</a></h2>
     <p class="ac-src">{{ a.sources | join: " · " }}</p>
     <p class="ac-sum">{{ a.summary }}</p>
     {%- if a.measured %}<p class="ac-run">{{ a.measured }}</p>{% endif %}
     <div class="ac-cta">
-      <a class="btn btn-primary" href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener">Open on Apify Store <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-primary" href="{{ a_url }}" rel="noopener">Open on Apify Store <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       {%- if a.examples and a.examples.size > 0 %}
       <a class="btn" href="{{ a.examples[0].url }}" rel="noopener">Try a ready task</a>
       {%- endif %}

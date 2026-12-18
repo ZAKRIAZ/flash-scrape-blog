@@ -139,12 +139,12 @@ layout: default
   </div>
   <div class="demo-grid">
     <div class="demo demo-wide">
-      <video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.webp" | relative_url }}" muted loop playsinline preload="none" width="1280" height="720" aria-label="A real Creator Leads Scraper run in the Apify Console: YouTube creators with business emails"></video>
+      <video src="{{ "/assets/demo/creator.mp4" | relative_url }}" poster="{{ "/assets/demo/creator.webp" | relative_url }}" muted loop playsinline preload="none" width="1280" height="720" aria-label="A real YouTube Email Scraper run in the Apify Console: YouTube creators with business emails"></video>
       <button type="button" class="demo-sound" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="x" d="m11 6 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Sound</span></button>
       <div class="demo-body">
         <h3>YouTube creators with business emails</h3>
         <p>Search by niche and get channels that publish a business email, each with an email check</p>
-        <a class="demo-link" href="https://apify.com/flash_scraper/creator-leads-scraper" rel="noopener">Creator Leads Scraper</a>
+        <a class="demo-link" href="https://apify.com/flash_scraper/creator-leads-scraper" rel="noopener">YouTube Email Scraper</a>
       </div>
     </div>
     <div class="demo">
@@ -157,14 +157,14 @@ layout: default
       </div>
     </div>
     <div class="demo">
-      <video src="{{ "/assets/demo/shopify.mp4" | relative_url }}" poster="{{ "/assets/demo/shopify.webp" | relative_url }}" muted loop playsinline preload="none" width="1280" height="720" aria-label="A real Shopify Store Scraper run in the Apify Console: a store's products with prices and variants"></video>
+      <video src="{{ "/assets/demo/shopify.mp4" | relative_url }}" poster="{{ "/assets/demo/shopify.webp" | relative_url }}" muted loop playsinline preload="none" width="1280" height="720" aria-label="A real Shopify Scraper run in the Apify Console: a store's products with prices and variants"></video>
       <button type="button" class="demo-sound" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="x" d="m11 6 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Sound</span></button>
 
 
       <div class="demo-body">
         <h3>A Shopify store's full catalog</h3>
         <p>Products, prices, variants and stock from the store's public feed</p>
-        <a class="demo-link" href="https://apify.com/flash_scraper/shopify-store-scraper" rel="noopener">Shopify Store Scraper</a>
+        <a class="demo-link" href="https://apify.com/flash_scraper/shopify-store-scraper" rel="noopener">Shopify Scraper</a>
       </div>
     </div>
   </div>

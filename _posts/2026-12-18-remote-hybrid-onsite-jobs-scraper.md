@@ -19,7 +19,7 @@ faq:
     a: "Not today. isRemote is the only workplace filter applied before billing. For hybrid or on-site lists, run an ordinary search and filter the workplace_type column in your sheet or code; those rows are billed when they are delivered."
 ---
 
-**Disclosure:** we built and maintain the actor this guide covers, [Job Board Scraper](https://apify.com/flash_scraper/multi-jobboard-scraper) on the Apify Store. Read it as a vendor guide and compare other tools before you choose. Every number comes from the actor's README, its source code or our own test runs, dated where we have a date.
+**Disclosure:** we built and maintain the actor this guide covers, [Job Scraper API](https://apify.com/flash_scraper/multi-jobboard-scraper) (formerly Job Board Scraper) on the Apify Store. Read it as a vendor guide and compare other tools before you choose. Every number comes from the actor's README, its source code or our own test runs, dated where we have a date.
 
 ## How do you tell remote, hybrid and on-site jobs apart?
 

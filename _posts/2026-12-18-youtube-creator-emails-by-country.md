@@ -19,9 +19,9 @@ faq:
     a: "No. email_is_role, email_is_free_provider and email_is_disposable are flags only. Filter on them in your export when you want to drop a kind of address."
 ---
 
-This guide shows influencer marketers how to build a list of YouTube creators in one country, with any email those creators published, using the `countries` filter in [Creator Leads Scraper](https://apify.com/flash_scraper/creator-leads-scraper), an actor on the Apify Store.
+This guide shows influencer marketers how to build a list of YouTube creators in one country, with any email those creators published, using the `countries` filter in [YouTube Email Scraper](https://apify.com/flash_scraper/creator-leads-scraper), an actor on the Apify Store.
 
-**Disclosure:** we are Flash Scrape, and we built and maintain Creator Leads Scraper, so read this as a vendor guide and compare other tools before you choose. Every behaviour described below comes from the actor's README, input schema or source code.
+**Disclosure:** we are Flash Scrape, and we built and maintain YouTube Email Scraper (formerly Creator Leads Scraper), so read this as a vendor guide and compare other tools before you choose. Every behaviour described below comes from the actor's README, input schema or source code.
 
 ## How do you find YouTube creators in one country?
 
@@ -57,7 +57,7 @@ TikTok and Instagram also cannot be searched by keyword in this actor: you suppl
 
 Open the actor, switch the input to JSON, and paste an input like the one below. It asks for 50 US channels that published an email, found from two keywords at up to 40 channels each, and removes channels that show no country. Every field in it is part of the actor's input schema.
 
-1. Open [Creator Leads Scraper on the Apify Store](https://apify.com/flash_scraper/creator-leads-scraper) and sign in to your Apify account.
+1. Open [YouTube Email Scraper on the Apify Store](https://apify.com/flash_scraper/creator-leads-scraper) and sign in to your Apify account.
 2. Paste the input and start the run.
 3. In the Output tab, the **Email-ready** view lists each email with its source, its status and the three new email flags; export the rows as CSV, JSON or Excel.
 
