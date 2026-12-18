@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Best Job Listings Scraper APIs on Apify in 2026, Compared"
-description: "Eight job listings scraper APIs on the Apify Store for LinkedIn, Indeed, Naukri, Google Jobs and career sites, with listed prices and users on 2026-11-27."
+description: "Eight Apify job scraper APIs for LinkedIn, Indeed, Glassdoor, Naukri, Google Jobs and career sites, with listed prices and users on 2026-11-27."
 image: /assets/og/best-job-scraping-apis-apify-2026.jpg
 date: 2026-11-27
 last_modified_at: 2026-12-15
@@ -93,7 +93,7 @@ An open-source (MIT) Python client and command-line tool for Job Board Scraper, 
 Start from where the jobs you need are posted, then compare the listed prices on each Pricing tab and test a small search before a large run. The pointers below match common needs to what each listing says the actor covers; they are not a ranking.
 
 - **Only LinkedIn:** [Linkedin Jobs Scraper](https://apify.com/curious_coder/linkedin-jobs-scraper), from search URLs or filters.
-- **Only Indeed:** [Indeed Jobs Scraper](https://apify.com/valig/indeed-jobs-scraper), with salaries and company details.
+- **Only Indeed:** [Indeed Jobs Scraper](https://apify.com/valig/indeed-jobs-scraper), with salaries and company details. More Indeed actors are compared in [Best Indeed Scrapers on Apify in 2026]({{ "/indeed-jobs-scrapers-apify-2026/" | relative_url }}).
 - **India or the Gulf:** [Naukri Job Scraper](https://apify.com/muhammetakkurtt/naukri-job-scraper), for Naukri.com and NaukriGulf.com.
 - **Glassdoor with rating or Easy Apply filters:** [Glassdoor Jobs Scraper](https://apify.com/valig/glassdoor-jobs-scraper).
 - **Employer career sites:** [Career Site Job Listing API](https://apify.com/fantastic-jobs/career-site-job-listing-api) for postings from over 275,000 career sites, or our [Job Board Scraper](https://apify.com/flash_scraper/multi-jobboard-scraper) for up to 200 companies you name.
