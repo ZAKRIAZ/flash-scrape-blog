@@ -81,6 +81,46 @@ layout: default
   </div>
 </section>
 
+<section class="game" id="play" aria-labelledby="game-h">
+  <div class="section-head">
+    <h2 id="game-h">Out-scrape <em class="grad">the scraper</em></h2>
+    <p>Three postings, a clock, and a lot of noise</p>
+  </div>
+  <div class="game-wrap" data-rows="{{ site.data.hero_runs[0].rows | jsonify | escape }}" data-actor="{{ site.data.hero_runs[0].actor }}">
+    <figure class="gm-page" aria-label="A job posting to scrape by hand">
+      <div class="gm-bar"><span class="run-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="gm-url">jobs.example/listing/<b class="gm-id">88213</b></span><span class="gm-round" aria-live="polite">Posting 1 of 3</span></div>
+      <div class="gm-body" role="group" aria-label="Page elements, click the ones that belong in the row"></div>
+      <div class="gm-cover">
+        <p class="gm-rule">Click only what belongs in the row: <b>title</b>, <b>company</b>, <b>salary</b> and <b>board</b>. Ads, buttons and banners cost you a second each.</p>
+        <button type="button" class="btn btn-primary gm-start">Start the clock</button>
+        <p class="gm-best" hidden></p>
+      </div>
+    </figure>
+    <div class="gm-side">
+      <div class="gm-clock" aria-label="Your time"><span class="gm-t">0.0</span><small>s</small></div>
+      <dl class="gm-stats">
+        <div><dt>Rows</dt><dd class="gm-rows">0 / 3</dd></div>
+        <div><dt>Noise clicked</dt><dd class="gm-miss">0</dd></div>
+      </dl>
+      <div class="gm-table" aria-label="Your rows">
+        <div class="gm-r gm-h"><span>Title</span><span>Company</span><span>Salary</span><span>Board</span></div>
+        <div class="gm-r gm-cur"><span data-k="title"></span><span data-k="company"></span><span data-k="salary"></span><span data-k="board"></span></div>
+      </div>
+      <div class="gm-result" hidden aria-live="polite">
+        <p class="gm-verdict"></p>
+        <div class="gm-race" aria-hidden="true">
+          <div class="gm-lane"><span class="gm-lab">You</span><span class="gm-track"><i class="gm-you"></i></span><span class="gm-n gm-you-n"></span></div>
+          <div class="gm-lane"><span class="gm-lab">Actor</span><span class="gm-track"><i class="gm-bot"></i></span><span class="gm-n">100 rows · 5.4 s</span></div>
+        </div>
+        <p class="gm-note">Actor figure: a recorded run of <a href="https://apify.com/flash_scraper/{{ site.data.hero_runs[0].actor }}">{{ site.data.hero_runs[0].actor }}</a>, 100 jobs from 9 boards in 5.4 s. Postings here are real rows from that run.</p>
+        <div class="gm-actions"><button type="button" class="btn btn-sm gm-copy">Copy my score</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ "/assets/game.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>
+
 <section class="lineup" id="actors" aria-labelledby="actors-h">
   <div class="section-head">
     <h2 id="actors-h">What <em class="grad">we run</em></h2>
