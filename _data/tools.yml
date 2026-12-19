@@ -95,3 +95,13 @@
     - title: Shopify price monitor, daily changes only
       url: https://apify.com/flash_scraper/shopify-store-scraper/examples/shopify-variants-sku-export
   github: ZAKRIAZ/shopify-products-scraper
+- id: youtube-transcript-scraper
+  name: YouTube Transcript Scraper
+  category: Creators
+  sources: [YouTube]
+  summary: Paste video, channel or playlist links, or search keywords, and get each video's transcript as plain text, timestamped segments, SRT or VTT, with title, channel, date and views. Optional chunks with timestamps for LLM and RAG pipelines.
+  points:
+    - Picks your languages in order and falls back to the video's own track, manual or auto-generated
+    - Videos without captions get a row that says why and are never charged
+    - Channels, playlists and search in the same run, no login, cookie or API key
+  measured: "Private test run on 2026-12-19: 108 varied videos in 106 seconds, 91 transcripts delivered, every video without captions reported as such"

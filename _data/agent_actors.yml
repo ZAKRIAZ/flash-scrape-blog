@@ -41,3 +41,10 @@
   input: '{"category": "dentist", "location": "Austin, Texas", "maxItems": 25}'
   py: '{"category": "dentist", "location": "Austin, Texas", "maxItems": 25}'
   prompt: Find 25 dentists in Austin, Texas with a website email or phone.
+- id: youtube-transcript-scraper
+  name: YouTube Transcript Scraper
+  sources: [YouTube]
+  returns: Video transcripts as text, timestamped segments, SRT or VTT, with video details
+  input: '{"urls": ["https://www.youtube.com/watch?v=aircAruvnKk"], "languages": ["en"], "outputFormats": ["text", "segments"]}'
+  py: '{"urls": ["https://www.youtube.com/watch?v=aircAruvnKk"], "languages": ["en"], "outputFormats": ["text", "segments"]}'
+  prompt: Get the English transcript of this YouTube video with timestamps, and split it into chunks I can feed to an LLM.

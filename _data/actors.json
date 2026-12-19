@@ -1,6 +1,6 @@
 {
   "publisher": "flash_scraper",
-  "fetchedAt": "2026-12-18T14:14:28Z",
+  "fetchedAt": "2026-12-19T15:02:52Z",
   "count": 20,
   "actors": [
     {
@@ -86,10 +86,10 @@
           }
         ]
       },
-      "users": 244,
-      "users30d": 41,
+      "users": 246,
+      "users30d": 37,
       "users7d": 14,
-      "runs": 86006,
+      "runs": 86347,
       "rating": 5,
       "reviews": 2,
       "notice": "NONE"
@@ -146,10 +146,10 @@
           }
         ]
       },
-      "users": 242,
-      "users30d": 46,
-      "users7d": 14,
-      "runs": 7086,
+      "users": 245,
+      "users30d": 48,
+      "users7d": 16,
+      "runs": 7113,
       "rating": 5,
       "reviews": 7,
       "notice": "NONE"
@@ -203,8 +203,8 @@
       },
       "users": 156,
       "users30d": 14,
-      "users7d": 5,
-      "runs": 888,
+      "users7d": 4,
+      "runs": 891,
       "rating": null,
       "reviews": 0,
       "notice": "NONE"
@@ -317,9 +317,9 @@
         ]
       },
       "users": 77,
-      "users30d": 19,
+      "users30d": 18,
       "users7d": 8,
-      "runs": 9167,
+      "runs": 9224,
       "rating": 5,
       "reviews": 1,
       "notice": "NONE"
@@ -524,7 +524,7 @@
       "users30d": 1,
       "users7d": 0,
       "runs": 147,
-      "rating": 5,
+      "rating": 4.999999999999999,
       "reviews": 1,
       "notice": "NONE"
     },
