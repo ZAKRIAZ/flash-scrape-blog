@@ -89,9 +89,10 @@ layout: default
   <div class="game-wrap" data-rows="{{ site.data.hero_runs[0].rows | jsonify | escape }}" data-actor="{{ site.data.hero_runs[0].actor }}">
     <figure class="gm-page" aria-label="A job posting to scrape by hand">
       <div class="gm-bar"><span class="run-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="gm-url">jobs.example/listing/<b class="gm-id">88213</b></span><span class="gm-round" aria-live="polite">Posting 1 of 3</span></div>
+      <div class="gm-find" aria-live="polite"><span>Find</span><b data-k="title">Title</b><b data-k="company">Company</b><b data-k="salary">Salary</b><b data-k="board">Board</b></div>
       <div class="gm-body" role="group" aria-label="Page elements, click the ones that belong in the row"></div>
       <div class="gm-cover">
-        <p class="gm-rule">Click only what belongs in the row: <b>title</b>, <b>company</b>, <b>salary</b> and <b>board</b>. Ads, buttons and banners cost you a second each.</p>
+        <p class="gm-rule">You are the scraper. A messy job page opens: click the <b>job title</b>, the <b>company</b>, the <b>salary</b> and the <b>board</b> it was listed on. Skip the ads, buttons and banners, each wrong click costs 1 second. Three pages, then see how you did against the real actor.</p>
         <button type="button" class="btn btn-primary gm-start">Start the clock</button>
         <p class="gm-best" hidden></p>
       </div>

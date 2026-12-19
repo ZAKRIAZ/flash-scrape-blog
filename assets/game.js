@@ -71,6 +71,7 @@
     got = 0;
     cur.querySelectorAll('span').forEach((s) => { s.textContent = ''; s.classList.remove('in', 'none'); });
     if (empty(salary)) { const s = cur.querySelector('[data-k="salary"]'); s.textContent = 'not listed'; s.classList.add('none'); }
+    w.querySelectorAll('.gm-find b').forEach((f) => { f.className = (f.dataset.k === 'salary' && empty(salary)) ? 'skip' : ''; });
     idEl.textContent = String(10000 + Math.floor(Math.random() * 89999));
     roundEl.textContent = `Posting ${round + 1} of ${ROUNDS}`;
   }
@@ -147,6 +148,7 @@
       b.disabled = true;
       const cell = cur.querySelector(`[data-k="${b.dataset.k}"]`);
       cell.textContent = b.dataset.v; cell.classList.add('in');
+      const f = w.querySelector(`.gm-find b[data-k="${b.dataset.k}"]`); if (f) f.className = 'ok';
       float(b, b.dataset.sel, false);
       if (++got >= need) rowDone();
     } else {

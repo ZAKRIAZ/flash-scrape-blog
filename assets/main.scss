@@ -1052,3 +1052,10 @@ tr.sx-hit { outline-offset: -1px; }
   .gm-el.bad, .gm-clock.hit, .gm-float, .gm-track i, .gm-done, .gm-cur span.in { animation: none; }
   .gm-body { transition: none; }
 }
+
+.gm-find { display: none; align-items: center; gap: 6px; padding: 10px 16px; border-bottom: 1px solid $line; font-size: 12px; color: $ink-3; flex-wrap: wrap; }
+.game-wrap.on .gm-find { display: flex; }
+.gm-find span { margin-right: 4px; }
+.gm-find b { height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 12px; border: 1px dashed rgba(127, 176, 255, .5); color: $accent-text; font-weight: 500; transition: color .2s $ease, background-color .2s $ease, border-color .2s $ease; }
+.gm-find b.ok { border-style: solid; border-color: rgba(76, 195, 138, .5); background: rgba(76, 195, 138, .1); color: #9fe3c0; text-decoration: line-through; }
+.gm-find b.skip { border-color: $line; color: $ink-3; text-decoration: line-through; }
