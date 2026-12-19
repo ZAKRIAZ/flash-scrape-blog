@@ -84,3 +84,9 @@ migrate-linkedin-jobs-scraper-apify:
   - linkedin-jobs-scrapers-apify-2026
   - indeed-jobs-scrapers-apify-2026
   - linkedin-indeed-glassdoor-jobs-one-csv
+
+# Transcripts
+youtube-transcripts-for-rag-ai-agents:
+  - youtube-creator-emails-by-country
+  - find-youtube-tiktok-creator-emails
+  - clay-hiring-signals-creator-emails-apify

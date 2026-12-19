@@ -13,6 +13,7 @@ daily-new-jobs-google-sheets-n8n: [multi-jobboard-scraper]
 migrate-linkedin-jobs-scraper-apify: [multi-jobboard-scraper]
 local-business-leads-verified-emails: [local-business-leads]
 clay-hiring-signals-creator-emails-apify: [multi-jobboard-scraper, creator-leads-scraper]
+youtube-transcripts-for-rag-ai-agents: [youtube-transcript-scraper]
 
 # Comparisons: our own entry in each
 best-job-scraping-apis-apify-2026: [multi-jobboard-scraper]
