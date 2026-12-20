@@ -50,7 +50,7 @@
   function layout() {
     W = scene.clientWidth; H = scene.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var mobile = W < 1000;
+    var mobile = window.matchMedia('(max-width: 1000px)').matches;
     cell = mobile ? 8 : 10;
     cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
     var sr = scene.getBoundingClientRect(), tr = scene.querySelector('.hero-text').getBoundingClientRect();
@@ -58,9 +58,11 @@
     var bw, bh;
     if (mobile) { bw = W * .9; bh = bw * logo.height / logo.width; box = { x: (W - bw) / 2, y: H * .05, w: bw, h: bh }; }
     else {
-      bh = H * .74; bw = bh * logo.width / logo.height;
-      if (bw > W * .72) { bw = W * .72; bh = bw * logo.height / logo.width; }
-      box = { x: (W - bw) / 2, y: (H - bh) / 2 - H * .06, w: bw, h: bh };
+      // the mark sits right of the text column, where nothing covers it (2026-12-20)
+      var left = TR + 16, avail = Math.max(240, W - left - 40);
+      bh = H * .6; bw = bh * logo.width / logo.height;
+      if (bw > avail * .94) { bw = avail * .94; bh = bw * logo.height / logo.width; }
+      box = { x: left + (avail - bw) / 2, y: (H - bh) / 2 + 12, w: bw, h: bh };
     }
     // sample the mark into the grid
     var s = document.createElement('canvas'); s.width = cols; s.height = rows;
@@ -97,8 +99,15 @@
   function stream(raw, phase) {
     var slot = (raw ? rawSlot++ : cleanSlot++) % 9;
     var y = box.y + (.1 + slot * .1 + rnd(-.02, .02)) * box.h;
-    var x0 = raw ? -40 : box.x + box.w * .62, x1 = raw ? box.x + box.w * .3 : W + 40;
-    return { raw: raw, text: (raw ? RAW : CLEAN)[Math.floor(Math.random() * (raw ? RAW : CLEAN).length)], y: Math.round(y / cell) * cell, x0: x0, x1: x1, p: phase, v: rnd(.05, .1) };
+    var pool = raw ? RAW : CLEAN, text = pool[Math.floor(Math.random() * pool.length)];
+    // clean values stop (and fade) before the right edge so none is ever cut off; where the space
+    // right of the mark is narrow, a value that fits is preferred. On wide screens raw markup starts
+    // at the text column's edge instead of crossing behind the headline
+    ctx.font = '400 ' + (cell + 2) + 'px "Geist Mono", monospace';
+    if (!raw) { var room = W - (box.x + box.w * .62) - 64; for (var tries = 0; tries < 8 && ctx.measureText(text).width > room; tries++) text = pool[Math.floor(Math.random() * pool.length)]; }
+    var tw = ctx.measureText(text).width, wide = !window.matchMedia('(max-width: 1000px)').matches;
+    var x0 = raw ? (wide ? TR - 20 : -40) : Math.min(box.x + box.w * .62, W - tw - 64), x1 = raw ? box.x + box.w * .3 : W - tw - 24;
+    return { raw: raw, text: text, y: Math.round(y / cell) * cell, x0: x0, x1: x1, p: phase, v: rnd(.05, .1) };
   }
 
   function frame(now) {
@@ -141,7 +150,8 @@
       var x = s.x0 + (s.x1 - s.x0) * s.p, fade = Math.sin(Math.PI * Math.min(1, Math.max(0, s.p)));
       ctx.globalAlpha = fade * (s.raw ? .32 : .55) * (s.y > TT && s.y < TB && x > TL - 200 && x < TR ? .18 : 1);
       ctx.fillStyle = s.raw ? '#7a8296' : '#bfe8d4';
-      ctx.save(); ctx.beginPath(); ctx.rect(s.raw ? 0 : box.x, 0, s.raw ? box.x + box.w * .35 : s.x1 - box.x, H); ctx.clip();
+      var rl = s.raw && s.x0 > 0 ? s.x0 + 20 : 0;
+      ctx.save(); ctx.beginPath(); ctx.rect(s.raw ? rl : box.x, 0, s.raw ? box.x + box.w * .35 - rl : W - box.x, H); ctx.clip();
       ctx.fillText(s.text, s.raw ? x - ctx.measureText(s.text).width : x, s.y); ctx.restore();
     });
     // pointer trail: soft light, a continuous glyph ribbon that widens with speed, and drifting sparks

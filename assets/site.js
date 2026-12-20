@@ -258,7 +258,7 @@
   });
 })();
 
-// Scroll story: progress through the section drives each step; on small screens it plays when seen
+// Story: plays by itself each time it comes into view (pinned scrolling dropped 2026-12-20)
 (function () {
   var st = document.querySelector('.story'); if (!st) return;
   var steps = [].slice.call(st.querySelectorAll('.story-steps span')), html = st.querySelector('.sp-html'), beam = st.querySelector('.sp-beam');
@@ -287,7 +287,7 @@
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting || sticky()) return;
-    var t0 = performance.now(); (function tick(t) { var p = Math.min(1, (t - t0) / 3200); apply(p); if (p < 1) requestAnimationFrame(tick); })(t0);
+    var t0 = performance.now(); (function tick(t) { var p = Math.min(1, (t - t0) / 5200); apply(p); if (p < 1) requestAnimationFrame(tick); })(t0);
   }, { threshold: .35 }).observe(st);
 })();
 

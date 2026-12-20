@@ -950,3 +950,60 @@ tr.sx-hit { outline-offset: -1px; }
   .tl-item { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
   .tl-side { padding-top: 0; }
 }
+
+// ── Enhance pass 2026-12-20 ──────────────────────────────────────────────────
+// Hero: text on the left, the glyph mark on the right where nothing covers it (assets/glyphs.js
+// places the mark right of .hero-text). Phones and tablets keep the centred stack.
+@media (min-width: 1001px) {
+  .scene-inner { display: grid; grid-template-columns: minmax(0, min(600px, 48vw)) 1fr; grid-template-rows: 1fr auto auto 1fr auto; align-items: start; justify-items: start; text-align: left; column-gap: 48px; padding-bottom: 48px; }
+  .hero-text { grid-column: 1; grid-row: 2; align-items: flex-start; margin-top: 0; max-width: none; }
+  .scene h1 { font-size: clamp(48px, 5vw, 74px); line-height: 1.02; }
+  .lead { margin: 24px 0 0; max-width: 31rem; font-size: 19px; }
+  .hero-cta { justify-content: flex-start; }
+  .hero-stats { grid-column: 1; grid-row: 3; margin: 48px 0 0; padding-top: 0; justify-content: start; grid-template-columns: repeat(3, auto); }
+  .hero-stats div { padding: 0 32px 0 0; } .hero-stats div + div { padding-left: 32px; }
+  .hero-stats dd { max-width: 13.5em; text-wrap: balance; }
+  .works { grid-column: 1 / -1; grid-row: 5; margin: 0; text-align: left; justify-self: start; }
+  .works p { margin-bottom: 12px; }
+  .works-row { justify-content: flex-start; }
+  .scene::after { background: radial-gradient(ellipse 48% 62% at 20% 48%, rgba(6, 10, 24, .78) 0%, rgba(6, 10, 24, .38) 55%, transparent 100%), linear-gradient(0deg, $bg 0%, transparent 22%); }
+}
+
+// Story: plays by itself when it comes into view, no pinned scrolling (it left a screen of empty space)
+.story { height: auto; margin: 32px 0 0; }
+.story-stage { position: static; height: auto; padding-top: 0; }
+.story-head { margin-top: 64px; }
+.story-steps span { cursor: default; }
+
+// Less text on cards: guide summaries stop at three lines
+.guide p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+// Phones: long inline code (URLs, field names) wraps instead of pushing the page sideways
+.post-content :not(pre):not(td):not(th) > code { overflow-wrap: anywhere; }
+
+// Bigger tap targets on touch screens
+@media (hover: none) { .works-row a, .ft-up { min-height: 40px; } }
+
+// Try it live: the NASA transcript search
+.try-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px 48px; padding: 40px 44px; border: 1px solid $line-2; border-radius: 20px; overflow: hidden; color: $ink;
+  background:
+    radial-gradient(1px 1px at 12% 22%, rgba(207, 217, 242, .7), transparent 60%), radial-gradient(1px 1px at 31% 78%, rgba(207, 217, 242, .5), transparent 60%),
+    radial-gradient(1.4px 1.4px at 47% 14%, rgba(207, 217, 242, .6), transparent 60%), radial-gradient(1px 1px at 63% 66%, rgba(207, 217, 242, .45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 78% 28%, rgba(207, 217, 242, .6), transparent 60%), radial-gradient(1px 1px at 91% 84%, rgba(207, 217, 242, .5), transparent 60%),
+    radial-gradient(1px 1px at 22% 52%, rgba(207, 217, 242, .35), transparent 60%), radial-gradient(1px 1px at 86% 48%, rgba(207, 217, 242, .4), transparent 60%),
+    radial-gradient(120% 140% at 0% 0%, #13214a 0%, #0a1129 45%, $deep 100%); }
+.try-num b { display: block; font: 500 clamp(64px, 8vw, 112px)/.9 $mono; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.try-num span { display: block; margin-top: 12px; color: $ink-2; font-size: 15px; }
+.try-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.try-box { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 8px 0 18px; border: 1px solid $line-2; border-radius: 14px; background: rgba(7, 8, 13, .7); transition: border-color .15s $ease; }
+.try-box:focus-within { border-color: rgba(141, 179, 245, .6); }
+.try-box svg { width: 20px; height: 20px; flex: none; fill: none; stroke: $ink-3; stroke-width: 1.6; }
+.try-box input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: $ink; font: 400 19px $sans; }
+.try-box input::placeholder { color: $ink-3; }
+.try-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.try-chips a { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid $line-2; border-radius: 9px; color: $ink-2; font: 400 13px $mono; text-decoration: none; transition: color .15s $ease, background-color .15s $ease; }
+.try-chips a:hover { color: $ink; background: rgba(238, 240, 245, .06); }
+.try-chips b { color: $accent-text; font-weight: 500; }
+.try-foot { margin: 0; color: $ink-3; font-size: 13.5px; }
+.try-foot a { color: $ink-2; }
+@media (max-width: 760px) { .try-card { grid-template-columns: 1fr; padding: 28px 22px; gap: 20px; } .try-box input { font-size: 17px; } }

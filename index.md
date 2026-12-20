@@ -10,10 +10,10 @@ layout: default
   <div class="scene-inner">
     <div class="hero-text">
       <h1 id="hero-h">Job boards, creators and stores, <span class="dim">read into</span> clean rows</h1>
-      <p class="lead">Flash Scrape builds and maintains actors <a href="https://apify.com/flash_scraper">on the Apify Store</a>. Guides show one actor doing one job, with an input you can run. Comparisons rank the most-used actors for a job by the users the public Apify Store API listed on a stated date, and mark ours as ours.</p>
+      <p class="lead">Ready-to-run scrapers <a href="https://apify.com/flash_scraper">on the Apify Store</a>. Type a search, get a clean table you can export or call from code.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#guides">Read the guides</a>
-        <a class="btn" href="#runs">Open a recorded run</a>
+        <a class="btn btn-primary" href="#actors">Browse the scrapers</a>
+        <a class="btn" href="#guides">Read the guides</a>
       </div>
     </div>
     <dl class="hero-stats" aria-label="Recorded runs">
@@ -41,7 +41,7 @@ layout: default
   <div class="story-stage">
     <div class="story-head">
       <h2 id="story-h">From a page <em class="grad">to a row</em></h2>
-      <p>Scroll to watch one job posting become one row. The values are row 2 of the remote jobs run below; the markup is simplified.</p>
+      <p>One job posting becomes one row. Real values from the remote jobs run below, markup simplified</p>
     </div>
     <div class="story-grid">
       <figure class="sp sp-html" aria-label="Simplified page markup">
@@ -97,6 +97,27 @@ layout: default
   {%- endfor %}
   </ul>
   <p class="lu-note">The pricing tab on each actor's Store page is the authoritative price. See <a href="{{ "/tools/" | relative_url }}">what each actor does</a>, read <a href="{{ "/about/" | relative_url }}">how we write</a>, or follow new posts <a href="{{ "/feed.xml" | relative_url }}">via RSS</a>.</p>
+</section>
+
+<section class="tryit" id="live" aria-labelledby="live-h">
+  <div class="section-head">
+    <h2 id="live-h">Try it <em class="grad">live</em></h2>
+    <p>NASA's latest 147 YouTube videos, pulled with the YouTube Transcript Scraper</p>
+  </div>
+  <form class="try-card" action="{{ '/nasa/' | relative_url }}" method="get" role="search">
+    <div class="try-num"><b>380×</b><span>NASA said “moon”</span></div>
+    <div class="try-right">
+      <label class="try-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="Type any word" autocomplete="off" spellcheck="false" aria-label="Search NASA video transcripts" required><button type="submit" class="btn btn-primary btn-sm">Search</button></label>
+      <div class="try-chips">
+        <a href="{{ '/nasa/?q=mars' | relative_url }}">mars <b>73</b></a>
+        <a href="{{ '/nasa/?q=artemis' | relative_url }}">artemis <b>218</b></a>
+        <a href="{{ '/nasa/?q=houston' | relative_url }}">houston <b>38</b></a>
+        <a href="{{ '/nasa/?q=astronaut' | relative_url }}">astronaut <b>73</b></a>
+        <a href="{{ '/nasa/?q=alien' | relative_url }}">alien <b>2</b></a>
+      </div>
+      <p class="try-foot">Every result jumps to the exact second in the video. <a href="https://apify.com/flash_scraper/youtube-transcript-scraper" rel="noopener">Run it on any channel</a></p>
+    </div>
+  </form>
 </section>
 
 <section class="runs" id="runs" aria-labelledby="runs-h">

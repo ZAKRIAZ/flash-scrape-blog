@@ -16,7 +16,7 @@ description: Search what NASA said across its latest YouTube videos and jump to 
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/og/nasa.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{{ site.baseurl }}/assets/brand/logo_code.png">
+<link rel="icon" href="{{ site.baseurl }}/assets/brand/favicon-64.png">
 <style>
 @font-face{font-family:G;src:url({{ site.baseurl }}/assets/fonts/geist-latin.woff2) format("woff2");font-display:swap}
 @font-face{font-family:GM;src:url({{ site.baseurl }}/assets/fonts/geist-mono-latin.woff2) format("woff2");font-display:swap}
@@ -29,7 +29,7 @@ a{color:inherit}
 nav{display:flex;align-items:center;justify-content:space-between;font:400 13px GM,monospace;color:var(--t2)}
 nav a{text-decoration:none}
 nav .home{display:flex;align-items:center;gap:8px}
-nav img{width:24px;height:24px;border-radius:6px}
+nav img{width:auto;height:22px}
 header{padding:88px 0 32px}
 .count{font:500 clamp(56px,12vw,128px)/1 GM,monospace;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .count small{display:block;font:400 15px G;letter-spacing:0;color:var(--t2);margin-top:12px}
@@ -65,7 +65,7 @@ h1{font-weight:500;font-size:clamp(28px,4.4vw,44px);line-height:1.1;letter-spaci
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="wrap">
-  <nav><a class="home" href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/assets/brand/logo_code.png" alt="">Flash Scrape</a><a href="https://apify.com/flash_scraper/youtube-transcript-scraper" rel="noopener"><span class="by">Built with </span>YouTube Transcript Scraper</a></nav>
+  <nav><a class="home" href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/assets/brand/logo_code_72.webp" alt="" width="31" height="24">Flash Scrape</a><a href="https://apify.com/flash_scraper/youtube-transcript-scraper" rel="noopener"><span class="by">Built with </span>YouTube Transcript Scraper</a></nav>
   <header>
     <div class="count" id="big">0<small id="bigsub">words NASA said on YouTube</small></div>
   </header>
