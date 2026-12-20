@@ -23,7 +23,7 @@ This blog has two kinds of posts. How-to guides explain how to use one of our ac
 
 Each actor page on the Apify Store has the README, the input form and the pricing tab. You can start a run from the page, call the actor through the Apify API, or let an AI agent run it through Apify's MCP server at `mcp.apify.com`. Each actor's README shows the exact steps.
 
-Seven of our actors also have an open-source (MIT) Python client and command-line tool on GitHub, with examples:
+Eight of our actors also have an open-source (MIT) Python client and command-line tool on GitHub, with examples:
 
 - [ZAKRIAZ/youtube-channel-email-scraper](https://github.com/ZAKRIAZ/youtube-channel-email-scraper): YouTube Email Scraper, YouTube channel emails by keyword or channel.
 - [ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api](https://github.com/ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api): Job Scraper API, LinkedIn, Indeed and Glassdoor jobs in one deduplicated table.
@@ -32,6 +32,7 @@ Seven of our actors also have an open-source (MIT) Python client and command-lin
 - [ZAKRIAZ/remote-jobs-api](https://github.com/ZAKRIAZ/remote-jobs-api): Remote Jobs Scraper, remote jobs from keyless remote job boards.
 - [ZAKRIAZ/shopify-products-scraper](https://github.com/ZAKRIAZ/shopify-products-scraper): Shopify Scraper, a Shopify store's public products feed.
 - [ZAKRIAZ/app-store-scraper-api](https://github.com/ZAKRIAZ/app-store-scraper-api): Apple App Store Scraper, App Store keyword search, top charts and reviews.
+- [ZAKRIAZ/youtube-transcript-scraper](https://github.com/ZAKRIAZ/youtube-transcript-scraper): YouTube Transcript Scraper, transcripts and subtitles of videos, channels, playlists and searches.
 
 ## Corrections
 

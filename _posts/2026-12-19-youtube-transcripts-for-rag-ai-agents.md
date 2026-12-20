@@ -108,11 +108,13 @@ run = client.actor("flash_scraper/youtube-transcript-scraper").call(run_input={
     "urls": ["https://www.youtube.com/watch?v=aircAruvnKk"],
     "chunkSize": 1500,
 })
-for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+for row in client.dataset(run.default_dataset_id).iterate_items():
     if row["status"] == "ok":
         for chunk in row["chunks"]:
             print(chunk["start_hms"], chunk["url"], chunk["text"][:80])
 ```
+
+An open-source (MIT) Python client and command-line tool for this actor, with examples, is on GitHub: [ZAKRIAZ/youtube-transcript-scraper](https://github.com/ZAKRIAZ/youtube-transcript-scraper). It needs no dependencies, saves SRT files per video and has a script that turns the chunks into records for a vector database.
 
 **MCP** (Claude, Cursor, ChatGPT and other MCP clients): point the client at `https://mcp.apify.com?tools=flash_scraper/youtube-transcript-scraper`. The actor shows up as one tool, and the agent fills the same JSON input from a plain request such as "get the transcript of this video in 2,000-character chunks". Set `maxVideos` to cap what one call can spend. The [MCP setup page]({{ "/mcp/" | relative_url }}) builds the config for you.
 

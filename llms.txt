@@ -34,7 +34,7 @@ What each actor does, from its README. Store page = README, input form and Prici
 
 ## Open-source clients on GitHub
 
-MIT-licensed Python clients and command-line tools for seven of our actors, with examples:
+MIT-licensed Python clients and command-line tools for eight of our actors, with examples:
 
 - [youtube-channel-email-scraper](https://github.com/ZAKRIAZ/youtube-channel-email-scraper): YouTube Email Scraper (YouTube channel emails by keyword or channel).
 - [linkedin-indeed-glassdoor-jobs-api](https://github.com/ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api): Job Scraper API (LinkedIn, Indeed and Glassdoor jobs in one deduplicated table).
@@ -43,3 +43,4 @@ MIT-licensed Python clients and command-line tools for seven of our actors, with
 - [remote-jobs-api](https://github.com/ZAKRIAZ/remote-jobs-api): Remote Jobs Scraper (remote jobs from keyless remote job boards).
 - [shopify-products-scraper](https://github.com/ZAKRIAZ/shopify-products-scraper): Shopify Scraper (a Shopify store's public products feed).
 - [app-store-scraper-api](https://github.com/ZAKRIAZ/app-store-scraper-api): Apple App Store Scraper (App Store keyword search, top charts and reviews).
+- [youtube-transcript-scraper](https://github.com/ZAKRIAZ/youtube-transcript-scraper): YouTube Transcript Scraper (transcripts and subtitles of videos, channels, playlists and searches).

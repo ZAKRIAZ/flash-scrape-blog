@@ -8,7 +8,7 @@ Source of the Flash Scrape Blog: how-to guides for Flash Scrape's Apify actors, 
 
 ## Open-source clients
 
-MIT-licensed Python clients and command-line tools for seven of the actors:
+MIT-licensed Python clients and command-line tools for eight of the actors:
 
 - [youtube-channel-email-scraper](https://github.com/ZAKRIAZ/youtube-channel-email-scraper): YouTube Email Scraper
 - [linkedin-indeed-glassdoor-jobs-api](https://github.com/ZAKRIAZ/linkedin-indeed-glassdoor-jobs-api): Job Scraper API (LinkedIn, Indeed, Glassdoor)
@@ -17,6 +17,7 @@ MIT-licensed Python clients and command-line tools for seven of the actors:
 - [remote-jobs-api](https://github.com/ZAKRIAZ/remote-jobs-api): Remote Jobs Scraper
 - [shopify-products-scraper](https://github.com/ZAKRIAZ/shopify-products-scraper): Shopify Scraper
 - [app-store-scraper-api](https://github.com/ZAKRIAZ/app-store-scraper-api): Apple App Store Scraper
+- [youtube-transcript-scraper](https://github.com/ZAKRIAZ/youtube-transcript-scraper): YouTube Transcript Scraper
 
 ## How the site is built
 

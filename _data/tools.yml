@@ -105,3 +105,4 @@
     - Videos without captions get a row that says why and are never charged
     - Channels, playlists and search in the same run, no login, cookie or API key
   measured: "Private test run on 2026-12-19: 108 varied videos in 106 seconds, 91 transcripts delivered, every video without captions reported as such"
+  github: ZAKRIAZ/youtube-transcript-scraper
