@@ -1,0 +1,132 @@
+---
+layout: null
+permalink: /nasa/
+title: Every word NASA said on YouTube
+description: Search what NASA said across its latest YouTube videos and jump to the exact second. Built from transcripts pulled with the YouTube Transcript Scraper on Apify.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }} · Flash Scrape</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/nasa/">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/og/nasa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ site.baseurl }}/assets/brand/logo_code.png">
+<style>
+@font-face{font-family:G;src:url({{ site.baseurl }}/assets/fonts/geist-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:GM;src:url({{ site.baseurl }}/assets/fonts/geist-mono-latin.woff2) format("woff2");font-display:swap}
+:root{--bg:#05070d;--s1:#0b1020;--s2:#111831;--line:rgba(220,230,255,.08);--t1:#eef2fb;--t2:#9aa6c2;--t3:#5d6886;--acc:#6f9bff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t1);font:400 16px/1.5 G,system-ui,sans-serif}
+a{color:inherit}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:24px 24px 96px}
+nav{display:flex;align-items:center;justify-content:space-between;font:400 13px GM,monospace;color:var(--t2)}
+nav a{text-decoration:none}
+nav .home{display:flex;align-items:center;gap:8px}
+nav img{width:24px;height:24px;border-radius:6px}
+header{padding:88px 0 32px}
+.count{font:500 clamp(56px,12vw,128px)/1 GM,monospace;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.count small{display:block;font:400 15px G;letter-spacing:0;color:var(--t2);margin-top:12px}
+h1{font-weight:500;font-size:clamp(28px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 24px;max-width:16ch}
+.box{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:0 16px;height:60px;transition:border-color .15s}
+.box:focus-within{border-color:rgba(111,155,255,.5)}
+.box svg{width:20px;height:20px;stroke:var(--t3);flex:none}
+.box input{flex:1;background:none;border:0;outline:0;color:var(--t1);font:400 20px G}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{background:none;border:1px solid var(--line);color:var(--t2);border-radius:8px;padding:6px 10px;font:400 13px GM,monospace;cursor:pointer;transition:background-color .15s,color .15s}
+.chips button:hover,.chips button[aria-pressed=true]{background:var(--s2);color:var(--t1)}
+.chips b{color:var(--acc);font-weight:500;margin-left:6px}
+#meta{font:400 13px GM,monospace;color:var(--t3);margin:40px 0 12px;min-height:20px}
+.hit{display:grid;grid-template-columns:168px 1fr;gap:16px;padding:12px;border-radius:14px;text-decoration:none;transition:background-color .15s;opacity:0;transform:translateY(4px);animation:in .3s cubic-bezier(.2,.7,.2,1) forwards}
+.hit:hover{background:var(--s1)}
+@keyframes in{to{opacity:1;transform:none}}
+.th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--s2)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th span{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);font:500 12px GM,monospace;padding:2px 6px;border-radius:4px}
+.hit>div:last-child{min-width:0}.q{font-size:17px;line-height:1.45;margin:2px 0 8px}
+.q mark{background:none;color:var(--acc);font-weight:500}
+.vt{font:400 13px G;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.more[hidden]{display:none}.more{display:block;margin:24px auto 0;background:var(--s1);border:1px solid var(--line);color:var(--t1);border-radius:10px;padding:10px 20px;font:400 14px G;cursor:pointer}
+.cta{margin-top:96px;padding:32px;border:1px solid var(--line);border-radius:20px;background:var(--s1);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta p{margin:0;color:var(--t2);max-width:46ch}
+.cta strong{display:block;color:var(--t1);font-weight:500;font-size:20px;margin-bottom:4px}
+.cta a{background:var(--t1);color:#05070d;text-decoration:none;border-radius:10px;padding:12px 18px;font-weight:500;white-space:nowrap}
+.foot{margin-top:24px;font:400 12px GM,monospace;color:var(--t3)}
+@media(max-width:640px){nav .by{display:none}.hit{grid-template-columns:112px 1fr;gap:12px}.q{font-size:15px}header{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){.hit{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <nav><a class="home" href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/assets/brand/logo_code.png" alt="">Flash Scrape</a><a href="https://apify.com/flash_scraper/youtube-transcript-scraper" rel="noopener"><span class="by">Built with </span>YouTube Transcript Scraper</a></nav>
+  <header>
+    <div class="count" id="big">0<small id="bigsub">words NASA said on YouTube</small></div>
+  </header>
+  <h1>Search every word NASA said. Jump to the second.</h1>
+  <label class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Try mars" autocomplete="off" spellcheck="false" aria-label="Search NASA transcripts"></label>
+  <div class="chips" id="chips"></div>
+  <div id="meta"></div>
+  <div id="hits"></div>
+  <button class="more" id="more" hidden>Show more</button>
+  <div class="cta">
+    <div><p><strong>Do this with any channel</strong>Paste a channel, playlist or search. Get every transcript with timestamps, as text, SRT or AI-ready chunks. From $0.003 per transcript, no YouTube API key.</p></div>
+    <a href="https://apify.com/flash_scraper/youtube-transcript-scraper" rel="noopener">Run it on Apify</a>
+  </div>
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+(()=>{
+const B="{{ site.baseurl }}",$=id=>document.getElementById(id);
+// starfield: slow drift, one shooting star now and then
+const c=$("sky"),x=c.getContext("2d");let W,H,S=[],shoot=null;
+const rs=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;S=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,a:Math.random()*.6+.15}))};
+rs();addEventListener("resize",rs);
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const draw=()=>{x.clearRect(0,0,W,H);for(const s of S){s.y+=calm?0:.04*s.r;if(s.y>H)s.y=0;x.globalAlpha=s.a;x.fillStyle="#cfd9f2";x.fillRect(s.x,s.y,s.r*devicePixelRatio,s.r*devicePixelRatio)}
+ if(!calm&&!shoot&&Math.random()<.003)shoot={x:Math.random()*W,y:Math.random()*H*.4,l:0};
+ if(shoot){shoot.l+=14;x.globalAlpha=Math.max(0,1-shoot.l/500);x.strokeStyle="#9fbcff";x.lineWidth=1.2*devicePixelRatio;x.beginPath();x.moveTo(shoot.x+shoot.l,shoot.y+shoot.l*.45);x.lineTo(shoot.x+shoot.l-80,shoot.y+(shoot.l-80)*.45);x.stroke();if(shoot.l>500)shoot=null}
+ requestAnimationFrame(draw)};draw();
+
+let V=[],SG=[],total=0,hits=[],shown=0;
+const fmt=n=>n.toLocaleString("en-US"),ts=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
+const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const tween=(el,to,sub)=>{const from=+el.dataset.v||0,t0=performance.now();el.dataset.v=to;const st=n=>{const p=Math.min(1,(n-t0)/600),e=1-Math.pow(1-p,3);el.firstChild.nodeValue=fmt(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st);$("bigsub").textContent=sub};
+const rx=w=>new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","gi");
+const count=w=>{const r=rx(w);let n=0;for(const s of SG){const m=s[2].match(r);if(m)n+=m.length}return n};
+function search(w){
+  w=w.trim();document.querySelectorAll(".chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===w.toLowerCase()));
+  if(w.length<2){hits=[];$("hits").innerHTML="";$("more").hidden=true;$("meta").textContent="";tween($("big"),total,"words NASA said on YouTube");history.replaceState(null,"",location.pathname);return}
+  const r=rx(w);hits=[];let n=0;const vids=new Set();
+  for(const s of SG){const m=s[2].match(r);if(m){n+=m.length;hits.push(s);vids.add(s[0])}}
+  tween($("big"),n,`times NASA said “${w}”`);
+  $("meta").textContent=n?`${fmt(hits.length)} moments in ${vids.size} of ${V.length} videos`:"Not said once. Try another word";
+  $("hits").innerHTML="";shown=0;more();history.replaceState(null,"","?q="+encodeURIComponent(w));
+}
+function more(){
+  const r=rx($("q").value.trim()),frag=document.createDocumentFragment();
+  hits.slice(shown,shown+20).forEach((s,i)=>{const v=V[s[0]],a=document.createElement("a");a.className="hit";a.href=`https://www.youtube.com/watch?v=${v[0]}&t=${Math.floor(s[1])}s`;a.target="_blank";a.rel="noopener";a.style.animationDelay=i*25+"ms";
+    a.innerHTML=`<div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt=""><span>${ts(s[1])}</span></div><div><p class="q">“${esc(s[2]).replace(r,m=>`<mark>${m}</mark>`)}”</p><div class="vt">${esc(v[1])}${v[2]?" · "+v[2]:""}</div></div>`;frag.appendChild(a)});
+  shown+=20;$("hits").appendChild(frag);$("more").hidden=shown>=hits.length;
+}
+let tm;$("q").addEventListener("input",e=>{clearTimeout(tm);tm=setTimeout(()=>search(e.target.value),180)});
+$("more").onclick=more;
+fetch(B+"/assets/demo/nasa.json").then(r=>r.json()).then(d=>{
+  V=d.v;SG=d.s;total=SG.reduce((a,s)=>a+s[2].split(/\s+/).length,0);
+  $("foot").textContent=`${V.length} latest videos from youtube.com/@NASA · ${fmt(SG.length)} caption lines · pulled ${d.at}`;
+  const words=["mars","moon","artemis","houston","astronaut","black hole","wow","alien"];
+  $("chips").innerHTML=words.map(w=>{const n=count(w);return n?`<button data-w="${w}">${w}<b>${fmt(n)}</b></button>`:""}).join("");
+  $("chips").onclick=e=>{const b=e.target.closest("button");if(b){$("q").value=b.dataset.w;search(b.dataset.w)}};
+  const q=new URLSearchParams(location.search).get("q");
+  if(q){$("q").value=q;search(q)}else tween($("big"),total,"words NASA said on YouTube");
+});
+})();
+</script>
+</body>
+</html>
