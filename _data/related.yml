@@ -87,6 +87,10 @@ migrate-linkedin-jobs-scraper-apify:
 
 # Transcripts
 youtube-transcripts-for-rag-ai-agents:
+  - best-youtube-transcript-scrapers-apify-2026
   - youtube-creator-emails-by-country
   - find-youtube-tiktok-creator-emails
-  - clay-hiring-signals-creator-emails-apify
+best-youtube-transcript-scrapers-apify-2026:
+  - youtube-transcripts-for-rag-ai-agents
+  - best-youtube-email-scrapers-apify-2026
+  - youtube-creator-emails-by-country

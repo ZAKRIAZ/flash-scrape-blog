@@ -252,5 +252,28 @@
     "label": "30,433"
    }
   ]
+ },
+ "best-youtube-transcript-scrapers-apify-2026": {
+  "count": 6,
+  "top": [
+   {
+    "name": "Youtube Transcript Scraper (pintostudio)",
+    "users": 29555,
+    "pct": 100,
+    "label": "29,555"
+   },
+   {
+    "name": "YouTube Transcript & Subtitles Scraper API (johnvc)",
+    "users": 21002,
+    "pct": 71,
+    "label": "21,002"
+   },
+   {
+    "name": "YouTube Video Transcript (starvibe)",
+    "users": 18103,
+    "pct": 61,
+    "label": "18,103"
+   }
+  ]
  }
 }
