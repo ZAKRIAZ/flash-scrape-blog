@@ -166,7 +166,7 @@
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('js-motion');
-  var groups = ['.section-head', '.demo', '.guide-grid > li', '.ledger > li', '.cmp-grid > li', '.dev-card', '.mcp-builder', '.api-builder', '.api-calls > div', '.closing', '.post-cta'];
+  var groups = ['.section-head', '.demo', '.guide-grid > li', '.ledger > li', '.dev-card', '.mcp-builder', '.api-builder', '.api-calls > div', '.closing', '.post-cta'];
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px 10% 0px', threshold: .08 });
   groups.forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (el, i) {
@@ -370,10 +370,10 @@
   new IntersectionObserver(function (es) { toc.classList.toggle('ft-near', es[0].isIntersecting); }, { rootMargin: '0px 0px -' + 0 + 'px 0px', threshold: 0 }).observe(ft);
 })();
 
-// Comparisons on phones: first 4 cards, then "Show all"; any topic filter shows everything
+// Comparisons on phones: first 5, then "Show all"; any topic filter shows everything
 (function () {
-  var g = document.querySelector('.cmp-grid'); if (!g || !window.matchMedia('(max-width: 720px)').matches) return;
-  var n = g.children.length; if (n <= 5) return;
+  var g = document.querySelector('.cmpx-list'); if (!g || !window.matchMedia('(max-width: 720px)').matches) return;
+  var n = g.querySelectorAll('[data-topic]').length; if (n <= 6) return;
   var b = document.createElement('button'); b.type = 'button'; b.className = 'cmp-all';
   b.textContent = 'Show all ' + n + ' comparisons';
   var open = function () { g.classList.remove('clip'); b.remove(); };
@@ -413,10 +413,10 @@ document.addEventListener('click', function (e) {
   }
   function collect() {
     var rows = [], main = document.querySelector('main');
-    main.querySelectorAll('a.guide, a.cmp, a.lu, article.ag').forEach(function (c) {
+    main.querySelectorAll('a.guide, a.gx-a, a.cmpx-i, a.wb-a, article.ag').forEach(function (c) {
       var link = c.tagName === 'A' ? c : c.querySelector('h3 a');
       var title = c.querySelector('h3, .lu-name'), date = c.querySelector('time');
-      var kind = c.classList.contains('guide') ? 'guide' : c.classList.contains('cmp') ? 'comparison' : 'actor';
+      var kind = c.matches('.guide, .gx-a') ? 'guide' : c.matches('.cmpx-i') ? 'comparison' : 'actor';
       if (c.closest('[hidden]') || !link) return;
       rows.push({ type: kind, title: txt(title), date: date ? date.getAttribute('datetime').slice(0, 10) : '', url: link.href, el: c, f: [[title, 'title'], [date, 'date']] });
     });
@@ -467,4 +467,131 @@ document.addEventListener('click', function (e) {
     if (e.key === 'Escape' && drawer) return close();
     if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) run();
   });
+})();
+
+// What we run: wire each source to the actors that read it, and light the wires on hover or focus
+(function () {
+  var wb = document.querySelector('[data-wb]'); if (!wb) return;
+  var svg = wb.querySelector('.wb-svg'), NS = 'http://www.w3.org/2000/svg';
+  var srcs = [].slice.call(wb.querySelectorAll('.wb-s')), acts = [].slice.call(wb.querySelectorAll('.wb-a'));
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, paths = [], dots = [], raf = 0, cur = null;
+  function keys(a) { return (a.getAttribute('data-k') || '').split(' ').filter(Boolean); }
+  function mid(el, r) { var b = el.getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; }
+  function stop() { cancelAnimationFrame(raf); dots.forEach(function (d) { d.remove(); }); dots = []; }
+  function draw() {
+    stop(); svg.textContent = ''; paths = [];
+    if (!svg.getClientRects().length) return;                       // phones: no wires
+    var r = svg.getBoundingClientRect();
+    acts.forEach(function (a) {
+      var e = mid(a.querySelector('.wb-port'), r);
+      keys(a).forEach(function (k) {
+        var s = wb.querySelector('.wb-s[data-k="' + k + '"] .wb-port'); if (!s) return;
+        var b = mid(s, r), dx = (e[0] - b[0]) * .55, p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', 'M' + b[0] + ',' + b[1] + ' C' + (b[0] + dx) + ',' + b[1] + ' ' + (e[0] - dx) + ',' + e[1] + ' ' + e[0] + ',' + e[1]);
+        p.k = k; p.a = a; svg.appendChild(p); paths.push(p);
+      });
+    });
+    if (cur) light(cur.a, cur.k);
+  }
+  function flow(ps) {
+    var len = ps.map(function (p) { return p.getTotalLength(); }), t0 = performance.now();
+    dots = ps.map(function () { var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '2.5'); c.setAttribute('class', 'wb-dot'); svg.appendChild(c); return c; });
+    (function tick(now) {
+      ps.forEach(function (p, i) {
+        var t = ((now - t0) / 1400 + i * .17) % 1, e = t < .5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2, pt = p.getPointAtLength(e * len[i]);
+        dots[i].setAttribute('cx', pt.x.toFixed(1)); dots[i].setAttribute('cy', pt.y.toFixed(1));
+        dots[i].style.opacity = Math.min(1, t * 10, (1 - t) * 10).toFixed(2);
+      });
+      raf = requestAnimationFrame(tick);
+    })(t0);
+  }
+  function light(a, k) {
+    cur = a || k ? { a: a, k: k } : null;
+    var on = !!cur, ks = a ? keys(a) : k ? [k] : [];
+    wb.classList.toggle('hl', on);
+    paths.forEach(function (p) { p.classList.toggle('on', on && (a ? p.a === a : p.k === k)); });
+    srcs.forEach(function (s) { s.classList.toggle('on', ks.indexOf(s.getAttribute('data-k')) > -1); });
+    acts.forEach(function (x) { x.classList.toggle('on', on && (a ? x === a : keys(x).indexOf(k) > -1)); });
+    stop();
+    if (on && !reduce) flow(paths.filter(function (p) { return p.classList.contains('on'); }));
+  }
+  acts.forEach(function (a) {
+    a.addEventListener('pointerenter', function () { light(a); });
+    a.addEventListener('pointerleave', function () { light(); });
+    a.addEventListener('focus', function () { light(a); });
+    a.addEventListener('blur', function () { light(); });
+  });
+  srcs.forEach(function (s) {
+    s.addEventListener('pointerenter', function () { light(null, s.getAttribute('data-k')); });
+    s.addEventListener('pointerleave', function () { light(); });
+  });
+  // Draw the wires in once, when the board first comes into view
+  if (!reduce && 'IntersectionObserver' in window && wb.getBoundingClientRect().top > innerHeight * .8) {
+    wb.classList.add('pre');
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect(); wb.classList.remove('pre');
+      paths.forEach(function (p, i) {
+        var L = p.getTotalLength(), d = L.toFixed(1) + ' ' + L.toFixed(1);
+        if (p.animate) p.animate([{ strokeDasharray: d, strokeDashoffset: L }, { strokeDasharray: d, strokeDashoffset: 0 }], { duration: 900, delay: 60 + i * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+      });
+    }, { threshold: .3 });
+    io.observe(wb);
+  }
+  var rt; function later() { clearTimeout(rt); rt = setTimeout(draw, 60); }
+  if ('ResizeObserver' in window) new ResizeObserver(later).observe(wb); else addEventListener('resize', later);
+  draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+
+// Comparisons: the hovered or focused comparison shows its top three on the board beside the list
+(function () {
+  var box = document.querySelector('[data-cmpx]'); if (!box) return;
+  var items = [].slice.call(box.querySelectorAll('.cmpx-i')), card = box.querySelector('.cmpx-card'); if (!items.length || !card) return;
+  var st = card.querySelector('.cmpx-st'), sub = card.querySelector('.cmpx-sub'), rows = [].slice.call(card.querySelectorAll('.cmpx-r'));
+  var mq = matchMedia('(min-width: 960px) and (hover: hover) and (pointer: fine)'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, cur = null;
+  function fmt(v) { return Math.round(v).toLocaleString('en-US'); }
+  function count(el, to, from) {
+    if (from == null) from = +(el.getAttribute('data-v') || 0);
+    el.setAttribute('data-v', to);
+    if (reduce || from === to || !box.classList.contains('on')) { el.textContent = fmt(to); return; }
+    var t0 = performance.now();
+    (function f(now) { var t = Math.min(1, (now - t0) / 520), e = 1 - Math.pow(1 - t, 3); el.textContent = fmt(from + (to - from) * e); if (t < 1) requestAnimationFrame(f); })(t0);
+  }
+  function show(a, quiet) {
+    if (!a || a === cur) return;
+    if (cur) cur.classList.remove('is-on');
+    cur = a; a.classList.add('is-on');
+    var top = []; try { top = JSON.parse(a.getAttribute('data-top') || '[]'); } catch (e) {}
+    card.href = a.href;
+    st.textContent = a.querySelector('.cmpx-t').textContent;
+    sub.textContent = top.length ? 'Top ' + top.length + ' of ' + a.getAttribute('data-n') + ' actors by total users on ' + a.getAttribute('data-d') : '';
+    rows.forEach(function (r, i) {
+      var d = top[i]; r.hidden = !d; if (!d) return;
+      r.querySelector('.cmpx-nm').textContent = d.name;
+      count(r.querySelector('.cmpx-n'), d.users);
+      r.querySelector('.cmpx-bar i').style.setProperty('--p', Math.max(.015, d.pct / 100));
+    });
+    if (!quiet && !reduce && card.animate && box.classList.contains('on')) [st, sub].concat(rows.map(function (r) { return r.querySelector('.cmpx-nm'); })).forEach(function (el, i) {
+      el.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 280, delay: i * 25, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    });
+  }
+  function first() { for (var i = 0; i < items.length; i++) if (!items[i].closest('[hidden]')) return items[i]; }
+  items.forEach(function (a) {
+    a.addEventListener('pointerenter', function () { show(a); });
+    a.addEventListener('focus', function () { show(a); });
+  });
+  var bar = document.querySelector('.topics');
+  if (bar) bar.addEventListener('click', function (e) { if (e.target.closest('button') && (!cur || cur.closest('[hidden]'))) show(first()); });
+  function mode() { box.classList.toggle('on', mq.matches); }
+  if (mq.addEventListener) mq.addEventListener('change', mode); else if (mq.addListener) mq.addListener(mode);
+  mode(); show(first(), true);
+  // Fill the bars and count the figures up once, when the board first comes into view
+  if (!reduce && 'IntersectionObserver' in window && card.getBoundingClientRect().top > innerHeight) {
+    card.classList.add('pre');
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      requestAnimationFrame(function () { card.classList.remove('pre'); });
+      rows.forEach(function (r) { if (!r.hidden) { var n = r.querySelector('.cmpx-n'); count(n, +n.getAttribute('data-v'), 0); } });
+    }, { threshold: .4 });
+    io.observe(card);
+  }
 })();

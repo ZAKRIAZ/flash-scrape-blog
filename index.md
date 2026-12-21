@@ -84,18 +84,40 @@ layout: default
 <section class="lineup" id="actors" aria-labelledby="actors-h">
   <div class="section-head">
     <h2 id="actors-h">What <em class="grad">we run</em></h2>
-    <p>{{ site.data.agent_actors | size }} actors on the Apify Store · prices on each Store page</p>
+    <p>{{ site.data.agent_actors | size }} actors on the Apify Store and the sites each one reads</p>
   </div>
-  <ul class="lu-grid">
-  {%- for a in site.data.agent_actors %}
-    <li><a class="lu" href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener">
-      {%- if a.sources %}<span class="src-chips">{% for s in a.sources %}{% assign k = s | downcase %}<span class="chip">{% if site.data.source_icons[k] %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ site.data.source_icons[k] }}"/></svg>{% endif %}{{ s }}</span>{% endfor %}</span>{% endif %}
-      <span class="lu-name">{{ a.name }}</span>
-      <span class="lu-ret">{{ a.returns }}</span>
-      <span class="lu-go">Open on Apify <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a></li>
-  {%- endfor %}
-  </ul>
+  {%- comment %} Actor order and source order keep the wires from crossing; an actor or source missing from these lists is added at the end {% endcomment %}
+  {%- assign wb_ids = "multi-jobboard-scraper,linkedin-jobs-scraper,remote-job-aggregator,creator-leads-scraper,youtube-transcript-scraper,shopify-store-scraper,local-business-leads" | split: "," -%}
+  {%- assign wb_acts = "" | split: "" -%}
+  {%- for id in wb_ids -%}{%- assign a = site.data.agent_actors | where: "id", id | first -%}{%- if a -%}{%- assign wb_acts = wb_acts | push: a -%}{%- endif -%}{%- endfor -%}
+  {%- for a in site.data.agent_actors -%}{%- unless wb_ids contains a.id -%}{%- assign wb_acts = wb_acts | push: a -%}{%- endunless -%}{%- endfor -%}
+  {%- assign wb_src = "Indeed,Glassdoor,LinkedIn,9 remote boards,TikTok,Instagram,YouTube,Shopify,OpenStreetMap" | split: "," -%}
+  {%- assign wb_used = "" | split: "" -%}
+  {%- for a in wb_acts -%}{%- for s in a.sources -%}{%- assign wb_used = wb_used | push: s -%}{%- unless wb_src contains s -%}{%- assign wb_src = wb_src | push: s -%}{%- endunless -%}{%- endfor -%}{%- endfor %}
+  <div class="wb" data-wb>
+    <ul class="wb-src" aria-hidden="true">
+    {%- for s in wb_src %}{% if wb_used contains s %}
+      <li class="wb-s" data-k="{{ s | downcase | replace: ' ', '-' }}"><span>{{ s }}</span><span class="wb-port"></span></li>
+    {%- endif %}{% endfor %}
+    </ul>
+    <svg class="wb-svg" aria-hidden="true" focusable="false"></svg>
+    <ul class="wb-acts">
+    {%- for a in wb_acts %}
+      {%- capture keys %}{% for s in a.sources %}{{ s | downcase | replace: ' ', '-' }} {% endfor %}{% endcapture %}
+      <li><a class="wb-a" href="https://apify.com/flash_scraper/{{ a.id }}" rel="noopener" data-k="{{ keys | strip }}">
+        <span class="wb-port" aria-hidden="true"></span>
+        <span class="wb-main">
+          <h3 class="wb-name">{{ a.name }}</h3>
+          <span class="wb-ret">{{ a.returns }}</span>
+          {%- if a.sources %}
+          <span class="wb-from"><span class="vh">Reads from </span>{% for s in a.sources %}{% assign k = s | downcase %}<span class="chip">{% if site.data.source_icons[k] %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ site.data.source_icons[k] }}"/></svg>{% endif %}{{ s }}</span>{% unless forloop.last %}<span class="vh">, </span>{% endunless %}{% endfor %}<span class="vh">. Opens on the Apify Store</span></span>
+          {%- endif %}
+        </span>
+        <svg class="wb-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a></li>
+    {%- endfor %}
+    </ul>
+  </div>
   <p class="lu-note">The pricing tab on each actor's Store page is the authoritative price. See <a href="{{ "/tools/" | relative_url }}">what each actor does</a>, read <a href="{{ "/about/" | relative_url }}">how we write</a>, or follow new posts <a href="{{ "/feed.xml" | relative_url }}">via RSS</a>.</p>
 </section>
 
@@ -205,14 +227,16 @@ layout: default
     <h2 id="guides-h"><em class="grad">Guides</em></h2>
     <p><span class="num">{{ guides.size }}</span> guides with inputs you can run</p>
   </div>
-  <ul class="guide-grid">
+  <ul class="gx">
   {%- for post in guides %}
     {%- assign sl = post.slug -%}{%- if sl contains 'job' or sl contains 'linkedin' or sl contains 'indeed' or sl contains 'glassdoor' or sl contains 'remote' or sl contains 'workday' -%}{%- assign tp = 'jobs' -%}{%- elsif sl contains 'youtube' or sl contains 'creator' or sl contains 'influencer' or sl contains 'tiktok' or sl contains 'instagram' -%}{%- assign tp = 'creators' -%}{%- elsif sl contains 'shopify' or sl contains 'amazon' or sl contains 'store' -%}{%- assign tp = 'stores' -%}{%- else -%}{%- assign tp = 'leads' -%}{%- endif -%}
-    <li data-topic="{{ tp }}"><a class="guide" href="{{ post.url | relative_url }}">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-      <h3>{{ post.title | escape }}</h3>
-      <p>{{ post.description | escape }}</p>
-      <span class="read">Read the guide</span>
+    {%- assign gi = site.data.guide_inputs[post.slug] -%}
+    {%- assign pa = site.data.post_actors[post.slug] | first -%}
+    {%- assign act = site.data.agent_actors | where: "id", pa | first %}
+    <li data-topic="{{ tp }}"><a class="gx-a" href="{{ post.url | relative_url }}">
+      <span class="gx-in">{% if gi %}<code><span class="k">"{{ gi.key }}"</span><span class="p">: </span><span class="{{ gi.type }}">{{ gi.value | escape | replace: '[', '<span class="p">[</span>' | replace: ']', '<span class="p">]</span>' | replace: ', ', '<span class="p">, </span>' }}</span></code>{% endif %}{% if act %}<span class="gx-act">{{ act.name }}</span>{% endif %}</span>
+      <span class="gx-body"><h3 class="gx-t">{{ post.title | escape }}</h3><span class="gx-d">{{ post.description | escape }}</span></span>
+      <time class="gx-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
     </a></li>
   {%- endfor %}
   </ul>
@@ -223,33 +247,37 @@ layout: default
     <h2 id="comparisons-h"><em class="grad">Comparisons</em></h2>
     <p><span class="num">{{ comparisons.size }}</span> dated comparisons of Apify Store actors</p>
   </div>
-  <ol class="cmp-grid">
-  {%- for post in comparisons %}
-    {%- assign sl = post.slug -%}{%- if sl contains 'job' or sl contains 'linkedin' or sl contains 'indeed' or sl contains 'glassdoor' or sl contains 'remote' or sl contains 'workday' -%}{%- assign tp = 'jobs' -%}{%- elsif sl contains 'youtube' or sl contains 'creator' or sl contains 'influencer' or sl contains 'tiktok' or sl contains 'instagram' -%}{%- assign tp = 'creators' -%}{%- elsif sl contains 'shopify' or sl contains 'amazon' or sl contains 'store' -%}{%- assign tp = 'stores' -%}{%- else -%}{%- assign tp = 'leads' -%}{%- endif -%}
-    {%- assign lb = site.data.leaderboards[post.slug] -%}
-    <li data-topic="{{ tp }}"><a class="cmp" href="{{ post.url | relative_url }}">
-      <span class="cmp-meta"><span class="cmp-tp">{% case tp %}{% when 'jobs' %}Jobs{% when 'creators' %}Creators{% when 'stores' %}Stores{% else %}Leads and emails{% endcase %}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>{% if lb %}<span>{{ lb.count }} actors</span>{% endif %}</span>
-      <h3 class="cmp-title">{{ post.title | remove: " on Apify in 2026, Compared" | remove: ", Compared" | escape }}</h3>
-      {%- if lb %}
-      <span class="cmp-board" aria-label="Most used by total Apify users on {{ post.date | date: '%b %-d, %Y' }}">
-        <span class="cmp-cap">Most used, total users</span>
-        {%- for r in lb.top %}
-        <span class="cmp-row"><span class="cmp-rank">{{ forloop.index }}</span><span class="cmp-name">{{ r.name | escape }}</span><span class="cmp-n">{{ r.label }}</span><span class="cmp-bar" style="--p:{{ r.pct }}%"></span></span>
-        {%- endfor %}
-      </span>
-      {%- else %}
-      <span class="cmp-desc">{{ post.description | escape }}</span>
-      {%- endif %}
-      <span class="cmp-go">Read the comparison <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a></li>
-  {%- endfor %}
-    <li class="cmp-ask-li"><a class="cmp-ask" href="https://github.com/ZAKRIAZ/flash-scrape-blog/issues/new?title=Comparison%20request%3A%20&amp;body=Which%20scrapers%20or%20use%20case%20should%20we%20compare%3F" rel="noopener">
-      <span class="cmp-ask-plus" aria-hidden="true">+</span>
-      <h3>Want a <em class="grad">comparison</em>?</h3>
-      <p>Name a use case or a set of Apify Store actors. We read the public Store data, date it and rank by users, the same way as the others.</p>
-      <span class="cmp-go">Request one on GitHub <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a></li>
-  </ol>
+  <div class="cmpx" data-cmpx>
+    <ul class="cmpx-list">
+    {%- for post in comparisons %}
+      {%- assign sl = post.slug -%}{%- if sl contains 'job' or sl contains 'linkedin' or sl contains 'indeed' or sl contains 'glassdoor' or sl contains 'remote' or sl contains 'workday' -%}{%- assign tp = 'jobs' -%}{%- elsif sl contains 'youtube' or sl contains 'creator' or sl contains 'influencer' or sl contains 'tiktok' or sl contains 'instagram' -%}{%- assign tp = 'creators' -%}{%- elsif sl contains 'shopify' or sl contains 'amazon' or sl contains 'store' -%}{%- assign tp = 'stores' -%}{%- else -%}{%- assign tp = 'leads' -%}{%- endif -%}
+      {%- assign lb = site.data.leaderboards[post.slug] %}
+      <li data-topic="{{ tp }}"><a class="cmpx-i" href="{{ post.url | relative_url }}" data-d="{{ post.date | date: '%b %-d, %Y' }}"{% if lb %} data-n="{{ lb.count }}" data-top="{{ lb.top | jsonify | escape }}"{% endif %}>
+        <h3 class="cmpx-t">{{ post.title | remove: " on Apify in 2026, Compared" | remove: ", Compared" | escape }}</h3>
+        <time class="cmpx-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        {%- if lb %}
+        <span class="cmpx-lead" aria-hidden="true">Most used: <b>{{ lb.top[0].name | escape }}</b>, <span>{{ lb.top[0].label }} users</span></span>
+        <span class="vh">{{ lb.count }} actors compared. Most used by total users: {% for r in lb.top %}{{ r.name | escape }}, {{ r.label }}{% unless forloop.last %}; {% endunless %}{% endfor %}</span>
+        {%- else %}
+        <span class="cmpx-lead">{{ post.description | escape }}</span>
+        {%- endif %}
+      </a></li>
+    {%- endfor %}
+      <li class="cmpx-ask"><a href="https://github.com/ZAKRIAZ/flash-scrape-blog/issues/new?title=Comparison%20request%3A%20&amp;body=Which%20scrapers%20or%20use%20case%20should%20we%20compare%3F" rel="noopener"><span class="cmpx-t">Request a comparison</span><span class="cmpx-ask-d">Name a use case or a set of Apify Store actors. We read the public Store data, date it and rank by users, the same way as these</span></a></li>
+    </ul>
+    <div class="cmpx-stage" aria-hidden="true">
+      <a class="cmpx-card" href="#comparisons" tabindex="-1">
+        <span class="cmpx-st"></span>
+        <span class="cmpx-sub"></span>
+        <span class="cmpx-rows">
+          <span class="cmpx-r"><span class="cmpx-n"></span><span class="cmpx-u">users</span><span class="cmpx-nm"></span><span class="cmpx-bar"><i></i></span></span>
+          <span class="cmpx-r"><span class="cmpx-n"></span><span class="cmpx-nm"></span><span class="cmpx-bar"><i></i></span></span>
+          <span class="cmpx-r"><span class="cmpx-n"></span><span class="cmpx-nm"></span><span class="cmpx-bar"><i></i></span></span>
+        </span>
+        <span class="cmpx-go">Read the comparison</span>
+      </a>
+    </div>
+  </div>
 </section>
 
 

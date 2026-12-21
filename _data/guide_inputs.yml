@@ -1,0 +1,14 @@
+# The one input line each guide is about, shown next to the guide on the home page.
+# Key: the post's slug. Each line is copied from the post's own example input, except
+# onlyNewJobs, which the n8n guide explains in its text. type colours the value:
+# s = string or list of strings, n = number, b = true/false.
+# A guide missing here still shows, without an input line.
+youtube-transcripts-for-rag-ai-agents: { key: chunkSize, value: "1500", type: n }
+youtube-creator-emails-by-country: { key: countries, value: '["US"]', type: s }
+remote-hybrid-onsite-jobs-scraper: { key: isRemote, value: "true", type: b }
+migrate-linkedin-jobs-scraper-apify: { key: searchTerms, value: '["data analyst"]', type: s }
+daily-new-jobs-google-sheets-n8n: { key: onlyNewJobs, value: "true", type: b }
+clay-hiring-signals-creator-emails-apify: { key: findCompanyEmails, value: "true", type: b }
+find-youtube-tiktok-creator-emails: { key: searchKeywords, value: '["home barista"]', type: s }
+linkedin-indeed-glassdoor-jobs-one-csv: { key: sites, value: '["linkedin", "indeed", "glassdoor"]', type: s }
+local-business-leads-verified-emails: { key: onlyVerifiedEmail, value: "true", type: b }
